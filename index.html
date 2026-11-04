@@ -1,0 +1,1648 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Derivative.ge — ხაზინა, რისკები, დერივატივები</title>
+<meta name="description" content="დამოუკიდებელი ქართულენოვანი ექსპერტიზა ხაზინის მართვაში: ლიკვიდობა, ვალუტა და სპრედები, ALM, დერივატივები და ჰეჯირება.">
+<meta name="theme-color" content="#0A0E14">
+<link rel="icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M31%2082%20C27%2062%2029%2036%2043%2018%20C42%2014%2040%209%2040%205%20C45%207%2049%2011%2051%2015%20C60%2015%2067%2021%2070%2030%20C71%2041%2075%2053%2081%2059%20C84%2062%2083%2067%2079%2067.5%20C76%2068%2073%2067%2071%2064%20L68%2065%20C61%2066%2054%2059%2055%2050%20C50%2058%2055%2072%2070%2082%20Z%20M56%2031%20C58%2028.3%2062.4%2028.3%2064%2031.5%20C61.6%2034.2%2057.8%2034%2056%2031%20Z%20M76.6%2061.2%20C77.6%2059.2%2080.8%2059.6%2081%2062%20C79.8%2063.4%2077.2%2063.2%2076.6%2061.2%20Z%22%20fill%3D%22%23B794F6%22%20fill-rule%3D%22evenodd%22/%3E%3Cpath%20d%3D%22M10%2082%20L10%2068%20L15%2068%20L15%2082Z%20M17%2082%20L17%2054%20L22%2054%20L22%2082Z%20M24%2082%20L24%2040%20L29%2040%20L29%2082Z%22%20fill%3D%22%23B794F6%22/%3E%3Cpath%20d%3D%22M26%2082%20H76%20V88%20H26%20Z%20M20%2089%20H82%20C84%2089%2085%2090%2085%2092%20V96%20H17%20V92%20C17%2090%2018%2089%2020%2089%20Z%22%20fill%3D%22%23B794F6%22/%3E%3C/svg%3E" type="image/svg+xml">
+<meta property="og:title" content="Derivative.ge">
+<meta property="og:description" content="ხაზინის მართვა: კონსულტაცია და ცოდნა">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://derivative.ge/">
+<link rel="canonical" href="https://derivative.ge/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Outfit:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Georgian:wght@400;500;600&family=Noto+Serif+Georgian:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* news + rates */
+.ticker{border-bottom:1px solid var(--line);background:var(--surface);font:500 12px var(--f-mono);color:var(--muted)}
+.ticker .wrap{display:flex;gap:18px;align-items:center;min-height:30px;overflow-x:auto;white-space:nowrap}
+.ticker b{color:var(--ink);font-weight:500}
+.ticker .up{color:var(--gain)} .ticker .down{color:var(--loss)}
+.news-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.news-list{grid-template-columns:1fr}}
+.news-list li{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.news-list .meta{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.news-list .meta .cat{color:var(--accent)}
+.news-list h3{font-family:var(--f-display);font-size:19px;line-height:1.3;margin:0}
+.news-list p{margin:0;font-size:15px;color:var(--muted)}
+.news-list a.src{margin-top:auto;font-size:14px;font-weight:600;text-decoration:none}
+.news-empty{color:var(--muted);border:1px dashed var(--line);border-radius:4px;padding:24px;margin:0}
+
+/* Layout: a term sheet — each section is a row with a field label on the left and its content on the right */
+:root{
+  /* single dark look: trading terminal */
+  --paper:#0A0E14; --surface:#10161F; --ink:#D8DEE6; --muted:#8692A3; --line:#222C3A; --grid:#18212D;
+  --accent:#F2A33A; --accent-soft:rgba(242,163,58,.12); --gain:#2FD08A; --gain-soft:rgba(47,208,138,.14); --loss:#FF5C5C; --loss-soft:rgba(255,92,92,.13);
+  --f-display:"Fraunces","Noto Serif Georgian",Georgia,serif;
+  --f-body:"Outfit","Noto Sans Georgian",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
+.l-ka [lang="en"], .l-en [lang="ka"]{display:none!important}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-weight:700;font-size:21px;letter-spacing:-.01em}
+.brand .mark{width:28px;height:28px;flex:none;color:var(--accent)}
+.brand .name{display:inline-flex;align-items:baseline}
+.brand .name>span{color:var(--muted);font-weight:500}
+nav.main{display:flex;gap:12px;margin-left:auto;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none}
+nav.main a{white-space:nowrap}
+.top .wrap{flex-wrap:nowrap}
+nav.main a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500}
+nav.main a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.lang button{all:unset;cursor:pointer;font:500 13px var(--f-mono);padding:4px 10px;border-radius:999px;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+@media (max-width:760px){.top .wrap{flex-wrap:wrap}nav.main{order:3;width:100%;margin-left:0;gap:14px;overflow-x:auto;padding-bottom:8px}.lang{margin-left:auto}}
+
+/* hero */
+.hero{padding-block:72px 56px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+.hero .wrap>*{min-width:0}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(36px,5.4vw,62px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 18px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);max-width:56ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 18px;border-radius:3px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn:hover{border-color:var(--accent)}
+.hero-fig{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:18px 18px 12px}
+.hero-fig figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.hero-fig svg{width:100%;height:auto;display:block}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-block:44px 40px}}
+
+/* term-sheet sections */
+section.row{border-bottom:1px solid var(--line);padding-block:64px}
+section.row>.wrap{display:grid;grid-template-columns:220px 1fr;gap:40px}
+section.row>.wrap>*{min-width:0}
+.field{position:sticky;top:84px;align-self:start}
+.field .no{font:500 12px var(--f-mono);color:var(--muted);letter-spacing:.1em}
+.field h2{font-family:var(--f-display);font-size:28px;line-height:1.15;margin:6px 0 0;text-wrap:balance}
+@media (max-width:860px){section.row>.wrap{grid-template-columns:1fr;gap:20px}.field{position:static}section.row{padding-block:48px}}
+.prose p{max-width:65ch;margin:0 0 16px}
+.prose p.big{font-family:var(--f-display);font-size:22px;line-height:1.45;font-weight:500}
+
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:28px}
+.uses div{padding:18px 20px 4px 0}
+.uses div+div{padding-left:20px;border-left:1px solid var(--line)}
+.uses h3{font-size:16px;margin:0 0 6px}
+.uses p{font-size:15px;color:var(--muted);margin:0 0 14px}
+@media (max-width:700px){.uses{grid-template-columns:1fr}.uses div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+
+.formula{font-family:var(--f-mono);font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:12px 14px;overflow-x:auto;white-space:nowrap;margin:8px 0 0}
+
+/* instruments */
+.inst{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (max-width:700px){.inst{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-family:var(--f-display);font-size:22px;margin:0}
+.tag{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.card p{margin:0;font-size:15px}
+.card dl{margin:4px 0 0;display:grid;gap:8px;font-size:14px}
+.card dt{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card dd{margin:0}
+
+/* calculator */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.strat{display:flex;flex-wrap:wrap;gap:6px;padding:16px;border-bottom:1px solid var(--line)}
+.strat button{all:unset;cursor:pointer;font-size:14px;font-weight:500;padding:7px 12px;border-radius:3px;border:1px solid var(--line);color:var(--ink)}
+.strat button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600}
+.strat button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.calc-body{display:grid;grid-template-columns:240px 1fr}
+.calc-body>*{min-width:0}
+@media (max-width:760px){.calc-body{grid-template-columns:1fr}}
+.inputs{padding:16px;border-right:1px solid var(--line);display:grid;gap:12px;align-content:start}
+@media (max-width:760px){.inputs{border-right:0;border-bottom:1px solid var(--line);grid-template-columns:1fr 1fr}}
+.inputs label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.inputs input{font:500 15px var(--f-mono);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:7px 9px;width:100%}
+.inputs .note{font-size:12px;color:var(--muted);grid-column:1/-1;margin:0}
+.chart-area{padding:16px}
+.chart-area svg{width:100%;height:auto;display:block;touch-action:none}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+.metrics div{padding:12px 16px}
+.metrics div+div{border-left:1px solid var(--line)}
+.metrics dt{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.metrics dd{margin:2px 0 0;font:500 18px var(--f-mono);font-variant-numeric:tabular-nums}
+@media (max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{border-top:1px solid var(--line)}.metrics div+div{border-left:0}.metrics div:nth-child(even){border-left:1px solid var(--line)}}
+.pos{color:var(--gain)} .neg{color:var(--loss)}
+svg text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.s-grid{stroke:var(--grid)} .s-zero{stroke:var(--muted);stroke-width:1}
+.s-line{fill:none;stroke:var(--accent);stroke-width:2.2}
+.s-gain{fill:var(--gain-soft)} .s-loss{fill:var(--loss-soft)}
+.s-mark{stroke:var(--muted);stroke-dasharray:3 4}
+.s-spot{stroke:var(--ink);stroke-dasharray:3 4}
+.s-be{fill:var(--paper);stroke:var(--accent);stroke-width:2}
+.s-hover{stroke:var(--ink)}
+.s-tip rect{fill:var(--ink)} .s-tip text{fill:var(--paper);font-size:12px}
+.t-accent{fill:var(--accent)!important}
+.s-gainbar{fill:var(--gain);opacity:.75} .s-lossbar{fill:var(--loss);opacity:.75}
+.s-cum{fill:none;stroke:var(--accent);stroke-width:2}
+.hero{background:linear-gradient(var(--paper),var(--surface))}
+.field .no{color:var(--accent)!important}
+
+/* glossary */
+.search{width:100%;max-width:420px;font:15px var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:10px 12px;margin-bottom:18px}
+.gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px;margin:0}
+@media (max-width:700px){.gloss{grid-template-columns:1fr}}
+.gloss div{padding:14px 0;border-top:1px solid var(--line)}
+.gloss dt{font-weight:600}
+.gloss dt small{font:400 12px var(--f-mono);color:var(--muted);margin-left:6px}
+.gloss dd{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.empty{color:var(--muted)}
+
+/* articles */
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+@media (max-width:1000px){.svc{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.svc{grid-template-columns:1fr}}
+.svc article{background:var(--surface);padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.svc .code{font:500 12px var(--f-mono);letter-spacing:.12em;color:var(--accent)}
+.svc h3{font-size:17px;line-height:1.3;margin:0}
+.svc p{margin:0;font-size:14px;color:var(--muted)}
+.svc .kw{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:6px}
+.svc .kw span{font:500 11px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 6px}
+.svc article.hl{background:var(--accent-soft);box-shadow:inset 0 2px 0 var(--accent)}
+.svc .more{font-weight:600;font-size:14px;text-decoration:none;color:var(--accent)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:st}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:st;border-top:2px solid var(--line);padding-top:12px;min-width:0}
+.steps li::before{content:counter(st,decimal-leading-zero);font:500 12px var(--f-mono);color:var(--accent);letter-spacing:.1em}
+.steps h3{font-size:17px;margin:6px 0 4px}
+.steps p{margin:0;font-size:14px;color:var(--muted)}
+.band{padding-block:56px 8px;border-bottom:0}
+.band h2{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-.015em;margin:10px 0 12px;text-wrap:balance}
+.band h2 em{color:var(--accent)}
+.band p{color:var(--muted);max-width:62ch;margin:0;font-size:17px}
+.band + section.row{border-top:1px solid var(--line)}
+/* liquidity */
+.lcr-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.lcr-body>*{min-width:0}
+@media (max-width:760px){.lcr-body{grid-template-columns:1fr}}
+.lcr-group{padding:16px;display:grid;gap:10px;align-content:start}
+.lcr-group+.lcr-group{border-left:1px solid var(--line)}
+@media (max-width:760px){.lcr-group+.lcr-group{border-left:0;border-top:1px solid var(--line)}}
+.lcr-group h3{margin:0;font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.lrow{display:grid;grid-template-columns:1fr 92px 46px;gap:8px;align-items:center;font-size:14px}
+.lrow label{min-width:0}
+.lrow input{font:500 14px var(--f-mono);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:6px 8px;width:100%;text-align:right}
+.lrow .rate{font:500 12px var(--f-mono);color:var(--muted);text-align:right}
+.gauge{padding:16px;border-top:1px solid var(--line)}
+.gbar{position:relative;height:14px;background:var(--grid);border-radius:2px;margin:10px 0 6px;overflow:hidden}
+.gfill{position:absolute;inset:0 auto 0 0;background:var(--gain);transition:width .25s}
+.gfill.bad{background:var(--loss)}
+.gmin{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.gscale{display:flex;justify-content:space-between;font:500 11px var(--f-mono);color:var(--muted)}
+.pill{display:inline-block;font:600 12px var(--f-mono);padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.pill.ok{background:var(--gain-soft);color:var(--gain)} .pill.no{background:var(--loss-soft);color:var(--loss)}
+@media (prefers-reduced-motion:reduce){.gfill{transition:none}}
+/* cash optimisation */
+.seg{display:flex;gap:6px;padding:16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;font-size:14px;font-weight:500;padding:7px 12px;border-radius:3px;border:1px solid var(--line);color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.c-curve-t{fill:none;stroke:var(--accent);stroke-width:2.2}
+.c-curve-h{fill:none;stroke:var(--gain);stroke-width:1.5;stroke-dasharray:5 4}
+.c-curve-f{fill:none;stroke:var(--loss);stroke-width:1.5;stroke-dasharray:5 4}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 12px var(--f-mono);color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px}
+/* fx */
+.ladder{padding:20px 16px 8px}
+.ladder svg{width:100%;height:auto;display:block}
+.fx-tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.fx-tbl th,.fx-tbl td{padding:9px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.fx-tbl th:first-child,.fx-tbl td:first-child{text-align:left}
+.fx-tbl thead th{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:0}
+.fx-tbl td{font-family:var(--f-mono)}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:4px;margin-top:16px}
+.pos-tbl input{font:500 14px var(--f-mono);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:5px 7px;width:88px;text-align:right}
+.pos-tbl td.st{font-family:var(--f-body);font-size:13px}
+.mini-bar{position:relative;width:120px;height:10px;background:var(--grid);border-radius:2px;display:inline-block;vertical-align:middle;overflow:hidden}
+.mini-bar i{position:absolute;top:0;bottom:0;left:50%}
+.mini-bar b{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--muted)}
+.inline-inputs{display:flex;flex-wrap:wrap;gap:12px 20px;padding:16px;border-bottom:1px solid var(--line)}
+.inline-inputs label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.inline-inputs input{font:500 15px var(--f-mono);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:7px 9px;width:130px}
+/* diagrams */
+.dg-scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px}
+.dg{display:block;width:100%;min-width:760px;height:auto}
+.dg-box{fill:var(--paper);stroke:var(--line);stroke-width:1.2}
+.dg-hub{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.dg-frame{fill:none;stroke:var(--accent);stroke-dasharray:6 5;stroke-width:1.2;opacity:.7}
+svg text.dg-t{fill:var(--ink);font:600 13px var(--f-body)}
+svg text.dg-s{fill:var(--muted);font:12px var(--f-body)}
+svg text.dg-l{fill:var(--muted);font:11px var(--f-body)}
+svg text.dg-lacc{fill:var(--accent)}
+.dg-a{fill:none;stroke:var(--muted);stroke-width:1.4}
+.dg-acc{stroke:var(--accent);stroke-width:1.8}
+.dg-dash{stroke-dasharray:4 4}
+.dg-hid{display:none}
+.dg-fig{margin:0}
+.dg-fig figcaption{font-size:14px;color:var(--muted);margin-top:10px;max-width:70ch}
+/* quiz */
+.qz-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.qz-score{font:500 14px var(--f-mono);color:var(--muted)}
+.qz-score b{color:var(--ink);font-size:20px}
+.qz-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:qz}
+.qz-list>li{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:18px;counter-increment:qz;min-width:0}
+.qz-list h3{font-size:16px;line-height:1.5;margin:0 0 12px;display:flex;gap:10px}
+.qz-list h3::before{content:counter(qz,decimal-leading-zero);font:500 12px var(--f-mono);color:var(--accent);padding-top:3px}
+.qz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:640px){.qz-opts{grid-template-columns:1fr}}
+.qz-opts button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:10px 12px;border:1px solid var(--line);border-radius:3px;font-size:15px;line-height:1.45;background:var(--paper)}
+.qz-opts button:hover:not([disabled]){border-color:var(--accent)}
+.qz-opts button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qz-opts button i{font:500 12px var(--f-mono);font-style:normal;color:var(--muted);min-width:14px}
+.qz-opts button[disabled]{cursor:default}
+.qz-opts button.ok{border-color:var(--gain);background:var(--gain-soft)}
+.qz-opts button.bad{border-color:var(--loss);background:var(--loss-soft)}
+.qz-ex{margin:12px 0 0;font-size:14px;color:var(--muted);padding-left:12px;border-left:2px solid var(--line)}
+.qz-ex b.ok{color:var(--gain)} .qz-ex b.bad{color:var(--loss)}
+.qz-done{margin-top:16px;padding:16px;border:1px solid var(--accent);border-radius:4px;background:var(--accent-soft);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.qz-done p{margin:0;font-size:16px}
+/* pricing */
+.steps-calc{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.steps-calc li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:6px 0;min-width:0}
+.steps-calc li span:last-child{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.curve-tbl input{font:500 14px var(--f-mono);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:5px 7px;width:80px;text-align:right}
+/* trainings */
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px;margin:0 0 28px}
+@media (max-width:700px){.why{grid-template-columns:1fr}}
+.why div{padding:14px 0;border-top:1px solid var(--line)}
+.why h3{font-size:16px;margin:0 0 4px}
+.why h3::before{content:"▸ ";color:var(--accent)}
+.why p{margin:0;font-size:15px;color:var(--muted)}
+.why-title{font-family:var(--f-display);font-size:22px;margin:0 0 12px}
+.tracks{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (max-width:900px){.tracks{grid-template-columns:1fr}}
+.track{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.track .lvl{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.track h3{font-family:var(--f-display);font-size:21px;line-height:1.25;margin:0}
+.track .who{margin:0;font-size:14px;color:var(--muted)}
+.track ol{margin:0;padding-left:20px;font-size:14px;display:grid;gap:4px}
+.track ol li::marker{font-family:var(--f-mono);color:var(--muted)}
+.track .meta{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font:500 12px var(--f-mono);color:var(--muted)}
+.enroll{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:20px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.enroll>div{min-width:0;max-width:60ch}
+.enroll h3{margin:0 0 4px;font-size:17px}
+.enroll p{margin:0;font-size:14px;color:var(--muted)}
+.mail{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mail code{font:500 15px var(--f-mono);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:8px 10px;user-select:all}
+.mail button{all:unset;cursor:pointer;font-weight:600;font-size:14px;padding:8px 14px;border-radius:3px;background:var(--accent);color:var(--paper)}
+.mail button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px;margin:0}
+@media (max-width:700px){.contact{grid-template-columns:1fr}}
+.contact>div{padding:16px 0;border-top:1px solid var(--line);min-width:0}
+.contact dt{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.contact dd{margin:6px 0 0;font-size:17px;overflow-wrap:anywhere}
+.contact dd .mono{font-family:var(--f-mono);user-select:all}
+.contact .socials{display:flex;flex-wrap:wrap;gap:8px}
+.contact .socials a{font:500 13px var(--f-mono);text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:6px 10px}
+.contact .socials a:hover{border-color:var(--accent);color:var(--accent)}
+.copy-sm{all:unset;cursor:pointer;font:500 12px var(--f-mono);color:var(--accent);margin-left:10px}
+.copy-sm:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.arts{list-style:none;margin:0;padding:0}
+.arts li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
+.arts li>*{min-width:0}
+.arts h3{font-family:var(--f-display);font-size:20px;margin:0}
+.arts p{margin:4px 0 0;color:var(--muted);font-size:15px}
+
+footer{padding-block:40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer p{margin:0;max-width:62ch}
+</style>
+
+<style id="refined">
+/* === Dark Cinema direction: deep ink + warm gold, serif display, grain === */
+:root{
+  --paper:#0C0E14; --surface:#13161F; --surface-2:#1B1F2A; --ink:#F4F0E6; --muted:#8B8678; --line:#262A36; --grid:#181C26;
+  --accent:#D4A574; --accent-soft:rgba(212,165,116,.16); --accent-glow:rgba(212,165,116,.35);
+  --gain:#7FB89A; --gain-soft:rgba(127,184,154,.16); --loss:#C97B7B; --loss-soft:rgba(201,123,123,.16);
+}
+html{scroll-behavior:smooth}
+body{
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  background:
+    radial-gradient(1100px 700px at 85% -5%, rgba(212,165,116,.10), transparent 55%),
+    radial-gradient(900px 600px at -5% 30%, rgba(127,184,154,.05), transparent 60%),
+    var(--paper);
+  position:relative;
+}
+/* grain texture overlay */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:9999; opacity:.035; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+::selection{background:var(--accent-soft);color:var(--ink)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+/* header */
+header.top{box-shadow:0 1px 0 var(--line),0 12px 32px rgba(0,0,0,.45); backdrop-filter:blur(14px) saturate(1.2)}
+.top .wrap{min-height:68px}
+.brand{font-size:24px; letter-spacing:-.02em}
+.brand .mark{filter:drop-shadow(0 0 8px var(--accent-glow)); transition:transform .3s ease}
+.brand:hover .mark{transform:rotate(-6deg) scale(1.05)}
+nav.main a{transition:color .2s ease, letter-spacing .2s ease}
+nav.main a:hover{color:var(--ink); letter-spacing:.01em}
+.lang button{transition:background .2s ease,color .2s ease, transform .15s ease}
+.lang button:hover{transform:translateY(-1px)}
+.btn{transition:transform .18s ease,box-shadow .25s ease,border-color .2s ease, background .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.btn.primary:hover{box-shadow:0 12px 30px var(--accent-glow)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#B8895A); border-color:var(--accent)}
+
+/* hero - cinematic */
+.hero{
+  padding-block:120px 90px;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(212,165,116,.08), transparent 70%),
+    linear-gradient(180deg, var(--paper) 0%, var(--surface) 100%);
+  position:relative; overflow:hidden;
+}
+.hero::after{
+  content:""; position:absolute; bottom:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity:.6;
+}
+h1{letter-spacing:-.03em; line-height:1.05; font-weight:500}
+h1 em{font-style:italic; color:var(--accent); position:relative}
+h1 em::after{content:""; position:absolute; left:0; right:0; bottom:.05em; height:.08em; background:var(--accent); opacity:.25; z-index:-1}
+.lead{line-height:1.75; color:var(--muted)}
+.hero-fig{
+  transition:transform .4s ease,box-shadow .4s ease;
+  box-shadow:0 20px 60px rgba(0,0,0,.5), 0 0 0 1px var(--line);
+  background:linear-gradient(145deg, var(--surface), var(--surface-2));
+  position:relative;
+}
+.hero-fig::before{
+  content:""; position:absolute; inset:0; border-radius:4px; pointer-events:none;
+  background:linear-gradient(135deg, rgba(212,165,116,.06), transparent 40%);
+}
+.hero-fig:hover{transform:translateY(-4px) rotate(-.3deg); box-shadow:0 28px 70px rgba(0,0,0,.55), 0 0 0 1px var(--accent)}
+
+/* sections */
+section.row{padding-block:80px; position:relative}
+.field h2{letter-spacing:-.015em; font-weight:500}
+.field .no{color:var(--accent)!important; font-weight:600; letter-spacing:.15em}
+.prose p.big{font-weight:500; letter-spacing:-.01em}
+
+/* cards - refined */
+.card,.svc article,.news-list li{
+  transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, border-color .25s ease, background .2s ease;
+  background:linear-gradient(160deg, var(--surface), var(--surface-2));
+  border-color:var(--line);
+}
+.card:hover,.svc article:hover,.news-list li:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(0,0,0,.45), 0 0 0 1px var(--accent);
+  border-color:var(--accent);
+}
+.card .head h3, .svc h3{letter-spacing:-.01em}
+.tag{border-color:var(--line); color:var(--muted); background:var(--surface-2)}
+
+/* calc */
+.calc{box-shadow:0 16px 48px rgba(0,0,0,.4); border-color:var(--line); background:linear-gradient(160deg,var(--surface),var(--surface-2))}
+.inputs input,.search{
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;
+  background:var(--paper); border-color:var(--line); color:var(--ink);
+}
+.inputs input:focus,.search:focus{border-color:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); outline:none; background:var(--surface)}
+.strat button{transition:all .18s ease; border-color:var(--line)}
+.strat button:hover{border-color:var(--accent); color:var(--accent); transform:translateY(-1px)}
+.strat button[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent),#B8895A); border-color:var(--accent); color:var(--paper); box-shadow:0 4px 14px var(--accent-glow)}
+
+/* footer */
+footer{background:linear-gradient(180deg,var(--surface),var(--paper)); border-top:1px solid var(--line)}
+
+/* reveal animation */
+.reveal{opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1; transform:translateY(0)}
+
+/* svc grid - avoid 3-equal slop: make first of each row span */
+@media (min-width:1001px){
+  .svc{grid-template-columns:1.35fr 1fr 1fr}
+}
+
+/* mobile */
+@media (max-width:760px){
+  .hero{padding-block:72px 56px}
+  section.row{padding-block:56px}
+  .svc{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1; transform:none; transition:none}
+  .card,.svc article,.news-list li,.hero-fig,.btn{transition:none; transform:none}
+  body::before{display:none}
+}
+
+/* === animated background orbs === */
+.bg-orbs{position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; filter:blur(10px)}
+.bg-orbs span{position:absolute; border-radius:50%; opacity:.35; mix-blend-mode:screen; will-change:transform; animation:drift 26s ease-in-out infinite}
+.bg-orbs span:nth-child(1){width:520px;height:520px; left:-120px; top:-140px; background:radial-gradient(circle, rgba(212,165,116,.55), transparent 60%); animation-duration:30s}
+.bg-orbs span:nth-child(2){width:460px;height:460px; right:-100px; top:20%; background:radial-gradient(circle, rgba(127,184,154,.45), transparent 60%); animation-duration:34s; animation-delay:-8s}
+.bg-orbs span:nth-child(3){width:380px;height:380px; left:30%; bottom:-120px; background:radial-gradient(circle, rgba(212,165,116,.4), transparent 60%); animation-duration:28s; animation-delay:-14s}
+.bg-orbs span:nth-child(4){width:420px;height:420px; right:15%; bottom:-160px; background:radial-gradient(circle, rgba(201,123,123,.35), transparent 60%); animation-duration:38s; animation-delay:-20s}
+@keyframes drift{
+  0%{transform:translate(0,0) scale(1)}
+  25%{transform:translate(60px,-40px) scale(1.08)}
+  50%{transform:translate(-40px,60px) scale(.95)}
+  75%{transform:translate(30px,30px) scale(1.04)}
+  100%{transform:translate(0,0) scale(1)}
+}
+@media (prefers-reduced-motion:reduce){
+  .bg-orbs span{animation:none}
+  .bg-orbs{display:none}
+}
+
+/* === numbers canvas background === */
+#numbg{position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:.55}
+@media (prefers-reduced-motion:reduce){#numbg{display:none}}
+</style>
+
+
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<canvas id="numbg" aria-hidden="true"></canvas>
+<div class="ticker" id="ticker" hidden><div class="wrap"><span><span lang="ka">ეროვნული ბანკის ოფიციალური კურსი</span><span lang="en">NBG official rate</span></span><span id="ticker-items"></span><span id="ticker-date"></span></div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Derivative.ge"><span class="mark" aria-hidden="true"><svg style="width:28px;height:28px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M31 82 C27 62 29 36 43 18 C42 14 40 9 40 5 C45 7 49 11 51 15 C60 15 67 21 70 30 C71 41 75 53 81 59 C84 62 83 67 79 67.5 C76 68 73 67 71 64 L68 65 C61 66 54 59 55 50 C50 58 55 72 70 82 Z M56 31 C58 28.3 62.4 28.3 64 31.5 C61.6 34.2 57.8 34 56 31 Z M76.6 61.2 C77.6 59.2 80.8 59.6 81 62 C79.8 63.4 77.2 63.2 76.6 61.2 Z" fill="#B794F6" fill-rule="evenodd"/><path d="M10 82 L10 68 L15 68 L15 82Z M17 82 L17 54 L22 54 L22 82Z M24 82 L24 40 L29 40 L29 82Z" fill="#B794F6"/><path d="M26 82 H76 V88 H26 Z M20 89 H82 C84 89 85 90 85 92 V96 H17 V92 C17 90 18 89 20 89 Z" fill="#B794F6"/></svg></span><span class="name">Derivative<span>.ge</span></span></a>
+    <nav class="main" aria-label="Main">
+      <a href="#news"><span lang="ka">სიახლეები</span><span lang="en">News</span></a>
+      <a href="#services"><span lang="ka">მომსახურება</span><span lang="en">Services</span></a>
+      <a href="#structure"><span lang="ka">სტრუქტურა</span><span lang="en">Structure</span></a>
+      <a href="#liquidity"><span lang="ka">ლიკვიდობა</span><span lang="en">Liquidity</span></a>
+      <a href="#fx"><span lang="ka">ვალუტა</span><span lang="en">FX</span></a>
+      <a href="#derivatives"><span lang="ka">დერივატივები</span><span lang="en">Derivatives</span></a>
+      <a href="#trainings"><span lang="ka">ტრეინინგები</span><span lang="en">Training</span></a>
+      <a href="#quiz"><span lang="ka">ტესტები</span><span lang="en">Quiz</span></a>
+      <a href="#contact"><span lang="ka">კონტაქტი</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-ka" data-lang="ka">ქა</button>
+      <button type="button" id="lang-en" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow"><span lang="ka">ხაზინა · რისკები · დერივატივები</span><span lang="en">Treasury · Risk · Derivatives</span></div>
+        <h1><span lang="ka">ხაზინის მართვა: <em>კონსულტაცია</em> და ცოდნა</span><span lang="en">Treasury management: <em>advice</em> and know-how</span></h1>
+        <p class="lead"><span lang="ka">საინფორმაციო და საკონსულტაციო სივრცე ბანკებისთვის, მიკროსაფინანსო ორგანიზაციებისა და კომპანიებისთვის: ლიკვიდობა, ვალუტის ყიდვა-გაყიდვა და სპრედები, აქტივ-პასივების მართვა, საპროცენტო რისკი, დაფინანსება და დერივატივები.</span><span lang="en">An information and advisory hub for banks, microfinance institutions and companies: liquidity, FX trading and spreads, asset-liability management, interest rate risk, funding and derivatives.</span></p>
+        <div class="cta">
+          <a class="btn primary" href="#services"><span lang="ka">მომსახურების სფეროები</span><span lang="en">Our services</span></a>
+          <a class="btn" href="#derivatives"><span lang="ka">დერივატივები</span><span lang="en">Derivatives</span></a>
+        </div>
+      </div>
+      <figure class="hero-fig" style="margin:0">
+        <svg viewBox="0 0 420 240" role="img" aria-label="Illustrative liquidity gap by maturity">
+          <line class="s-grid" x1="50" y1="40" x2="410" y2="40"/><line class="s-grid" x1="50" y1="85" x2="410" y2="85"/><line class="s-grid" x1="50" y1="175" x2="410" y2="175"/>
+          <rect class="s-gainbar" x="58" y="72" width="50" height="58"/><text x="83.0" y="226" text-anchor="middle">0–1M</text><rect class="s-lossbar" x="116" y="130" width="50" height="19"/><text x="141.0" y="226" text-anchor="middle">1–3M</text><rect class="s-lossbar" x="174" y="130" width="50" height="45"/><text x="199.0" y="226" text-anchor="middle">3–6M</text><rect class="s-gainbar" x="232" y="104" width="50" height="26"/><text x="257.0" y="226" text-anchor="middle">6–12M</text><rect class="s-lossbar" x="290" y="130" width="50" height="32"/><text x="315.0" y="226" text-anchor="middle">1–3Y</text><rect class="s-gainbar" x="348" y="60" width="50" height="70"/><text x="373.0" y="226" text-anchor="middle">3Y+</text>
+          <line class="s-zero" x1="50" y1="130" x2="410" y2="130"/>
+          <polyline class="s-cum" points="83.0,72 141.0,92 199.0,136 257.0,111 315.0,143 373.0,72"/>
+          <circle class="s-be" cx="83.0" cy="72" r="3.5"/><circle class="s-be" cx="141.0" cy="92" r="3.5"/><circle class="s-be" cx="199.0" cy="136" r="3.5"/><circle class="s-be" cx="257.0" cy="111" r="3.5"/><circle class="s-be" cx="315.0" cy="143" r="3.5"/><circle class="s-be" cx="373.0" cy="72" r="3.5"/>
+          <text x="8" y="134">0</text>
+          <text x="60" y="30" class="t-accent"><tspan lang="ka">კუმულაციური გეპი</tspan><tspan lang="en">cumulative gap</tspan></text>
+        </svg>
+        <figcaption><span lang="ka">სამაგალითო ილუსტრაცია: ლიკვიდობის ვადიანი გეპი — აქტივებისა და ვალდებულებების სხვაობა ვადების მიხედვით.</span><span lang="en">Illustration only: a liquidity maturity gap, the difference between assets and liabilities by time bucket.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="row" id="news">
+    <div class="wrap">
+      <div class="field"><div class="no">NEWS</div><h2><span lang="ka">სიახლეები</span><span lang="en">News</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">ხაზინის, ბაზრებისა და რეგულაციის სიახლეები.</span><span lang="en">Treasury, market and regulatory news.</span></p>
+      </div>
+      <div>
+        <ul class="news-list" id="news-list"></ul>
+        <p class="news-empty" id="news-empty"><span lang="ka">სიახლეები მალე გამოჩნდება.</span><span lang="en">News will appear here soon.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="services">
+    <div class="wrap">
+      <div class="field"><div class="no">01</div><h2><span lang="ka">მომსახურების სფეროები</span><span lang="en">Service areas</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">ხაზინის ძირითადი მიმართულებები — ლიკვიდობის მართვიდან ფულად ბაზრებამდე და დერივატივებამდე.</span><span lang="en">The core areas of treasury: information and advice.</span></p>
+      </div>
+      <div class="svc">
+<article class="hl"><div class="code">LIQ</div><h3><span lang="ka">ლიკვიდობის მართვა</span><span lang="en">Liquidity management</span></h3><p><span lang="ka">ფულადი ნაკადების პროგნოზი, ვადიანი გეპი, სტრეს-ტესტები, ბანკომატებისა და სალაროების ნაღდი ფულის ოპტიმალური მართვა.</span><span lang="en">Cash-flow forecasting, maturity gaps, stress tests and optimal cash in ATMs and branch vaults.</span></p><a class="more" href="#liquidity"><span lang="ka">დეტალურად →</span><span lang="en">Learn more →</span></a><div class="kw"><span>LCR</span><span>NSFR</span><span>ATM</span><span><span lang="ka">სალარო</span><span lang="en">Vault</span></span></div></article>
+<article><div class="code">MM</div><h3><span lang="ka">ფულადი ბაზრები</span><span lang="en">Money markets</span></h3><p><span lang="ka">მოკლევადიანი დაფინანსება და განთავსება: ბანკთაშორისი დეპოზიტები, რეპო, სახაზინო ვალდებულებები და ეროვნული ბანკის ოპერაციები.</span><span lang="en">Short-term funding and placements: interbank deposits, repo, treasury bills and central bank operations.</span></p><div class="kw"><span>Interbank</span><span>Repo</span><span>T-bills</span></div></article>
+<article><div class="code">ALM</div><h3><span lang="ka">აქტივ-პასივების მართვა</span><span lang="en">Asset-liability management</span></h3><p><span lang="ka">ბალანსის სტრუქტურა, საპროცენტო რისკი საბანკო წიგნში, წმინდა საპროცენტო შემოსავლის მგრძნობელობა.</span><span lang="en">Balance sheet structure, interest rate risk in the banking book, net interest income sensitivity.</span></p><div class="kw"><span>IRRBB</span><span>NII</span><span>EVE</span></div></article>
+<article class="hl"><div class="code">FX</div><h3><span lang="ka">ვალუტის ყიდვა-გაყიდვა და სპრედები</span><span lang="en">FX trading and spreads</span></h3><p><span lang="ka">საკონვერტაციო კურსების და სპრედების პოლიტიკა, ღია სავალუტო პოზიციის მართვა და ლიმიტები.</span><span lang="en">Conversion rate and spread policy, open currency position management and limits.</span></p><a class="more" href="#fx"><span lang="ka">დეტალურად →</span><span lang="en">Learn more →</span></a><div class="kw"><span>Bid/Ask</span><span>Spread</span><span>OCP</span></div></article>
+<article class="hl"><div class="code">DRV</div><h3><span lang="ka">დერივატივები და ჰეჯირება</span><span lang="en">Derivatives and hedging</span></h3><p><span lang="ka">ფორვარდები, სვოპები და ოფციონები რისკის შესამცირებლად: სტრუქტურა, ფასი, აღრიცხვა.</span><span lang="en">Forwards, swaps and options to reduce risk: structure, pricing, accounting.</span></p><a class="more" href="#derivatives"><span lang="ka">დეტალურად →</span><span lang="en">Learn more →</span></a><div class="kw"><span>Forward</span><span>Swap</span><span>IFRS 9</span></div></article>
+<article><div class="code">FND</div><h3><span lang="ka">დაფინანსება და კაპიტალის ბაზრები</span><span lang="en">Funding and capital markets</span></h3><p><span lang="ka">დაფინანსების წყაროების დივერსიფიკაცია, ობლიგაციები, საერთაშორისო ფინანსური ინსტიტუტები.</span><span lang="en">Diversifying funding sources, bonds and international financial institutions.</span></p><div class="kw"><span><span lang="ka">ობლიგაციები</span><span lang="en">Bonds</span></span><span>IFI</span><span>Eurobonds</span></div></article>
+<article><div class="code">FTP</div><h3><span lang="ka">ტრანსფერული ფასწარმოქმნა</span><span lang="en">Funds transfer pricing</span></h3><p><span lang="ka">ფონდების შიდა ფასი, რომელიც პროდუქტებისა და განყოფილებების მომგებიანობას სწორად აჩვენებს.</span><span lang="en">An internal price of funds that shows the true profitability of products and units.</span></p><div class="kw"><span>FTP</span><span><span lang="ka">მარჟა</span><span lang="en">Margin</span></span></div></article>
+<article><div class="code">GOV</div><h3><span lang="ka">პოლიტიკა და მმართველობა</span><span lang="en">Policy and governance</span></h3><p><span lang="ka">ხაზინის პოლიტიკა, ლიმიტების სისტემა, ALCO-ს პროცესი და რეგულაციური მოთხოვნები.</span><span lang="en">Treasury policy, limit framework, the ALCO process and regulatory requirements.</span></p><div class="kw"><span>ALCO</span><span><span lang="ka">პოლიტიკა</span><span lang="en">Policy</span></span></div></article>
+<article><div class="code">CORP</div><h3><span lang="ka">კორპორაციული ხაზინა</span><span lang="en">Corporate treasury</span></h3><p><span lang="ka">კომპანიის ფულადი სახსრების მართვა, საბანკო ურთიერთობები და სავალუტო ჰეჯირება.</span><span lang="en">Company cash management, banking relationships and FX hedging.</span></p><div class="kw"><span>Cash</span><span><span lang="ka">ჰეჯირება</span><span lang="en">Hedging</span></span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="approach">
+    <div class="wrap">
+      <div class="field"><div class="no">02</div><h2><span lang="ka">როგორ ვმუშაობთ</span><span lang="en">How we work</span></h2></div>
+      <ol class="steps"><li><h3><span lang="ka">დიაგნოსტიკა</span><span lang="en">Diagnosis</span></h3><p><span lang="ka">ვაანალიზებთ ბალანსს, რისკებს, პოლიტიკებსა და არსებულ პროცესებს.</span><span lang="en">We review the balance sheet, risks, policies and current processes.</span></p></li><li><h3><span lang="ka">მოდელი და პოლიტიკა</span><span lang="en">Model and policy</span></h3><p><span lang="ka">ვამზადებთ მოდელებს, ლიმიტებს და დოკუმენტებს თქვენს ორგანიზაციაზე მორგებით.</span><span lang="en">We build models, limits and documents tailored to your organisation.</span></p></li><li><h3><span lang="ka">დანერგვა</span><span lang="en">Implementation</span></h3><p><span lang="ka">ვეხმარებით გუნდს ახალი პროცესების, ანგარიშგებისა და ALCO-ს გამართვაში.</span><span lang="en">We help the team set up new processes, reporting and the ALCO cycle.</span></p></li><li><h3><span lang="ka">გადამზადება</span><span lang="en">Training</span></h3><p><span lang="ka">ვატარებთ ტრეინინგებს, რომ ცოდნა ორგანიზაციაში დარჩეს.</span><span lang="en">We run training so the know-how stays in-house.</span></p></li></ol>
+    </div>
+  </section>
+
+  <section class="band" id="structure">
+    <div class="wrap">
+      <div class="eyebrow">03 · <span lang="ka">სქემა</span><span lang="en">Blueprint</span></div>
+      <h2><span lang="ka">ხაზინის <em>სტრუქტურა</em> და სქემა</span><span lang="en">Treasury <em>structure</em> and flows</span></h2>
+      <p><span lang="ka">ვინ ვის ექვემდებარება, ვინ ვის აკონტროლებს და როგორ მოძრაობს ფული და რისკი ბანკის შიგნით და გარეთ.</span><span lang="en">Who reports to whom, who controls whom, and how money and risk move inside and outside the bank.</span></p>
+    </div>
+  </section>
+
+  <section class="row" id="structure-org">
+    <div class="wrap">
+      <div class="field"><div class="no">03.1</div><h2><span lang="ka">ორგანიზაციული სტრუქტურა</span><span lang="en">Organisation</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">მოვალეობების გამიჯვნა: გარიგებას დებს ერთი, აკონტროლებს მეორე, ანგარიშსწორებას ახორციელებს მესამე.</span><span lang="en">Segregation of duties: one unit trades, another controls, a third settles.</span></p>
+      </div>
+      <figure class="dg-fig"><div class="dg-scroll"><svg class="dg" viewBox="0 0 900 560" role="img" aria-label="Treasury organisation: Board and ALCO set limits; front, middle and back office are separated"><defs>
+<marker id="dg-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+<marker id="dg-as" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" style="fill:var(--muted)"/></marker>
+<marker id="dg-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+<marker id="dg-accs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" style="fill:var(--accent)"/></marker>
+</defs><rect class="dg-box" x="330" y="16" width="240" height="40" rx="3"/><text lang="ka" class="dg-t" x="450.0" y="41.0" text-anchor="middle">სამეთვალყურეო საბჭო</text><text lang="en" class="dg-t" x="450.0" y="41.0" text-anchor="middle">Supervisory Board</text><path class="dg-a" d="M450 56 L450 92" marker-end="url(#dg-a)"/><text lang="ka" class="dg-l" x="458" y="79" text-anchor="start">რისკის მადა</text><text lang="en" class="dg-l" x="458" y="79" text-anchor="start">risk appetite</text><rect class="dg-box" x="300" y="94" width="300" height="52" rx="3"/><text lang="ka" class="dg-t" x="450.0" y="116" text-anchor="middle">ALCO</text><text lang="en" class="dg-t" x="450.0" y="116" text-anchor="middle">ALCO</text><text lang="ka" class="dg-s" x="450.0" y="138" text-anchor="middle">აქტივ-პასივების კომიტეტი</text><text lang="en" class="dg-s" x="450.0" y="138" text-anchor="middle">Asset-Liability Committee</text><rect class="dg-box" x="50" y="200" width="200" height="40" rx="3"/><text lang="ka" class="dg-t" x="150.0" y="225.0" text-anchor="middle">ხაზინის ხელმძღვანელი</text><text lang="en" class="dg-t" x="150.0" y="225.0" text-anchor="middle">Head of Treasury</text><rect class="dg-box" x="350" y="200" width="200" height="40" rx="3"/><text lang="ka" class="dg-t" x="450.0" y="225.0" text-anchor="middle">რისკების დირექტორი (CRO)</text><text lang="en" class="dg-t" x="450.0" y="225.0" text-anchor="middle">Chief Risk Officer</text><rect class="dg-box" x="650" y="200" width="200" height="40" rx="3"/><text lang="ka" class="dg-t" x="750.0" y="225.0" text-anchor="middle">ოპერაციების დირექტორი</text><text lang="en" class="dg-t" x="750.0" y="225.0" text-anchor="middle">Chief Operating Officer</text><path class="dg-a" d="M300 128 L150 128 L150 198" marker-end="url(#dg-a)"/><text lang="ka" class="dg-l" x="225" y="121" text-anchor="middle">ლიმიტები, სტრატეგია</text><text lang="en" class="dg-l" x="225" y="121" text-anchor="middle">limits, strategy</text><path class="dg-a dg-dash" d="M600 128 L750 128 L750 198" marker-end="url(#dg-a)"/><text lang="ka" class="dg-l" x="675" y="121" text-anchor="middle">ანგარიშგება</text><text lang="en" class="dg-l" x="675" y="121" text-anchor="middle">reporting</text><path class="dg-a dg-dash" d="M450 146 L450 198" marker-end="url(#dg-a)"/><text lang="ka" class="dg-l" x="458" y="176" text-anchor="start">რისკის ანგარიში</text><text lang="en" class="dg-l" x="458" y="176" text-anchor="start">risk report</text><rect class="dg-frame" x="336" y="186" width="528" height="300" rx="4"/><text lang="ka" class="dg-l dg-lacc" x="852" y="478" text-anchor="end">დამოუკიდებელი ფრონტ-ოფისისგან</text><text lang="en" class="dg-l dg-lacc" x="852" y="478" text-anchor="end">independent of the front office</text><rect class="dg-hub" x="50" y="290" width="200" height="140" rx="3"/><text lang="ka" class="dg-t" x="150.0" y="312" text-anchor="middle">ფრონტ-ოფისი</text><text lang="en" class="dg-t" x="150.0" y="312" text-anchor="middle">Front office</text><text lang="ka" class="dg-s" x="150.0" y="334" text-anchor="middle">FX დილინგი</text><text lang="en" class="dg-s" x="150.0" y="334" text-anchor="middle">FX dealing</text><text lang="ka" class="dg-s" x="150.0" y="354" text-anchor="middle">ფულადი ბაზრები</text><text lang="en" class="dg-s" x="150.0" y="354" text-anchor="middle">Money markets</text><text lang="ka" class="dg-s" x="150.0" y="374" text-anchor="middle">ALM და დაფინანსება</text><text lang="en" class="dg-s" x="150.0" y="374" text-anchor="middle">ALM and funding</text><text lang="ka" class="dg-s" x="150.0" y="394" text-anchor="middle">კორპორაციული გაყიდვები</text><text lang="en" class="dg-s" x="150.0" y="394" text-anchor="middle">Corporate sales</text><rect class="dg-box" x="350" y="290" width="200" height="140" rx="3"/><text lang="ka" class="dg-t" x="450.0" y="312" text-anchor="middle">მიდლ-ოფისი</text><text lang="en" class="dg-t" x="450.0" y="312" text-anchor="middle">Middle office</text><text lang="ka" class="dg-s" x="450.0" y="334" text-anchor="middle">ლიმიტების მონიტორინგი</text><text lang="en" class="dg-s" x="450.0" y="334" text-anchor="middle">Limit monitoring</text><text lang="ka" class="dg-s" x="450.0" y="354" text-anchor="middle">P&L და VaR</text><text lang="en" class="dg-s" x="450.0" y="354" text-anchor="middle">P&L and VaR</text><text lang="ka" class="dg-s" x="450.0" y="374" text-anchor="middle">ფასების დამოწმება</text><text lang="en" class="dg-s" x="450.0" y="374" text-anchor="middle">Price verification</text><rect class="dg-box" x="650" y="290" width="200" height="140" rx="3"/><text lang="ka" class="dg-t" x="750.0" y="312" text-anchor="middle">ბექ-ოფისი</text><text lang="en" class="dg-t" x="750.0" y="312" text-anchor="middle">Back office</text><text lang="ka" class="dg-s" x="750.0" y="334" text-anchor="middle">დადასტურებები</text><text lang="en" class="dg-s" x="750.0" y="334" text-anchor="middle">Confirmations</text><text lang="ka" class="dg-s" x="750.0" y="354" text-anchor="middle">ანგარიშსწორება</text><text lang="en" class="dg-s" x="750.0" y="354" text-anchor="middle">Settlement</text><text lang="ka" class="dg-s" x="750.0" y="374" text-anchor="middle">ნოსტრო შეჯერება</text><text lang="en" class="dg-s" x="750.0" y="374" text-anchor="middle">Nostro reconciliation</text><path class="dg-a" d="M150 240 L150 288" marker-end="url(#dg-a)"/><path class="dg-a" d="M450 240 L450 288" marker-end="url(#dg-a)"/><path class="dg-a" d="M750 240 L750 288" marker-end="url(#dg-a)"/><path class="dg-a dg-acc" d="M348 330 L252 330" marker-end="url(#dg-acc)"/><text lang="ka" class="dg-l dg-lacc" x="300" y="322" text-anchor="middle">ლიმიტების</text><text lang="en" class="dg-l dg-lacc" x="300" y="322" text-anchor="middle">limit</text><text lang="ka" class="dg-l dg-lacc" x="300" y="346" text-anchor="middle">კონტროლი</text><text lang="en" class="dg-l dg-lacc" x="300" y="346" text-anchor="middle">control</text><path class="dg-a" d="M648 360 L552 360" marker-end="url(#dg-a)"/><text lang="ka" class="dg-l" x="600" y="352" text-anchor="middle">დადასტურებული</text><text lang="en" class="dg-l" x="600" y="352" text-anchor="middle">confirmed</text><text lang="ka" class="dg-l" x="600" y="376" text-anchor="middle">გარიგებები</text><text lang="en" class="dg-l" x="600" y="376" text-anchor="middle">trades</text><path class="dg-a" d="M150 430 L150 510 L750 510 L750 432" marker-end="url(#dg-a)"/><text lang="ka" class="dg-l" x="450" y="503" text-anchor="middle">გარიგების დეტალები (deal ticket)</text><text lang="en" class="dg-l" x="450" y="503" text-anchor="middle">deal tickets</text><path class="dg-a" d="M450 510 L450 432" marker-end="url(#dg-a)"/></svg></div>
+        <figcaption><span lang="ka">საბჭო ადგენს რისკის მადას, ALCO — ლიმიტებსა და სტრატეგიას. ფრონტ-ოფისი დებს გარიგებებს; მიდლ-ოფისი (რისკების დირექტორის დაქვემდებარებაში) აკონტროლებს ლიმიტებს; ბექ-ოფისი (ოპერაციები) ადასტურებს და ასრულებს ანგარიშსწორებას. პუნქტირით შემოხაზული ორი ერთეული ფრონტ-ოფისს არ ექვემდებარება.</span><span lang="en">The Board sets risk appetite and ALCO sets limits and strategy. The front office trades; the middle office, reporting to the CRO, controls limits; the back office, under operations, confirms and settles. The two units inside the dashed frame do not report to the front office.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="row" id="structure-flow">
+    <div class="wrap">
+      <div class="field"><div class="no">03.2</div><h2><span lang="ka">ფულისა და რისკის ნაკადები</span><span lang="en">Money and risk flows</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">ხაზინა ბალანსის ცენტრია: აგროვებს ბიზნესის პოზიციებს და ხურავს მათ ბაზარზე.</span><span lang="en">Treasury sits at the centre of the balance sheet: it collects positions from the business and covers them in the market.</span></p>
+      </div>
+      <figure class="dg-fig"><div class="dg-scroll"><svg class="dg" viewBox="0 0 900 440" role="img" aria-label="Treasury as the hub: business lines on the left, markets and the National Bank on the right, cash vault and ATMs below"><defs>
+<marker id="dg-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+<marker id="dg-as" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" style="fill:var(--muted)"/></marker>
+<marker id="dg-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+<marker id="dg-accs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0L0 5L10 10z" style="fill:var(--accent)"/></marker>
+</defs><rect class="dg-box" x="20" y="40" width="210" height="70" rx="3"/><text lang="ka" class="dg-t" x="125.0" y="62" text-anchor="middle">საცალო ბიზნესი</text><text lang="en" class="dg-t" x="125.0" y="62" text-anchor="middle">Retail banking</text><text lang="ka" class="dg-s" x="125.0" y="84" text-anchor="middle">დეპოზიტები, სესხები</text><text lang="en" class="dg-s" x="125.0" y="84" text-anchor="middle">deposits, loans</text><rect class="dg-box" x="20" y="160" width="210" height="70" rx="3"/><text lang="ka" class="dg-t" x="125.0" y="182" text-anchor="middle">კორპორაციული ბიზნესი</text><text lang="en" class="dg-t" x="125.0" y="182" text-anchor="middle">Corporate banking</text><text lang="ka" class="dg-s" x="125.0" y="204" text-anchor="middle">კონვერტაციები, ჰეჯი</text><text lang="en" class="dg-s" x="125.0" y="204" text-anchor="middle">conversions, hedges</text><rect class="dg-hub" x="330" y="60" width="240" height="170" rx="3"/><text lang="ka" class="dg-t" x="450.0" y="82" text-anchor="middle">ხაზინა</text><text lang="en" class="dg-t" x="450.0" y="82" text-anchor="middle">Treasury</text><text lang="ka" class="dg-s" x="450.0" y="104" text-anchor="middle">ლიკვიდობის მართვა</text><text lang="en" class="dg-s" x="450.0" y="104" text-anchor="middle">Liquidity</text><text lang="ka" class="dg-s" x="450.0" y="124" text-anchor="middle">სავალუტო პოზიცია</text><text lang="en" class="dg-s" x="450.0" y="124" text-anchor="middle">FX position</text><text lang="ka" class="dg-s" x="450.0" y="144" text-anchor="middle">ALM / საპროცენტო რისკი</text><text lang="en" class="dg-s" x="450.0" y="144" text-anchor="middle">ALM / rate risk</text><text lang="ka" class="dg-s" x="450.0" y="164" text-anchor="middle">ფულადი ბაზრები</text><text lang="en" class="dg-s" x="450.0" y="164" text-anchor="middle">Money markets</text><text lang="ka" class="dg-s" x="450.0" y="184" text-anchor="middle">FTP</text><text lang="en" class="dg-s" x="450.0" y="184" text-anchor="middle">FTP</text><rect class="dg-box" x="670" y="20" width="210" height="56" rx="3"/><text lang="ka" class="dg-t" x="775.0" y="53.0" text-anchor="middle">ბანკთაშორისი ბაზარი</text><text lang="en" class="dg-t" x="775.0" y="53.0" text-anchor="middle">Interbank market</text><rect class="dg-box" x="670" y="117" width="210" height="56" rx="3"/><text lang="ka" class="dg-t" x="775.0" y="150.0" text-anchor="middle">ეროვნული ბანკი</text><text lang="en" class="dg-t" x="775.0" y="150.0" text-anchor="middle">National Bank</text><rect class="dg-box" x="670" y="214" width="210" height="56" rx="3"/><text lang="ka" class="dg-t" x="775.0" y="247.0" text-anchor="middle">IFI და ობლიგაციები</text><text lang="en" class="dg-t" x="775.0" y="247.0" text-anchor="middle">IFIs and bonds</text><rect class="dg-box" x="330" y="330" width="240" height="56" rx="3"/><text lang="ka" class="dg-t" x="450.0" y="363.0" text-anchor="middle">ცენტრალური სალარო</text><text lang="en" class="dg-t" x="450.0" y="363.0" text-anchor="middle">Central cash vault</text><rect class="dg-box" x="20" y="330" width="210" height="56" rx="3"/><text lang="ka" class="dg-t" x="125.0" y="363.0" text-anchor="middle">ფილიალები და ბანკომატები</text><text lang="en" class="dg-t" x="125.0" y="363.0" text-anchor="middle">Branches and ATMs</text><rect class="dg-box" x="670" y="330" width="210" height="56" rx="3"/><text lang="ka" class="dg-t" x="775.0" y="363.0" text-anchor="middle">ინკასაციის სამსახური</text><text lang="en" class="dg-t" x="775.0" y="363.0" text-anchor="middle">Cash-in-transit</text><path class="dg-a" d="M232 66 L328 96" marker-end="url(#dg-a)" marker-start="url(#dg-as)"/><text lang="ka" class="dg-l" x="280" y="66" text-anchor="middle">FTP ფასი</text><text lang="en" class="dg-l" x="280" y="66" text-anchor="middle">FTP price</text><path class="dg-a" d="M232 196 L328 178" marker-end="url(#dg-a)" marker-start="url(#dg-as)"/><text lang="ka" class="dg-l" x="280" y="206" text-anchor="middle">FX ნაკადი</text><text lang="en" class="dg-l" x="280" y="206" text-anchor="middle">FX flow</text><path class="dg-a dg-acc" d="M572 100 L668 50" marker-end="url(#dg-acc)" marker-start="url(#dg-accs)"/><text lang="ka" class="dg-l dg-lacc" x="598" y="28" text-anchor="middle">პოზიციის</text><text lang="en" class="dg-l dg-lacc" x="598" y="28" text-anchor="middle">position</text><text lang="ka" class="dg-l dg-lacc" x="598" y="42" text-anchor="middle">დახურვა</text><text lang="en" class="dg-l dg-lacc" x="598" y="42" text-anchor="middle">cover</text><path class="dg-a" d="M572 145 L668 145" marker-end="url(#dg-a)" marker-start="url(#dg-as)"/><text lang="ka" class="dg-l" x="620" y="138" text-anchor="middle">რეზერვები, რეპო</text><text lang="en" class="dg-l" x="620" y="138" text-anchor="middle">reserves, repo</text><path class="dg-a" d="M572 195 L668 240" marker-end="url(#dg-a)"/><text lang="ka" class="dg-l" x="630" y="200" text-anchor="start">დაფინანსება</text><text lang="en" class="dg-l" x="630" y="200" text-anchor="start">funding</text><path class="dg-a dg-hid" d="M668 240 L572 205" marker-end="url(#dg-a)"/><path class="dg-a" d="M450 232 L450 328" marker-end="url(#dg-a)"/><text lang="ka" class="dg-l" x="458" y="286" text-anchor="start">ნაღდი ფულის ლიმიტები</text><text lang="en" class="dg-l" x="458" y="286" text-anchor="start">cash limits</text><path class="dg-a" d="M328 358 L232 358" marker-end="url(#dg-a)" marker-start="url(#dg-as)"/><text lang="ka" class="dg-l" x="280" y="350" text-anchor="middle">შევსება</text><text lang="en" class="dg-l" x="280" y="350" text-anchor="middle">refill</text><path class="dg-a" d="M572 358 L668 358" marker-end="url(#dg-a)" marker-start="url(#dg-as)"/><text lang="ka" class="dg-l" x="620" y="350" text-anchor="middle">ტრანსპორტი</text><text lang="en" class="dg-l" x="620" y="350" text-anchor="middle">transport</text><path class="dg-a dg-dash" d="M125 328 L125 232" marker-end="url(#dg-a)"/><text lang="ka" class="dg-l" x="133" y="286" text-anchor="start">გატანა / შეტანა</text><text lang="en" class="dg-l" x="133" y="286" text-anchor="start">withdrawals</text></svg></div>
+        <figcaption><span lang="ka">საცალო და კორპორაციული ბიზნესი ფულს ხაზინისგან FTP ფასით „ყიდულობს“ და „ყიდის“, კლიენტური კონვერტაციები კი ხაზინის სავალუტო პოზიციაში გროვდება. ხაზინა პოზიციას ხურავს ბანკთაშორის ბაზარზე, ეროვნულ ბანკთან მართავს რეზერვებსა და რეპოს, გრძელვადიან დაფინანსებას კი IFI-ებიდან და ობლიგაციებიდან იღებს. ქვედა რიგი ნაღდი ფულის ნაკადია: ცენტრალური სალარო ინკასაციით ავსებს ფილიალებსა და ბანკომატებს.</span><span lang="en">Retail and corporate units buy and sell funds from treasury at the FTP price, and customer conversions build up in treasury’s FX position. Treasury covers that position in the interbank market, manages reserves and repo with the National Bank, and raises long-term funding from IFIs and bonds. The bottom row is the cash flow: the central vault refills branches and ATMs through cash-in-transit.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="liquidity">
+    <div class="wrap">
+      <div class="eyebrow">04 · <span lang="ka">მიმართულება</span><span lang="en">Focus area</span> · LIQ</div>
+      <h2><span lang="ka">ლიკვიდობის <em>მართვა</em></span><span lang="en">Liquidity <em>management</em></span></h2>
+      <p><span lang="ka">როგორ შევინარჩუნოთ საკმარისი სახსრები ვალდებულებების დროულად შესასრულებლად — ჩვეულებრივ დღეებშიც და კრიზისის დროსაც.</span><span lang="en">How to keep enough cash to meet obligations on time, on ordinary days and in a crisis.</span></p>
+    </div>
+  </section>
+
+  <section class="row" id="liq-basics">
+    <div class="wrap">
+      <div class="field"><div class="no">04.1</div><h2><span lang="ka">რა არის ლიკვიდობის რისკი</span><span lang="en">What is liquidity risk</span></h2></div>
+      <div class="prose">
+        <p class="big"><span lang="ka">ლიკვიდობის რისკი არის რისკი, რომ ორგანიზაცია ვერ შეძლებს ვალდებულებების დროულად შესრულებას, მაშინაც კი, თუ ის გადახდისუნარიანია.</span><span lang="en">Liquidity risk is the risk that an organisation cannot meet its obligations on time, even when it is solvent.</span></p>
+        <p><span lang="ka">ბანკი მოკლევადიან დეპოზიტებს გრძელვადიან სესხებად გასცემს. ეს ვადიანობის ტრანსფორმაცია ბანკის საქმიანობის საფუძველია, მაგრამ ქმნის უფსკრულს: დეპოზიტი შეიძლება ხვალ გავიდეს, სესხი კი წლების შემდეგ დაიფარება.</span><span lang="en">A bank turns short-term deposits into long-term loans. This maturity transformation is the core of banking, but it creates a gap: a deposit can leave tomorrow, while a loan repays over years.</span></p>
+        <div class="uses">
+          <div><h3><span lang="ka">დაფინანსების ლიკვიდობა</span><span lang="en">Funding liquidity</span></h3><p><span lang="ka">შეგიძლიათ თუ არა ფულის მოზიდვა ან შენარჩუნება გონივრულ ფასად.</span><span lang="en">Whether you can raise or keep funds at a reasonable cost.</span></p></div>
+          <div><h3><span lang="ka">ბაზრის ლიკვიდობა</span><span lang="en">Market liquidity</span></h3><p><span lang="ka">შეგიძლიათ თუ არა აქტივის სწრაფად გაყიდვა დიდი ფასდაკლების გარეშე.</span><span lang="en">Whether you can sell an asset quickly without a large discount.</span></p></div>
+          <div><h3><span lang="ka">ფულადი ბაზრები</span><span lang="en">Money markets</span></h3><p><span lang="ka">ბანკთაშორისი დეპოზიტები, რეპო და ცენტრალური ბანკის ოპერაციები ყოველდღიური ბალანსირების ინსტრუმენტებია.</span><span lang="en">Interbank deposits, repo and central bank operations are the tools for daily balancing.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="liq-tools">
+    <div class="wrap">
+      <div class="field"><div class="no">04.2</div><h2><span lang="ka">ინსტრუმენტები და მაჩვენებლები</span><span lang="en">Tools and metrics</span></h2></div>
+      <div class="inst"><article class="card"><div class="head"><h3><span lang="ka">ვადიანი გეპი</span><span lang="en">Maturity gap</span></h3><span class="tag">GAP</span></div><p><span lang="ka">აქტივებისა და ვალდებულებების შედარება ვადების ინტერვალებში. აჩვენებს, როდის და რამდენი სახსარი შეიძლება დაგაკლდეთ.</span><span lang="en">Compares assets and liabilities by time bucket. Shows when, and by how much, you may fall short of cash.</span></p></article><article class="card"><div class="head"><h3><span lang="ka">ლიკვიდობის დაფარვის კოეფიციენტი</span><span lang="en">Liquidity Coverage Ratio</span></h3><span class="tag">LCR</span></div><p><span lang="ka">მაღალლიკვიდური აქტივები უნდა ფარავდეს 30-დღიანი სტრესის წმინდა გადინებას. ბაზელ III-ის მინიმუმი 100%-ია.</span><span lang="en">High-quality liquid assets must cover net outflows over a 30-day stress. The Basel III minimum is 100%.</span></p></article><article class="card"><div class="head"><h3><span lang="ka">სტაბილური დაფინანსების კოეფიციენტი</span><span lang="en">Net Stable Funding Ratio</span></h3><span class="tag">NSFR</span></div><p><span lang="ka">გრძელვადიანი აქტივები სტაბილური წყაროებით უნდა ფინანსდებოდეს ერთწლიან ჰორიზონტზე.</span><span lang="en">Long-term assets must be funded by stable sources over a one-year horizon.</span></p></article><article class="card"><div class="head"><h3><span lang="ka">სტრეს-ტესტირება</span><span lang="en">Stress testing</span></h3><span class="tag">STRESS</span></div><p><span lang="ka">სცენარები: დეპოზიტების გადინება, ბაზრის დახურვა, კურსის შოკი. რამდენ ხანს გაუძლებს ბალანსი?</span><span lang="en">Scenarios such as deposit runs, closed markets and FX shocks. How long would the balance sheet survive?</span></p></article><article class="card"><div class="head"><h3><span lang="ka">საგანგებო დაფინანსების გეგმა</span><span lang="en">Contingency funding plan</span></h3><span class="tag">CFP</span></div><p><span lang="ka">წინასწარ შეთანხმებული ნაბიჯები, ადრეული გაფრთხილების ინდიკატორები და პასუხისმგებლები კრიზისისთვის.</span><span lang="en">Pre-agreed actions, early-warning indicators and owners for a crisis.</span></p></article><article class="card"><div class="head"><h3><span lang="ka">ნაღდი ფული: ბანკომატები და სალაროები</span><span lang="en">Cash: ATMs and branch vaults</span></h3><span class="tag">CASH</span></div><p><span lang="ka">ნაღდი ფულის ოპტიმალური ნაშთი ბანკომატებსა და სალაროებში: საკმარისი კლიენტებისთვის, მაგრამ არა ზედმეტი, რადგან უმოქმედო ფული შემოსავალს არ მოაქვს.</span><span lang="en">The optimal cash level in ATMs and branch vaults: enough for customers, but no more, because idle cash earns nothing.</span></p><a class="more" href="#cash" style="font-weight:600;font-size:14px;text-decoration:none;color:var(--accent)"><span lang="ka">ოპტიმიზაციის კალკულატორი →</span><span lang="en">Optimisation calculator →</span></a></article></div>
+    </div>
+  </section>
+
+  <section class="row" id="cash">
+    <div class="wrap">
+      <div class="field"><div class="no">04.3</div><h2><span lang="ka">ბანკომატებისა და სალაროების ნაღდი ფული</span><span lang="en">Cash in ATMs and branch vaults</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">ბაუმოლის მოდელი: ოპტიმალური შევსება აბალანსებს ინკასაციის ხარჯს და უმოქმედო ფულის ალტერნატიულ ღირებულებას.</span><span lang="en">The Baumol model: optimal replenishment balances delivery cost against the opportunity cost of idle cash.</span></p>
+      </div>
+      <div>
+        <div class="prose" style="margin-bottom:20px">
+          <p><span lang="ka">ბანკომატში ან სალაროში ჩადებული ყოველი ლარი არის ფული, რომელიც არ გაცემულა სესხად და არ განთავსებულა ფულად ბაზარზე. რაც უფრო იშვიათად ავსებთ, მით მეტი ფული დგას უმოქმედოდ; რაც უფრო ხშირად — მით მეტია ინკასაციის ხარჯი. ოპტიმუმი ამ ორს შორისაა.</span><span lang="en">Every lari in an ATM or vault is money not lent out or placed in the money market. Refill rarely and more cash sits idle; refill often and delivery costs rise. The optimum lies between the two.</span></p>
+          <p class="formula">Q* = √(2 · D · F / i)</p>
+        </div>
+        <div class="calc">
+          <div class="seg" role="group" aria-label="Unit type">
+            <button type="button" id="c-atm" aria-pressed="true"><span lang="ka">ბანკომატი</span><span lang="en">ATM</span></button>
+            <button type="button" id="c-br" aria-pressed="false"><span lang="ka">ფილიალის სალარო</span><span lang="en">Branch vault</span></button>
+          </div>
+          <div class="calc-body">
+            <div class="inputs"><label for="c-d"><span><span lang="ka">საშუალო დღიური გატანა, ₾</span><span lang="en">Avg daily withdrawals, ₾</span></span><input id="c-d" type="number" min="0" step="1000" value="40000"></label><label for="c-f"><span><span lang="ka">ერთი ინკასაციის ხარჯი, ₾</span><span lang="en">Cost per cash delivery, ₾</span></span><input id="c-f" type="number" min="0" step="10" value="150"></label><label for="c-i"><span><span lang="ka">ალტერნატიული შემოსავალი, % წლიური</span><span lang="en">Opportunity cost, % a year</span></span><input id="c-i" type="number" min="0" step="0.5" value="10"></label><label for="c-cap"><span><span lang="ka">მაქს. ტევადობა / ლიმიტი, ₾</span><span lang="en">Max capacity / limit, ₾</span></span><input id="c-cap" type="number" min="0" step="10000" value="400000"></label><label for="c-b"><span><span lang="ka">სარეზერვო მარაგი, დღე</span><span lang="en">Safety stock, days</span></span><input id="c-b" type="number" min="0" step="0.5" value="1"></label><label for="c-n"><span><span lang="ka">ამჟამინდელი ინტერვალი, დღე</span><span lang="en">Current interval, days</span></span><input id="c-n" type="number" min="0" step="1" value="7"></label><label for="c-k"><span><span lang="ka">ერთეულების რაოდენობა</span><span lang="en">Number of units</span></span><input id="c-k" type="number" min="0" step="10" value="200"></label><p class="note"><span lang="ka">სამაგალითო მნიშვნელობები. ჩაწერეთ თქვენი მონაცემები.</span><span lang="en">Example values. Enter your own figures.</span></p></div>
+            <div class="chart-area"><svg id="c-chart" viewBox="0 0 640 320" role="img" aria-label="Annual cost by replenishment interval"></svg>
+              <div class="legend"><span><i style="background:var(--accent)"></i><span lang="ka">ჯამური ხარჯი</span><span lang="en">Total cost</span></span><span><i style="background:var(--gain)"></i><span lang="ka">უმოქმედო ფულის ხარჯი</span><span lang="en">Idle cash cost</span></span><span><i style="background:var(--loss)"></i><span lang="ka">ინკასაციის ხარჯი</span><span lang="en">Delivery cost</span></span></div>
+            </div>
+          </div>
+          <dl class="metrics">
+            <div><dt><span lang="ka">ოპტიმალური შევსება</span><span lang="en">Optimal load</span></dt><dd id="c-q">–</dd></div>
+            <div><dt><span lang="ka">ინტერვალი</span><span lang="en">Interval</span></dt><dd id="c-t">–</dd></div>
+            <div><dt><span lang="ka">ხარჯი / ერთეული / წელი</span><span lang="en">Cost / unit / year</span></dt><dd id="c-c">–</dd></div>
+            <div><dt><span lang="ka">ამჟამინდელი ხარჯი</span><span lang="en">Current cost</span></dt><dd id="c-cc">–</dd></div>
+            <div><dt><span lang="ka">დაზოგვა / წელი (ყველა)</span><span lang="en">Saving / year (all)</span></dt><dd id="c-s" class="pos">–</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="lcr">
+    <div class="wrap">
+      <div class="field"><div class="no">04.4</div><h2><span lang="ka">LCR კალკულატორი</span><span lang="en">LCR calculator</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">გამარტივებული გაანგარიშება ბაზელ III-ის კოეფიციენტებით. ეროვნული ბანკის მოთხოვნები და კოეფიციენტები შეიძლება განსხვავდებოდეს.</span><span lang="en">A simplified calculation with Basel III factors. National Bank of Georgia requirements and factors may differ.</span></p>
+      </div>
+      <div class="calc">
+        <div class="lcr-body">
+          <div class="lcr-group"><h3><span lang="ka">მაღალლიკვიდური აქტივები (HQLA)</span><span lang="en">High-quality liquid assets (HQLA)</span></h3><div class="lrow"><label for="l-l1"><span lang="ka">დონე 1 (ნაღდი ფული, ცენტრალური ბანკი, სახელმწიფო ფასიანი ქაღალდები)</span><span lang="en">Level 1 (cash, central bank, government securities)</span></label><input id="l-l1" type="number" min="0" step="10" value="420"><span class="rate">100%</span></div><div class="lrow"><label for="l-l2a"><span lang="ka">დონე 2A</span><span lang="en">Level 2A</span></label><input id="l-l2a" type="number" min="0" step="10" value="80"><span class="rate">85%</span></div><div class="lrow"><label for="l-l2b"><span lang="ka">დონე 2B</span><span lang="en">Level 2B</span></label><input id="l-l2b" type="number" min="0" step="10" value="20"><span class="rate">50%</span></div><h3 style="margin-top:8px"><span lang="ka">შემოდინება</span><span lang="en">Inflows</span></h3><div class="lrow"><label for="i-in"><span lang="ka">მოსალოდნელი შემოდინება (30 დღე)</span><span lang="en">Expected inflows (30 days)</span></label><input id="i-in" type="number" min="0" step="10" value="260"><span class="rate">≤75%</span></div><p class="note" style="font-size:12px;color:var(--muted);margin:0"><span lang="ka">თანხები მლნ ლარში, სამაგალითო მნიშვნელობები.</span><span lang="en">Amounts in GEL millions, example values.</span></p></div>
+          <div class="lcr-group"><h3><span lang="ka">30-დღიანი გადინება (სტრესი)</span><span lang="en">30-day outflows (stress)</span></h3><div class="lrow"><label for="o-rs"><span lang="ka">სტაბილური საცალო დეპოზიტები</span><span lang="en">Stable retail deposits</span></label><input id="o-rs" type="number" min="0" step="10" value="900"><span class="rate">5%</span></div><div class="lrow"><label for="o-rl"><span lang="ka">ნაკლებად სტაბილური საცალო</span><span lang="en">Less stable retail</span></label><input id="o-rl" type="number" min="0" step="10" value="600"><span class="rate">10%</span></div><div class="lrow"><label for="o-op"><span lang="ka">ოპერაციული (კორპორაციული)</span><span lang="en">Operational (corporate)</span></label><input id="o-op" type="number" min="0" step="10" value="300"><span class="rate">25%</span></div><div class="lrow"><label for="o-nc"><span lang="ka">არაოპერაციული კორპორაციული</span><span lang="en">Non-operational corporate</span></label><input id="o-nc" type="number" min="0" step="10" value="400"><span class="rate">40%</span></div><div class="lrow"><label for="o-fi"><span lang="ka">ფინანსური ინსტიტუტები</span><span lang="en">Financial institutions</span></label><input id="o-fi" type="number" min="0" step="10" value="150"><span class="rate">100%</span></div><div class="lrow"><label for="o-ot"><span lang="ka">სხვა გადინება</span><span lang="en">Other outflows</span></label><input id="o-ot" type="number" min="0" step="10" value="50"><span class="rate">100%</span></div></div>
+        </div>
+        <div class="gauge">
+          <div style="font-size:14px;color:var(--muted)">LCR <strong id="lcr-v" style="font:600 26px var(--f-mono);color:var(--ink);margin-left:6px">–</strong><span id="lcr-p" class="pill"></span></div>
+          <div class="gbar"><div class="gfill" id="lcr-f"></div><div class="gmin" style="left:40%"></div></div>
+          <div class="gscale"><span>0%</span><span style="margin-left:22%">100%</span><span>250%+</span></div>
+        </div>
+        <dl class="metrics" style="grid-template-columns:repeat(4,1fr)">
+          <div><dt>HQLA</dt><dd id="r-hq">–</dd></div>
+          <div><dt><span lang="ka">გადინება</span><span lang="en">Outflows</span></dt><dd id="r-out" class="neg">–</dd></div>
+          <div><dt><span lang="ka">შემოდინება</span><span lang="en">Inflows</span></dt><dd id="r-in" class="pos">–</dd></div>
+          <div><dt><span lang="ka">წმინდა გადინება</span><span lang="en">Net outflows</span></dt><dd id="r-net">–</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="fx">
+    <div class="wrap">
+      <div class="eyebrow">05 · <span lang="ka">მიმართულება</span><span lang="en">Focus area</span> · FX</div>
+      <h2><span lang="ka">ვალუტის ყიდვა-გაყიდვა და <em>სავალუტო სპრედები</em></span><span lang="en">Currency trading and <em>FX spreads</em></span></h2>
+      <p><span lang="ka">როგორ ყალიბდება საკონვერტაციო კურსი, რისგან შედგება სპრედი და როგორ მართავს ბანკი სავალუტო პოზიციას.</span><span lang="en">How conversion rates are set, what makes up the spread and how a bank manages its currency position.</span></p>
+    </div>
+  </section>
+
+  <section class="row" id="fx-basics">
+    <div class="wrap">
+      <div class="field"><div class="no">05.1</div><h2><span lang="ka">ყიდვის და გაყიდვის კურსი</span><span lang="en">Buy and sell rates</span></h2></div>
+      <div class="prose">
+        <p class="big"><span lang="ka">ბანკი ვალუტას ყიდულობს დაბალ კურსად და ყიდის მაღალ კურსად. სხვაობა ამ ორს შორის სპრედია.</span><span lang="en">A bank buys currency at a lower rate and sells it at a higher one. The difference is the spread.</span></p>
+        <p><span lang="ka">ორივე კურსი საშუალო საბაზრო კურსის ირგვლივ დგას — ეს არის ფასი, რომლითაც ბანკები ერთმანეთთან ვაჭრობენ. ეროვნული ბანკის ოფიციალური კურსი ორიენტირია, მაგრამ კომერციული ბანკის კურსი მას ზუსტად არ ემთხვევა.</span><span lang="en">Both rates sit around the mid market rate, the price at which banks trade with each other. The National Bank's official rate is a reference, but a commercial bank's quote does not match it exactly.</span></p>
+        <p class="formula"><span lang="ka">სპრედი</span><span lang="en">Spread</span> = <span lang="ka">გაყიდვის კურსი</span><span lang="en">Ask</span> − <span lang="ka">ყიდვის კურსი</span><span lang="en">Bid</span>  ·  <span lang="ka">სპრედი, %</span><span lang="en">Spread, %</span> = (Ask − Bid) / Mid</p>
+        <div class="uses">
+          <div><h3><span lang="ka">კლიენტისთვის</span><span lang="en">For the customer</span></h3><p><span lang="ka">სპრედი კონვერტაციის ფარული ხარჯია: რაც ფართოა, მით ნაკლებ ვალუტას იღებთ იმავე თანხაში.</span><span lang="en">The spread is the hidden cost of conversion: the wider it is, the less currency you get for the same money.</span></p></div>
+          <div><h3><span lang="ka">ბანკისთვის</span><span lang="en">For the bank</span></h3><p><span lang="ka">სპრედი საკომისიოს გარეშე შემოსავალია, რომელიც ფარავს ოპერაციულ ხარჯს და პოზიციის რისკს.</span><span lang="en">The spread is fee-free income that covers operating cost and position risk.</span></p></div>
+          <div><h3><span lang="ka">ხაზინისთვის</span><span lang="en">For treasury</span></h3><p><span lang="ka">ყოველი კლიენტური გარიგება ცვლის ღია სავალუტო პოზიციას, რომელიც ბანკთაშორის ბაზარზე უნდა დაიხუროს ან ლიმიტში დარჩეს.</span><span lang="en">Every customer deal changes the open currency position, which must be covered in the interbank market or kept within limits.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="fx-pricing">
+    <div class="wrap">
+      <div class="field"><div class="no">05.2</div><h2><span lang="ka">სპრედის მართვა</span><span lang="en">Managing the spread</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">რა განსაზღვრავს სპრედის სიგანეს და როგორ აწყობს ბანკი ტარიფების ბადეს.</span><span lang="en">What sets the width of the spread and how a bank builds its pricing grid.</span></p>
+      </div>
+      <div><div class="inst"><article class="card"><div class="head"><h3><span lang="ka">თანხა</span><span lang="en">Amount</span></h3><span class="tag">TIER</span></div><p><span lang="ka">რაც დიდია გარიგება, მით ვიწროა სპრედი. დიდ თანხაზე ბანკი ინდივიდუალურ კურსს აფიქსირებს.</span><span lang="en">The larger the deal, the narrower the spread. Large amounts get an individual quote.</span></p></article><article class="card"><div class="head"><h3><span lang="ka">არხი</span><span lang="en">Channel</span></h3><span class="tag">CHNL</span></div><p><span lang="ka">სალარო, ინტერნეტბანკი, ბარათით გადახდა და კორპორაციული დილინგი სხვადასხვა ხარჯით მუშაობს და სხვადასხვა სპრედი აქვს.</span><span lang="en">Branch, internet bank, card payments and corporate dealing have different costs and spreads.</span></p></article><article class="card"><div class="head"><h3><span lang="ka">ბაზრის მერყეობა</span><span lang="en">Volatility</span></h3><span class="tag">VOL</span></div><p><span lang="ka">კურსის მკვეთრი მოძრაობისას ბანკი სპრედს აფართოებს, რადგან პოზიციის დახურვამდე რისკი იზრდება.</span><span lang="en">When the rate moves sharply, banks widen spreads because the risk until the position is covered grows.</span></p></article><article class="card"><div class="head"><h3><span lang="ka">კონკურენცია</span><span lang="en">Competition</span></h3><span class="tag">MKT</span></div><p><span lang="ka">კლიენტები კურსებს ადარებენ. ზედმეტად ფართო სპრედი ბრუნვას ამცირებს, ზედმეტად ვიწრო — შემოსავალს.</span><span lang="en">Customers compare rates. Too wide a spread cuts volume; too narrow cuts income.</span></p></article></div><div class="tbl-wrap"><table class="fx-tbl"><thead><tr><th><span lang="ka">თანხა, USD</span><span lang="en">Amount, USD</span></th><th><span lang="ka">სალარო</span><span lang="en">Branch</span></th><th><span lang="ka">ინტერნეტბანკი</span><span lang="en">Internet bank</span></th><th><span lang="ka">კორპორაციული დილინგი</span><span lang="en">Corporate dealing</span></th></tr></thead><tbody><tr><td>&lt; 1 000</td><td>1.2%</td><td>0.8%</td><td>—</td></tr><tr><td>1 000 – 10 000</td><td>0.9%</td><td>0.6%</td><td>0.5%</td></tr><tr><td>10 000 – 100 000</td><td>0.6%</td><td>0.4%</td><td>0.3%</td></tr><tr><td>&gt; 100 000</td><td><span lang="ka">ინდივიდუალური</span><span lang="en">Individual</span></td><td><span lang="ka">ინდივიდუალური</span><span lang="en">Individual</span></td><td>0.05–0.2%</td></tr></tbody></table></div><p style="font-size:13px;color:var(--muted);margin:8px 0 0"><span lang="ka">სამაგალითო ტარიფების ბადე (სპრედი საშუალო კურსიდან ორივე მხარეს ჯამში). რეალური ციფრები ბანკის პოლიტიკაზეა დამოკიდებული.</span><span lang="en">Illustrative pricing grid (total spread around the mid rate). Actual figures depend on each bank's policy.</span></p></div>
+    </div>
+  </section>
+
+  <section class="row" id="fx-position">
+    <div class="wrap">
+      <div class="field"><div class="no">05.3</div><h2><span lang="ka">სავალუტო პოზიციის მართვა და ლიმიტები</span><span lang="en">Currency position and limits</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">ყოველი კლიენტური კონვერტაცია ცვლის ბანკის პოზიციას. ხაზინა მას აკონტროლებს ლიმიტებით და ხურავს ბანკთაშორის ბაზარზე.</span><span lang="en">Every customer conversion moves the bank’s position. Treasury controls it with limits and covers it in the interbank market.</span></p>
+      </div>
+      <div>
+        <div class="inst" style="margin-bottom:16px"><article class="card"><div class="head"><h3><span lang="ka">ღია სავალუტო პოზიცია</span><span lang="en">Open currency position</span></h3><span class="tag">OCP</span></div><p><span lang="ka">ვალუტაში აქტივებს მინუს ვალდებულებები, ბალანსგარეშე ფორვარდებისა და სვოპების ჩათვლით. დადებითი — გრძელი (long), უარყოფითი — მოკლე (short) პოზიციაა.</span><span lang="en">Assets minus liabilities in a currency, including off-balance forwards and swaps. Positive is long, negative is short.</span></p></article><article class="card"><div class="head"><h3><span lang="ka">რეგულაციური ლიმიტი</span><span lang="en">Regulatory limit</span></h3><span class="tag">REG</span></div><p><span lang="ka">ზედამხედველი ზღუდავს ღია პოზიციას რეგულაციური კაპიტალის პროცენტით. მოქმედი ზღვარი გადაამოწმეთ ეროვნული ბანკის რეგულაციაში.</span><span lang="en">The supervisor caps the open position as a percentage of regulatory capital. Check the current threshold in National Bank regulation.</span></p></article><article class="card"><div class="head"><h3><span lang="ka">შიდა ლიმიტები</span><span lang="en">Internal limits</span></h3><span class="tag">LIM</span></div><p><span lang="ka">ცალკე ლიმიტი თითო ვალუტაზე, ღამისა (overnight) და დღის შიგნით (intraday), დილერებზე, ასევე stop-loss და VaR ლიმიტები.</span><span lang="en">Separate limits per currency, overnight and intraday, per dealer, plus stop-loss and VaR limits.</span></p></article><article class="card"><div class="head"><h3><span lang="ka">ლიმიტის დადგენა</span><span lang="en">Setting a limit</span></h3><span class="tag">VaR</span></div><p><span lang="ka">რისკის მადა → დასაშვები ზარალი → პოზიციის ზომა. ლიმიტი ისეთი უნდა იყოს, რომ კურსის მოსალოდნელმა მოძრაობამ დასაშვებ ზარალს არ გადააჭარბოს.</span><span lang="en">Risk appetite → acceptable loss → position size. A limit should keep the loss from a plausible rate move within that acceptable loss.</span></p></article></div>
+        <div class="calc">
+          <div class="inline-inputs">
+            <label for="p-cap"><span><span lang="ka">რეგულაციური კაპიტალი, მლნ ₾</span><span lang="en">Regulatory capital, GEL m</span></span><input id="p-cap" type="number" step="10" value="250"></label>
+            <label for="p-tl"><span><span lang="ka">ჯამური ლიმიტი, % კაპიტალის</span><span lang="en">Total limit, % of capital</span></span><input id="p-tl" type="number" step="1" value="20"></label>
+            <label for="p-sh"><span><span lang="ka">კურსის შოკი, %</span><span lang="en">Rate shock, %</span></span><input id="p-sh" type="number" step="1" value="10"></label>
+          </div>
+          <div class="tbl-wrap" style="margin:0;border:0;border-radius:0"><table class="fx-tbl pos-tbl">
+            <thead><tr><th><span lang="ka">ვალუტა</span><span lang="en">Currency</span></th><th><span lang="ka">აქტივები</span><span lang="en">Assets</span></th><th><span lang="ka">ვალდებულებები</span><span lang="en">Liabilities</span></th><th><span lang="ka">ბალანსგარეშე</span><span lang="en">Off-balance</span></th><th><span lang="ka">ღია პოზიცია</span><span lang="en">Net position</span></th><th><span lang="ka">% კაპიტალის</span><span lang="en">% of capital</span></th><th><span lang="ka">ლიმიტი, %</span><span lang="en">Limit, %</span></th><th><span lang="ka">სტატუსი</span><span lang="en">Status</span></th><th></th></tr></thead>
+            <tbody><tr><td>USD</td><td><input id="p-a0" type="number" step="1" value="420" aria-label="assets"></td><td><input id="p-l0" type="number" step="1" value="395" aria-label="liabilities"></td><td><input id="p-o0" type="number" step="1" value="-10" aria-label="off-balance"></td><td id="p-n0">–</td><td id="p-pc0">–</td><td><input id="p-lim0" type="number" step="0.5" value="8" aria-label="limit %"></td><td class="st" id="p-st0"></td><td><span class="mini-bar"><b style="left:50%"></b><i id="p-bar0"></i></span></td></tr><tr><td>EUR</td><td><input id="p-a1" type="number" step="1" value="85" aria-label="assets"></td><td><input id="p-l1" type="number" step="1" value="92" aria-label="liabilities"></td><td><input id="p-o1" type="number" step="1" value="0" aria-label="off-balance"></td><td id="p-n1">–</td><td id="p-pc1">–</td><td><input id="p-lim1" type="number" step="0.5" value="5" aria-label="limit %"></td><td class="st" id="p-st1"></td><td><span class="mini-bar"><b style="left:50%"></b><i id="p-bar1"></i></span></td></tr><tr><td><span lang="ka">სხვა</span><span lang="en">Other</span></td><td><input id="p-a2" type="number" step="1" value="12" aria-label="assets"></td><td><input id="p-l2" type="number" step="1" value="8" aria-label="liabilities"></td><td><input id="p-o2" type="number" step="1" value="0" aria-label="off-balance"></td><td id="p-n2">–</td><td id="p-pc2">–</td><td><input id="p-lim2" type="number" step="0.5" value="2" aria-label="limit %"></td><td class="st" id="p-st2"></td><td><span class="mini-bar"><b style="left:50%"></b><i id="p-bar2"></i></span></td></tr></tbody>
+          </table></div>
+          <dl class="metrics">
+            <div><dt><span lang="ka">ჯამური ღია პოზიცია</span><span lang="en">Total open position</span></dt><dd id="p-tot">–</dd></div>
+            <div><dt><span lang="ka">% კაპიტალის</span><span lang="en">% of capital</span></dt><dd id="p-totp">–</dd></div>
+            <div><dt><span lang="ka">ლიმიტის ათვისება</span><span lang="en">Limit usage</span></dt><dd id="p-use">–</dd></div>
+            <div><dt><span lang="ka">შოკის შედეგი, მლნ ₾</span><span lang="en">Shock impact, GEL m</span></dt><dd id="p-shk">–</dd></div>
+            <div><dt><span lang="ka">ლიმიტი, მლნ ₾</span><span lang="en">Limit, GEL m</span></dt><dd id="p-lm">–</dd></div>
+          </dl>
+          <p style="font-size:12px;color:var(--muted);margin:0;padding:10px 16px;border-top:1px solid var(--line)"><span lang="ka">თანხები მლნ ლარის ეკვივალენტში, სამაგალითო მნიშვნელობები. ჯამური პოზიცია = max(გრძელი პოზიციების ჯამი, მოკლე პოზიციების ჯამი). შოკი: ლარის გაუფასურება მითითებული %-ით.</span><span lang="en">Amounts in GEL m equivalent, example values. Total position = max(sum of longs, sum of shorts). Shock: lari depreciation by the given %.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="fx-calc">
+    <div class="wrap">
+      <div class="field"><div class="no">05.4</div><h2><span lang="ka">სპრედის კალკულატორი</span><span lang="en">Spread calculator</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">კურსები სამაგალითოა და არ ასახავს მიმდინარე ბაზარს.</span><span lang="en">Rates are examples and do not reflect the current market.</span></p>
+      </div>
+      <div class="calc">
+        <div class="calc-body">
+          <div class="inputs"><label for="f-mid"><span><span lang="ka">საშუალო საბაზრო კურსი USD/GEL</span><span lang="en">Mid market rate USD/GEL</span></span><input id="f-mid" type="number" min="0" step="0.0005" value="2.7"></label><label for="f-buy"><span><span lang="ka">ბანკის ყიდვის კურსი</span><span lang="en">Bank buy rate (bid)</span></span><input id="f-buy" type="number" min="0" step="0.0005" value="2.68"></label><label for="f-sell"><span><span lang="ka">ბანკის გაყიდვის კურსი</span><span lang="en">Bank sell rate (ask)</span></span><input id="f-sell" type="number" min="0" step="0.0005" value="2.725"></label><label for="f-amt"><span><span lang="ka">კონვერტაციის თანხა, USD</span><span lang="en">Conversion amount, USD</span></span><input id="f-amt" type="number" min="0" step="500" value="10000"></label><label for="f-vol"><span><span lang="ka">თვიური ბრუნვა, მლნ USD</span><span lang="en">Monthly volume, USD m</span></span><input id="f-vol" type="number" min="0" step="5" value="50"></label></div>
+          <div><div class="ladder"><svg id="f-lad" viewBox="0 0 600 150" role="img" aria-label="Bid, mid and ask rates"></svg></div>
+            <div style="padding:0 16px 16px;display:grid;gap:6px;font-size:14px">
+              <div><span lang="ka">კლიენტი ყიდულობს</span><span lang="en">Customer buys</span> <b id="f-camt" class="mono"></b> → <span lang="ka">იხდის</span><span lang="en">pays</span> <b id="f-cpay" style="font-family:var(--f-mono)"></b> <span style="color:var(--muted)">(<span lang="ka">საშუალო კურსით</span><span lang="en">at mid</span>: <span id="f-cmid" style="font-family:var(--f-mono)"></span>)</span></div>
+              <div><span lang="ka">კლიენტი ყიდის</span><span lang="en">Customer sells</span> <b id="f-samt" class="mono"></b> → <span lang="ka">იღებს</span><span lang="en">receives</span> <b id="f-srec" style="font-family:var(--f-mono)"></b> <span style="color:var(--muted)">(<span lang="ka">საშუალო კურსით</span><span lang="en">at mid</span>: <span id="f-smid" style="font-family:var(--f-mono)"></span>)</span></div>
+            </div>
+          </div>
+        </div>
+        <dl class="metrics">
+          <div><dt><span lang="ka">სპრედი</span><span lang="en">Spread</span></dt><dd id="f-sp">–</dd></div>
+          <div><dt><span lang="ka">სპრედი, %</span><span lang="en">Spread, %</span></dt><dd id="f-spp">–</dd></div>
+          <div><dt><span lang="ka">ბაზისური პუნქტი</span><span lang="en">Basis points</span></dt><dd id="f-bps">–</dd></div>
+          <div><dt><span lang="ka">ხარჯი კლიენტს (ყიდვა)</span><span lang="en">Customer cost (buy)</span></dt><dd id="f-cc" class="neg">–</dd></div>
+          <div><dt><span lang="ka">თვიური შემოსავალი</span><span lang="en">Monthly income</span></dt><dd id="f-inc" class="pos">–</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="derivatives">
+    <div class="wrap">
+      <div class="eyebrow">06 · <span lang="ka">მიმართულება</span><span lang="en">Focus area</span> · DRV</div>
+      <h2><span lang="ka">დერივატივები ანუ <em>წარმოებული ინსტრუმენტები</em></span><span lang="en">Derivatives, or <em>derived instruments</em></span></h2>
+      <p><span lang="ka">ფორვარდები, ფიუჩერსები, ოფციონები და სვოპები — ახსნები, ქართული მაგალითები და ინტერაქტიული კალკულატორი.</span><span lang="en">Forwards, futures, options and swaps: explanations, local examples and an interactive calculator.</span></p>
+    </div>
+  </section>
+
+  <section class="row" id="basics">
+    <div class="wrap">
+      <div class="field"><div class="no">06.1</div><h2><span lang="ka">რა არის დერივატივი</span><span lang="en">What is a derivative</span></h2></div>
+      <div class="prose">
+        <p class="big"><span lang="ka">დერივატივი არის ხელშეკრულება, რომლის ღირებულება „წარმოებულია“ სხვა აქტივის — საბაზისო აქტივის — ფასიდან.</span><span lang="en">A derivative is a contract whose value is derived from the price of something else, the underlying asset.</span></p>
+        <p><span lang="ka">საბაზისო აქტივი შეიძლება იყოს ვალუტის კურსი (მაგ. USD/GEL), აქცია, ობლიგაცია, საპროცენტო განაკვეთი ან საქონელი — ნავთობი, ხორბალი, ოქრო. თავად ხელშეკრულება არ არის ეს აქტივი: ის ადგენს, ვინ ვის რამდენს გადაუხდის, როცა აქტივის ფასი შეიცვლება.</span><span lang="en">The underlying can be an exchange rate (e.g. USD/GEL), a stock, a bond, an interest rate or a commodity such as oil, wheat or gold. The contract is not the asset itself: it sets who pays whom, and how much, when the asset's price moves.</span></p>
+        <p><span lang="ka">სახელი მათემატიკასაც ეხმიანება: წარმოებული (∂) აჩვენებს, როგორ იცვლება ერთი სიდიდე მეორის ცვლილებისას. დერივატივების შეფასებაშიც ზუსტად ეს კითხვა დგას — რამდენით შეიცვლება ხელშეკრულების ფასი, თუ საბაზისო აქტივი 1 ერთეულით გაძვირდება?</span><span lang="en">The name echoes calculus too: a derivative (∂) measures how one quantity changes as another moves. Pricing derivatives asks the same question: how much does the contract's value change when the underlying rises by one unit?</span></p>
+        <p class="formula">Δ = ∂V / ∂S</p>
+        <div class="uses">
+          <div><h3><span lang="ka">ჰეჯირება</span><span lang="en">Hedging</span></h3><p><span lang="ka">რისკის შემცირება. იმპორტიორი წინასწარ აფიქსირებს დოლარის კურსს, ფერმერი — მოსავლის ფასს.</span><span lang="en">Reducing risk. An importer locks in a dollar rate; a farmer locks in a crop price.</span></p></div>
+          <div><h3><span lang="ka">სპეკულაცია</span><span lang="en">Speculation</span></h3><p><span lang="ka">ფასის მოძრაობაზე ფსონი მცირე კაპიტალით. ბერკეტი ზრდის როგორც მოგებას, ისე ზარალს.</span><span lang="en">Betting on price moves with little capital. Leverage magnifies both gains and losses.</span></p></div>
+          <div><h3><span lang="ka">არბიტრაჟი</span><span lang="en">Arbitrage</span></h3><p><span lang="ka">ფასთა შეუსაბამობიდან უმნიშვნელო, თითქმის ურისკო მოგება. სწორედ არბიტრაჟი ინარჩუნებს ბაზრებს ერთმანეთთან შესაბამისობაში.</span><span lang="en">Small, near risk-free profits from mispricing. Arbitrage keeps related markets in line.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="instruments">
+    <div class="wrap">
+      <div class="field"><div class="no">06.2</div><h2><span lang="ka">ოთხი ძირითადი ინსტრუმენტი</span><span lang="en">The four main instruments</span></h2></div>
+      <div class="inst">
+        <article class="card">
+          <div class="head"><h3><span lang="ka">ფორვარდი</span><span lang="en">Forward</span></h3><span class="tag">OTC</span></div>
+          <p><span lang="ka">ორ მხარეს შორის შეთანხმება, რომ მომავალში, დღეს დადგენილ ფასად იყიდონ ან გაყიდონ აქტივი.</span><span lang="en">An agreement between two parties to buy or sell an asset at a future date, at a price fixed today.</span></p>
+          <dl>
+            <div><dt><span lang="ka">მაგალითი</span><span lang="en">Example</span></dt><dd><span lang="ka">კომპანიამ 3 თვეში უნდა გადაიხადოს 100 000 დოლარი. ბანკთან ფორვარდით ის დღესვე აფიქსირებს USD/GEL კურსს და ლარის გაუფასურების რისკს აღარ ატარებს.</span><span lang="en">A company must pay $100,000 in 3 months. With a bank forward it fixes the USD/GEL rate today and no longer carries the risk of the lari weakening.</span></dd></div>
+            <div><dt><span lang="ka">ძირითადი რისკი</span><span lang="en">Key risk</span></dt><dd><span lang="ka">კონტრაგენტის რისკი და ვალდებულება: თუ კურსი თქვენს სასარგებლოდ შეიცვლება, სარგებელს ვერ მიიღებთ.</span><span lang="en">Counterparty risk, and it binds you: if the rate moves your way, you don't benefit.</span></dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <div class="head"><h3><span lang="ka">ფიუჩერსი</span><span lang="en">Futures</span></h3><span class="tag"><span lang="ka">ბირჟა</span><span lang="en">Exchange</span></span></div>
+          <p><span lang="ka">სტანდარტიზებული ფორვარდი, რომლითაც ვაჭრობენ ბირჟაზე. მოგება-ზარალი ყოველდღიურად აისახება მარჟის ანგარიშზე.</span><span lang="en">A standardised forward traded on an exchange. Gains and losses are settled daily through a margin account.</span></p>
+          <dl>
+            <div><dt><span lang="ka">მაგალითი</span><span lang="en">Example</span></dt><dd><span lang="ka">ავიაკომპანია ყიდულობს ნავთობის ფიუჩერსებს, რომ საწვავის გაძვირება ბილეთის ფასზე არ აისახოს.</span><span lang="en">An airline buys oil futures so that a rise in fuel prices doesn't hit ticket prices.</span></dd></div>
+            <div><dt><span lang="ka">ძირითადი რისკი</span><span lang="en">Key risk</span></dt><dd><span lang="ka">მარჟინ ქოლი: ფასის მკვეთრი მოძრაობისას დამატებითი თანხის შეტანა მოგიწევთ.</span><span lang="en">Margin calls: a sharp move can force you to post more cash.</span></dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <div class="head"><h3><span lang="ka">ოფციონი</span><span lang="en">Option</span></h3><span class="tag"><span lang="ka">ბირჟა / OTC</span><span lang="en">Exchange / OTC</span></span></div>
+          <p><span lang="ka">უფლება, მაგრამ არა ვალდებულება, იყიდოთ (ქოლი) ან გაყიდოთ (ფუთი) აქტივი შესრულების ფასად. უფლებაში იხდით პრემიას.</span><span lang="en">The right, not the obligation, to buy (call) or sell (put) an asset at the strike price. You pay a premium for that right.</span></p>
+          <dl>
+            <div><dt><span lang="ka">მაგალითი</span><span lang="en">Example</span></dt><dd><span lang="ka">ინვესტორი 5 ლარად ყიდულობს ქოლს 105-ლარიან სტრაიქზე. თუ აქცია 120 ლარამდე გაძვირდა, მოგება 10 ლარია; თუ გაიაფდა, კარგავს მხოლოდ 5-ს.</span><span lang="en">An investor pays ₾5 for a call struck at ₾105. If the stock reaches ₾120 the profit is ₾10; if it falls, the loss is only ₾5.</span></dd></div>
+            <div><dt><span lang="ka">ძირითადი რისკი</span><span lang="en">Key risk</span></dt><dd><span lang="ka">მყიდველისთვის — პრემიის დაკარგვა; გამყიდველისთვის — შესაძლოა შეუზღუდავი ზარალი.</span><span lang="en">For the buyer, losing the premium; for the seller, potentially unlimited loss.</span></dd></div>
+          </dl>
+        </article>
+        <article class="card">
+          <div class="head"><h3><span lang="ka">სვოპი</span><span lang="en">Swap</span></h3><span class="tag">OTC</span></div>
+          <p><span lang="ka">შეთანხმება ფულადი ნაკადების გაცვლაზე — მაგალითად, ფიქსირებული პროცენტის ცვლადზე ან ერთი ვალუტის მეორეზე.</span><span lang="en">An agreement to exchange cash flows, for example fixed interest for floating, or one currency for another.</span></p>
+          <dl>
+            <div><dt><span lang="ka">მაგალითი</span><span lang="en">Example</span></dt><dd><span lang="ka">კომპანიას აქვს ცვლადგანაკვეთიანი სესხი. საპროცენტო სვოპით ის ცვლად გადასახადს ფიქსირებულით ცვლის და ბიუჯეტს წინასწარ გეგმავს.</span><span lang="en">A company has a floating-rate loan. With an interest rate swap it turns the floating payments into fixed ones and can plan its budget.</span></dd></div>
+            <div><dt><span lang="ka">ძირითადი რისკი</span><span lang="en">Key risk</span></dt><dd><span lang="ka">განაკვეთის რისკი და კონტრაგენტის რისკი გრძელვადიან ხელშეკრულებაზე.</span><span lang="en">Rate risk and counterparty risk over a long contract.</span></dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="calculator">
+    <div class="wrap">
+      <div class="field"><div class="no">06.3</div><h2><span lang="ka">შედეგის კალკულატორი</span><span lang="en">Payoff calculator</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">ოფციონის პრემია ითვლება ბლეკ-შოულზის მოდელით (ევროპული ოფციონი, დივიდენდის გარეშე).</span><span lang="en">Option premiums use the Black–Scholes model (European option, no dividends).</span></p>
+      </div>
+      <div class="calc">
+        <div class="strat" role="group" aria-label="Strategy" id="strat"></div>
+        <div class="calc-body">
+          <div class="inputs">
+            <label for="in-s"><span><span lang="ka">აქტივის ფასი</span><span lang="en">Spot price</span> S₀</span><input id="in-s" type="number" step="1" min="1" value="100"></label>
+            <label for="in-k"><span><span lang="ka">შესრულების ფასი</span><span lang="en">Strike</span> K</span><input id="in-k" type="number" step="1" min="1" value="105"></label>
+            <label for="in-t"><span><span lang="ka">ვადა, დღე</span><span lang="en">Term, days</span></span><input id="in-t" type="number" step="1" min="1" value="180"></label>
+            <label for="in-r"><span><span lang="ka">ურისკო განაკვეთი, %</span><span lang="en">Risk-free rate, %</span></span><input id="in-r" type="number" step="0.25" value="8"></label>
+            <label for="in-v"><span><span lang="ka">ვოლატილობა σ, %</span><span lang="en">Volatility σ, %</span></span><input id="in-v" type="number" step="1" min="1" value="25"></label>
+            <p class="note"><span lang="ka">მნიშვნელობები სამაგალითოა. ცვალეთ და გრაფიკი მაშინვე განახლდება.</span><span lang="en">Values are examples. Change them and the chart updates instantly.</span></p>
+          </div>
+          <div class="chart-area"><svg id="chart" viewBox="0 0 640 340" role="img" aria-label="Payoff chart"></svg></div>
+        </div>
+        <dl class="metrics">
+          <div><dt><span lang="ka">პრემია</span><span lang="en">Premium</span></dt><dd id="m-prem">–</dd></div>
+          <div><dt><span lang="ka">უზარალობის წერტ.</span><span lang="en">Breakeven</span></dt><dd id="m-be">–</dd></div>
+          <div><dt><span lang="ka">მაქს. მოგება</span><span lang="en">Max profit</span></dt><dd id="m-max" class="pos">–</dd></div>
+          <div><dt><span lang="ka">მაქს. ზარალი</span><span lang="en">Max loss</span></dt><dd id="m-min" class="neg">–</dd></div>
+          <div><dt><span lang="ka">დელტა</span><span lang="en">Delta</span> Δ</dt><dd id="m-delta">–</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="fwd-pricing">
+    <div class="wrap">
+      <div class="field"><div class="no">06.4</div><h2><span lang="ka">როგორ ითვლება ფორვარდის ფასი</span><span lang="en">How a forward is priced</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">ფორვარდი პროგნოზი არ არის. მისი ფასი ორი ვალუტის საპროცენტო განაკვეთების სხვაობიდან გამოდის.</span><span lang="en">A forward is not a forecast. Its price comes from the interest rate difference between two currencies.</span></p>
+      </div>
+      <div>
+        <div class="prose" style="margin-bottom:20px">
+          <p><span lang="ka">წარმოიდგინეთ, რომ დოლარი 6 თვეში გჭირდებათ. შეგიძლიათ დღესვე იყიდოთ სპოტზე და 6 თვე დოლარის დეპოზიტზე დადოთ, ან ლარი 6 თვე ლარის დეპოზიტზე გაჩეროთ და შემდეგ იყიდოთ. ორივე გზამ ერთი შედეგი უნდა მოგცეთ, თორემ ურისკო მოგება (არბიტრაჟი) გაჩნდება. ეს არის <b>დაფარული საპროცენტო პარიტეტი</b>.</span><span lang="en">Say you need dollars in 6 months. You can buy them spot today and hold them on a USD deposit, or hold lari on a GEL deposit and buy later. Both routes must cost the same, or there would be risk-free profit (arbitrage). This is <b>covered interest parity</b>.</span></p>
+          <p class="formula">F = S × (1 + r<sub>GEL</sub> × d/365) / (1 + r<sub>USD</sub> × d/360)</p>
+          <p><span lang="ka">ლარის განაკვეთი დოლარისაზე მაღალია, ამიტომ ფორვარდული კურსი სპოტზე მაღალი გამოდის (ფორვარდული პრემია). ეს ლარის გაუფასურების პროგნოზი არ არის, ეს განაკვეთების სხვაობის ფასია. სხვაობას F − S ფორვარდული პუნქტები ჰქვია. ლარი ACT/365 კონვენციით ითვლება, დოლარი და ევრო ACT/360-ით.</span><span lang="en">Because the GEL rate is above the USD rate, the forward is above spot (a forward premium). That is not a forecast of lari weakness; it is the price of the rate gap. F − S is called the forward points. GEL uses the ACT/365 day count, USD and EUR use ACT/360.</span></p>
+        </div>
+        <div class="calc">
+          <div class="seg" role="group" aria-label="Direction">
+            <button type="button" id="fw-dir-buy" aria-pressed="true"><span lang="ka">ვყიდულობ დოლარს (ბანკი მყიდის)</span><span lang="en">I buy USD (bank sells)</span></button>
+            <button type="button" id="fw-dir-sell" aria-pressed="false"><span lang="ka">ვყიდი დოლარს (ბანკი მყიდულობს)</span><span lang="en">I sell USD (bank buys)</span></button>
+          </div>
+          <div class="calc-body">
+            <div class="inputs"><label for="fw-s"><span><span lang="ka">სპოტ კურსი USD/GEL</span><span lang="en">Spot USD/GEL</span></span><input id="fw-s" type="number" step="0.0005" value="2.7"></label><label for="fw-rd"><span><span lang="ka">ლარის განაკვეთი, %</span><span lang="en">GEL rate, %</span></span><input id="fw-rd" type="number" step="0.05" value="8.0"></label><label for="fw-rf"><span><span lang="ka">დოლარის განაკვეთი, %</span><span lang="en">USD rate, %</span></span><input id="fw-rf" type="number" step="0.05" value="4.5"></label><label for="fw-d"><span><span lang="ka">ვადა, დღე</span><span lang="en">Term, days</span></span><input id="fw-d" type="number" step="1" value="180"></label><label for="fw-n"><span><span lang="ka">თანხა, USD</span><span lang="en">Amount, USD</span></span><input id="fw-n" type="number" step="1000" value="100000"></label><label for="fw-b"><span><span lang="ka">ბანკის შეთავაზება (არასავალდებულო)</span><span lang="en">Bank quote (optional)</span></span><input id="fw-b" type="number" step="0.0005" value="2.77"></label><p class="note"><span lang="ka">სამაგალითო მნიშვნელობები, არ ასახავს მიმდინარე ბაზარს.</span><span lang="en">Example values, not current market data.</span></p></div>
+            <div style="padding:16px;min-width:0"><ol class="steps-calc" id="fw-steps"></ol></div>
+          </div>
+          <dl class="metrics">
+            <div><dt><span lang="ka">ფორვარდული კურსი</span><span lang="en">Forward rate</span></dt><dd id="fw-f">–</dd></div>
+            <div><dt><span lang="ka">ფორვარდული პუნქტები</span><span lang="en">Forward points</span></dt><dd id="fw-pts">–</dd></div>
+            <div><dt><span lang="ka">პრემია, % წლიური</span><span lang="en">Premium, % p.a.</span></dt><dd id="fw-pp">–</dd></div>
+            <div><dt><span lang="ka">ბანკის მარჟა</span><span lang="en">Bank margin</span></dt><dd id="fw-bm">–</dd></div>
+            <div><dt id="fw-over-l"><span lang="ka">ზედმეტი გადახდა, ₾</span><span lang="en">Overpayment, GEL</span></dt><dd id="fw-over" class="neg">–</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="swap-pricing">
+    <div class="wrap">
+      <div class="field"><div class="no">06.5</div><h2><span lang="ka">როგორ ითვლება სვოპის ფასი</span><span lang="en">How a swap is priced</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">სვოპის ფასი არის ფიქსირებული განაკვეთი, რომლითაც ორივე მხარის მომავალი გადახდების დღევანდელი ღირებულება თანაბარია.</span><span lang="en">A swap’s price is the fixed rate that makes the present value of both sides’ future payments equal.</span></p>
+      </div>
+      <div>
+        <div class="prose" style="margin-bottom:20px">
+          <p><b><span lang="ka">სავალუტო სვოპი (FX swap).</span><span lang="en">FX swap.</span></b> <span lang="ka">ეს არის სპოტ გარიგება და საპირისპირო ფორვარდი ერთად. მისი „ფასი“ სვოპის პუნქტებია, ანუ იგივე ფორვარდული პუნქტები (F − S), რომლებიც ზემოთ ითვლება. ბანკები სვოპს ხშირად ერთი ვალუტით მეორე ვალუტის მოსაზიდად იყენებენ.</span><span lang="en">It is a spot deal plus an opposite forward. Its “price” is the swap points, the same forward points (F − S) calculated above. Banks often use it to raise one currency against another.</span></p>
+          <p><b><span lang="ka">საპროცენტო სვოპი (IRS).</span><span lang="en">Interest rate swap (IRS).</span></b> <span lang="ka">ერთი მხარე ფიქსირებულ განაკვეთს იხდის, მეორე ცვლადს. დადების დღეს სვოპის ღირებულება ნულია, ამიტომ ფიქსირებული განაკვეთი ისე ირჩევა, რომ ფიქსირებული ნაკადების დღევანდელი ღირებულება ცვლადი ნაკადების ღირებულებას გაუტოლდეს. ცვლადი მხარე ყოველთვის ნომინალის ტოლი ღირს, ამიტომ ფორმულა მარტივდება:</span><span lang="en">One side pays fixed, the other floating. At inception the swap is worth zero, so the fixed rate is set so that the fixed payments’ present value equals the floating leg’s. The floating leg is worth par, which simplifies the formula to:</span></p>
+          <p class="formula">s = (1 − DF<sub>n</sub>) / Σ (τ<sub>i</sub> × DF<sub>i</sub>)   ·   DF<sub>t</sub> = 1 / (1 + z<sub>t</sub>)<sup>t</sup></p>
+          <p><span lang="ka">DF დისკონტ-ფაქტორია, z — t-წლიანი ნულკუპონიანი განაკვეთი, τ — პერიოდის სიგრძე წლებში. მოქმედი სვოპის ღირებულება (MTM) არის ბაზრის ახლანდელ და ხელშეკრულების განაკვეთებს შორის სხვაობა, გამრავლებული ანუიტეტზე Σ τ × DF და ნომინალზე.</span><span lang="en">DF is the discount factor, z the t-year zero rate, τ the period length in years. An existing swap’s value (MTM) is the gap between today’s market swap rate and the contract rate, times the annuity Σ τ × DF, times the notional.</span></p>
+        </div>
+        <div class="calc">
+          <div class="inline-inputs">
+            <label for="sw-t"><span><span lang="ka">ვადა, წელი</span><span lang="en">Tenor, years</span></span><input id="sw-t" type="number" min="1" max="5" step="1" value="5"></label>
+            <label for="sw-n"><span><span lang="ka">ნომინალი, ₾</span><span lang="en">Notional, GEL</span></span><input id="sw-n" type="number" step="100000" value="10000000"></label>
+            <label for="sw-k"><span><span lang="ka">ხელშეკრულების ფიქსირებული განაკვეთი, %</span><span lang="en">Contract fixed rate, %</span></span><input id="sw-k" type="number" step="0.05" value="7.0"></label>
+          </div>
+          <div class="tbl-wrap" style="margin:0;border:0;border-radius:0"><table class="fx-tbl curve-tbl">
+            <thead><tr><th><span lang="ka">წელი</span><span lang="en">Year</span></th><th><span lang="ka">ნულკუპონიანი განაკვეთი, %</span><span lang="en">Zero rate, %</span></th><th><span lang="ka">დისკონტ-ფაქტორი</span><span lang="en">Discount factor</span></th></tr></thead>
+            <tbody><tr><td>1</td><td><input id="sw-z1" type="number" step="0.05" value="8.0" aria-label="zero rate year 1"></td><td id="sw-df1">–</td></tr><tr><td>2</td><td><input id="sw-z2" type="number" step="0.05" value="7.8" aria-label="zero rate year 2"></td><td id="sw-df2">–</td></tr><tr><td>3</td><td><input id="sw-z3" type="number" step="0.05" value="7.6" aria-label="zero rate year 3"></td><td id="sw-df3">–</td></tr><tr><td>4</td><td><input id="sw-z4" type="number" step="0.05" value="7.5" aria-label="zero rate year 4"></td><td id="sw-df4">–</td></tr><tr><td>5</td><td><input id="sw-z5" type="number" step="0.05" value="7.4" aria-label="zero rate year 5"></td><td id="sw-df5">–</td></tr></tbody></table></div>
+          <dl class="metrics" style="grid-template-columns:repeat(4,1fr)">
+            <div><dt><span lang="ka">სვოპის განაკვეთი</span><span lang="en">Swap rate</span></dt><dd id="sw-s">–</dd></div>
+            <div><dt><span lang="ka">ანუიტეტი Σ τ·DF</span><span lang="en">Annuity Σ τ·DF</span></dt><dd id="sw-a">–</dd></div>
+            <div><dt><span lang="ka">MTM, ფიქს. გადამხდელი</span><span lang="en">MTM, fixed payer</span></dt><dd id="sw-mp">–</dd></div>
+            <div><dt><span lang="ka">MTM, ფიქს. მიმღები</span><span lang="en">MTM, fixed receiver</span></dt><dd id="sw-mr">–</dd></div>
+          </dl>
+          <p style="font-size:12px;color:var(--muted);margin:0;padding:10px 16px;border-top:1px solid var(--line)"><span lang="ka">გამარტივებული: წლიური გადახდები, წლიური კაპიტალიზაცია, ერთი მრუდი დისკონტირებისთვის და პროგნოზისთვის. მრუდი სამაგალითოა.</span><span lang="en">Simplified: annual payments and compounding, one curve for discounting and projection. The curve is an example.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="trainings">
+    <div class="wrap">
+      <div class="field"><div class="no">07</div><h2><span lang="ka">ტრეინინგები</span><span lang="en">Training</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">ხაზინისა და დერივატივების პროგრამები — საფუძვლებიდან პროფესიულ დონემდე. თითოეული მოდული მოიცავს პრაქტიკულ სავარჯიშოებს.</span><span lang="en">Treasury and derivatives programmes, from the basics to professional level. Every module includes hands-on exercises.</span></p>
+      </div>
+      <div>
+        <h3 class="why-title"><span lang="ka">რატომ არის ტრეინინგები მნიშვნელოვანი</span><span lang="en">Why training matters</span></h3>
+        <div class="why"><div><h3><span lang="ka">ზარალი ხშირად არცოდნიდან მოდის</span><span lang="en">Losses often come from not knowing</span></h3><p><span lang="ka">დერივატივი ბერკეტით მუშაობს: მცირე შეცდომა სწრაფად იქცევა დიდ ზარალად. ვინც არ იცის, როგორ იქცევა პოზიცია ბაზრის მოძრაობისას, ის რისკს ვერ აკონტროლებს.</span><span lang="en">Derivatives run on leverage, so a small mistake turns into a large loss fast. If you don't know how a position behaves when the market moves, you can't control its risk.</span></p></div><div><h3><span lang="ka">კომპანიებს სჭირდებათ დაცვა კურსის რყევისგან</span><span lang="en">Companies need protection from FX swings</span></h3><p><span lang="ka">იმპორტიორები, ექსპორტიორები და დოლარში დაკრედიტებული ბიზნესები ყოველდღიურად ატარებენ ლარის კურსის რისკს. ჰეჯირების ცოდნა მოგებას პროგნოზირებადს ხდის.</span><span lang="en">Importers, exporters and dollar borrowers carry lari exchange-rate risk every day. Knowing how to hedge makes earnings predictable.</span></p></div><div><h3><span lang="ka">ბანკის შეთავაზების სწორად შეფასება</span><span lang="en">Judging a bank's offer properly</span></h3><p><span lang="ka">როცა ბანკი ფორვარდს ან სვოპს გთავაზობთ, უნდა გესმოდეთ ფასი, პირობები და რას თმობთ სანაცვლოდ. ცოდნა მოლაპარაკებაში ძლიერ პოზიციას გაძლევთ.</span><span lang="en">When a bank offers a forward or swap, you should understand the price, the terms and what you give up. Knowledge puts you in a stronger negotiating position.</span></p></div><div><h3><span lang="ka">ქართულ ენაზე რესურსი ცოტაა</span><span lang="en">Few resources exist in Georgian</span></h3><p><span lang="ka">ხაზინისა და დერივატივების შესახებ მასალის უმეტესობა ინგლისურადაა. ჩვენი ტრეინინგები ტერმინებს და მაგალითებს ქართულ ბაზარზე ხსნის.</span><span lang="en">Most material on treasury and derivatives is in English. Our training explains the terms and examples in the context of the Georgian market.</span></p></div></div>
+        <div class="tracks">
+        <article class="track">
+          <div class="lvl">Treasury · <span lang="ka">ბანკებისთვის</span><span lang="en">For banks</span></div>
+          <h3><span lang="ka">ხაზინა, ლიკვიდობა და ALM</span><span lang="en">Treasury, liquidity and ALM</span></h3>
+          <p class="who"><span lang="ka">ბანკებისა და მიკროსაფინანსო ორგანიზაციების ხაზინის, ფინანსებისა და რისკის გუნდებისთვის.</span><span lang="en">For treasury, finance and risk teams at banks and microfinance institutions.</span></p>
+          <ol><li><span lang="ka">ლიკვიდობის რისკი, LCR და NSFR</span><span lang="en">Liquidity risk, LCR and NSFR</span></li><li><span lang="ka">საპროცენტო რისკი საბანკო წიგნში (IRRBB)</span><span lang="en">Interest rate risk in the banking book (IRRBB)</span></li><li><span lang="ka">ტრანსფერული ფასწარმოქმნა (FTP)</span><span lang="en">Funds transfer pricing (FTP)</span></li><li><span lang="ka">ALCO, ლიმიტები და ანგარიშგება</span><span lang="en">ALCO, limits and reporting</span></li><li><span lang="ka">სტრეს-ტესტირება და საგანგებო დაფინანსების გეგმა</span><span lang="en">Stress testing and the contingency funding plan</span></li></ol>
+          <div class="meta"><span lang="ka">თარიღები და ფასი: მალე</span><span lang="en">Dates and fees: coming soon</span></div>
+        </article>
+        <article class="track">
+          <div class="lvl">Level 1 · <span lang="ka">საწყისი</span><span lang="en">Foundation</span></div>
+          <h3><span lang="ka">დერივატივების საფუძვლები</span><span lang="en">Derivatives foundations</span></h3>
+          <p class="who"><span lang="ka">დამწყებთათვის, სტუდენტებისთვის და ფინანსებში ახალი თანამშრომლებისთვის.</span><span lang="en">For beginners, students and staff new to finance.</span></p>
+          <ol><li><span lang="ka">საბაზისო აქტივი და ხელშეკრულების სტრუქტურა</span><span lang="en">Underlyings and contract structure</span></li><li><span lang="ka">ფორვარდი და ფიუჩერსი, მარჟა</span><span lang="en">Forwards, futures and margin</span></li><li><span lang="ka">ოფციონები: ქოლი, ფუთი, პრემია</span><span lang="en">Options: calls, puts, premium</span></li><li><span lang="ka">სვოპების შესავალი</span><span lang="en">Introduction to swaps</span></li><li><span lang="ka">პრაქტიკა: შედეგის გრაფიკების აგება</span><span lang="en">Practice: building payoff diagrams</span></li></ol>
+          <div class="meta"><span lang="ka">თარიღები და ფასი: მალე</span><span lang="en">Dates and fees: coming soon</span></div>
+        </article>
+        <article class="track">
+          <div class="lvl">Level 2 · <span lang="ka">საშუალო</span><span lang="en">Intermediate</span></div>
+          <h3><span lang="ka">ოფციონების შეფასება და რისკები</span><span lang="en">Option pricing and risk</span></h3>
+          <p class="who"><span lang="ka">ტრეიდერებისთვის, ანალიტიკოსებისთვის და ინვესტორებისთვის.</span><span lang="en">For traders, analysts and investors.</span></p>
+          <ol><li><span lang="ka">ბლეკ-შოულზის მოდელი და მისი დაშვებები</span><span lang="en">Black–Scholes and its assumptions</span></li><li><span lang="ka">ბინომური მოდელი</span><span lang="en">The binomial model</span></li><li><span lang="ka">„ბერძნულები“: დელტა, გამა, თეტა, ვეგა</span><span lang="en">The Greeks: delta, gamma, theta, vega</span></li><li><span lang="ka">იმპლიციტური ვოლატილობა</span><span lang="en">Implied volatility</span></li><li><span lang="ka">სტრატეგიები: სპრედები, სტრედლი, კოლარი</span><span lang="en">Strategies: spreads, straddle, collar</span></li></ol>
+          <div class="meta"><span lang="ka">თარიღები და ფასი: მალე</span><span lang="en">Dates and fees: coming soon</span></div>
+        </article>
+        <article class="track">
+          <div class="lvl">Level 3 · <span lang="ka">პროფესიონალური</span><span lang="en">Professional</span></div>
+          <h3><span lang="ka">ჰეჯირება კომპანიებისა და ბანკებისთვის</span><span lang="en">Hedging for companies and banks</span></h3>
+          <p class="who"><span lang="ka">ხაზინის, რისკ-მენეჯმენტის და ფინანსური დეპარტამენტებისთვის.</span><span lang="en">For treasury, risk and finance teams.</span></p>
+          <ol><li><span lang="ka">სავალუტო რისკი და ლარის ჰეჯირება</span><span lang="en">FX risk and hedging the lari</span></li><li><span lang="ka">საპროცენტო განაკვეთის სვოპები</span><span lang="en">Interest rate swaps</span></li><li><span lang="ka">ჰეჯის ეფექტიანობა და IFRS 9</span><span lang="en">Hedge effectiveness and IFRS 9</span></li><li><span lang="ka">კონტრაგენტის რისკი და ISDA ხელშეკრულება</span><span lang="en">Counterparty risk and the ISDA agreement</span></li><li><span lang="ka">ქეისი: ჰეჯირების პოლიტიკის შედგენა</span><span lang="en">Case study: drafting a hedging policy</span></li></ol>
+          <div class="meta"><span lang="ka">თარიღები და ფასი: მალე</span><span lang="en">Dates and fees: coming soon</span></div>
+        </article>
+        </div>
+        <div class="enroll">
+          <div>
+            <h3><span lang="ka">დარეგისტრირდით ან მოითხოვეთ კორპორაციული ტრეინინგი</span><span lang="en">Sign up or request corporate training</span></h3>
+            <p><span lang="ka">მოგვწერეთ, რომელი დონე გაინტერესებთ. გუნდებისთვის პროგრამას ვადგენთ ინდივიდუალურად.</span><span lang="en">Tell us which level interests you. For teams we tailor the programme.</span></p>
+          </div>
+          <div class="mail"><code id="mail-addr">info@derivative.ge</code><button type="button" id="mail-copy"><span lang="ka">კოპირება</span><span lang="en">Copy</span></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="quiz">
+    <div class="wrap">
+      <div class="field"><div class="no">08</div><h2><span lang="ka">შეამოწმე ცოდნა</span><span lang="en">Test yourself</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">სამი დონე, თითოეულში 10 კითხვა: ეკონომიკა, ხაზინა და სახაზინო პროდუქტები. პასუხის არჩევისთანავე ნახავთ ახსნას.</span><span lang="en">Three levels of 10 questions each on economics, treasury and treasury products. You see the explanation as soon as you answer.</span></p>
+      </div>
+      <div>
+        <div class="qz-head">
+          <div class="seg" role="group" aria-label="Level" style="padding:0;border:0">
+            <button type="button" id="qz-easy" data-l="easy" aria-pressed="true"><span lang="ka">მარტივი</span><span lang="en">Easy</span></button>
+            <button type="button" id="qz-medium" data-l="medium" aria-pressed="false"><span lang="ka">საშუალო</span><span lang="en">Medium</span></button>
+            <button type="button" id="qz-hard" data-l="hard" aria-pressed="false"><span lang="ka">რთული</span><span lang="en">Hard</span></button>
+          </div>
+          <div class="qz-score"><span lang="ka">ქულა</span><span lang="en">Score</span> <b id="qz-score">0</b> / <span id="qz-answered">0</span> · <span id="qz-total">10</span></div>
+        </div>
+        <ol class="qz-list" id="qz-list"><li><span lang="ka">კითხვები იტვირთება…</span><span lang="en">Loading questions…</span></li></ol>
+        <div class="qz-done" id="qz-done" hidden><p id="qz-result"></p><button type="button" class="btn primary" id="qz-retry" style="cursor:pointer"><span lang="ka">თავიდან</span><span lang="en">Try again</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="glossary">
+    <div class="wrap">
+      <div class="field"><div class="no">09</div><h2><span lang="ka">ლექსიკონი</span><span lang="en">Glossary</span></h2></div>
+      <div>
+        <label for="q" class="eyebrow" style="display:block;margin-bottom:6px"><span lang="ka">ტერმინის ძიება</span><span lang="en">Search terms</span></label>
+        <input id="q" class="search" type="search" autocomplete="off">
+        <dl class="gloss" id="gloss"></dl>
+        <p class="empty" id="gloss-empty" hidden><span lang="ka">ტერმინი ვერ მოიძებნა.</span><span lang="en">No matching term.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="articles">
+    <div class="wrap">
+      <div class="field"><div class="no">10</div><h2><span lang="ka">სტატიები</span><span lang="en">Articles</span></h2></div>
+      <ul class="arts">
+        <li><div><h3><span lang="ka">ლიკვიდობის ვადიანი გეპი: როგორ ავაგოთ</span><span lang="en">Building a liquidity maturity gap</span></h3><p><span lang="ka">ვადების ბაკეტები, დაშვებები და შედეგის წაკითხვა.</span><span lang="en">Time buckets, assumptions and how to read the result.</span></p></div><span class="tag"><span lang="ka">მზადდება</span><span lang="en">Coming soon</span></span></li>
+        <li><div><h3><span lang="ka">FTP — რატომ სჭირდება ბანკს შიდა ფასი</span><span lang="en">FTP: why a bank needs an internal price of funds</span></h3><p><span lang="ka">როგორ აჩვენებს სწორ მომგებიანობას პროდუქტების მიხედვით.</span><span lang="en">How it reveals true profitability by product.</span></p></div><span class="tag"><span lang="ka">მზადდება</span><span lang="en">Coming soon</span></span></li>
+        <li><div><h3><span lang="ka">ლარის კურსის ჰეჯირება ფორვარდით</span><span lang="en">Hedging the lari with a forward</span></h3><p><span lang="ka">როგორ იცავს თავს იმპორტიორი კურსის რყევისგან — ნაბიჯ-ნაბიჯ.</span><span lang="en">How an importer protects itself from currency swings, step by step.</span></p></div><span class="tag"><span lang="ka">მზადდება</span><span lang="en">Coming soon</span></span></li>
+        <li><div><h3><span lang="ka">ბლეკ-შოულზის მოდელი მარტივად</span><span lang="en">Black–Scholes made simple</span></h3><p><span lang="ka">რას ნიშნავს თითოეული ცვლადი და სად გვატყუებს მოდელი.</span><span lang="en">What each input means and where the model falls short.</span></p></div><span class="tag"><span lang="ka">მზადდება</span><span lang="en">Coming soon</span></span></li>
+        <li><div><h3><span lang="ka">ოფციონის „ბერძნულები“</span><span lang="en">The option Greeks</span></h3><p><span lang="ka">დელტა, გამა, თეტა და ვეგა — რას გვეუბნება თითოეული.</span><span lang="en">Delta, gamma, theta and vega, and what each one tells you.</span></p></div><span class="tag"><span lang="ka">მზადდება</span><span lang="en">Coming soon</span></span></li>
+        <li><div><h3><span lang="ka">საპროცენტო სვოპი: როგორ მუშაობს</span><span lang="en">How an interest rate swap works</span></h3><p><span lang="ka">ფიქსირებული და ცვლადი განაკვეთი ერთ ცხრილში.</span><span lang="en">Fixed and floating legs side by side.</span></p></div><span class="tag"><span lang="ka">მზადდება</span><span lang="en">Coming soon</span></span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="row" id="contact">
+    <div class="wrap">
+      <div class="field"><div class="no">11</div><h2><span lang="ka">კონტაქტი</span><span lang="en">Contact</span></h2>
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 0"><span lang="ka">კონსულტაცია, ტრეინინგი ან თანამშრომლობა — დაგვიკავშირდით.</span><span lang="en">Advice, training or partnerships: get in touch.</span></p>
+      </div>
+      <dl class="contact">
+        <div id="c-email"><dt><span lang="ka">ელფოსტა</span><span lang="en">Email</span></dt><dd><span class="mono" id="c-email-v"></span><button type="button" class="copy-sm" data-copy="c-email-v"><span lang="ka">კოპირება</span><span lang="en">Copy</span></button></dd></div>
+        <div id="c-phone" hidden><dt><span lang="ka">ტელეფონი</span><span lang="en">Phone</span></dt><dd><span class="mono" id="c-phone-v"></span><button type="button" class="copy-sm" data-copy="c-phone-v"><span lang="ka">კოპირება</span><span lang="en">Copy</span></button></dd></div>
+        <div id="c-addr" hidden><dt><span lang="ka">მისამართი</span><span lang="en">Address</span></dt><dd><span lang="ka" id="c-addr-ka"></span><span lang="en" id="c-addr-en"></span></dd></div>
+        <div id="c-social" hidden><dt><span lang="ka">სოციალური ქსელები</span><span lang="en">Social</span></dt><dd class="socials" id="c-social-v"></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg style="width:28px;height:28px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M31 82 C27 62 29 36 43 18 C42 14 40 9 40 5 C45 7 49 11 51 15 C60 15 67 21 70 30 C71 41 75 53 81 59 C84 62 83 67 79 67.5 C76 68 73 67 71 64 L68 65 C61 66 54 59 55 50 C50 58 55 72 70 82 Z M56 31 C58 28.3 62.4 28.3 64 31.5 C61.6 34.2 57.8 34 56 31 Z M76.6 61.2 C77.6 59.2 80.8 59.6 81 62 C79.8 63.4 77.2 63.2 76.6 61.2 Z" fill="#B794F6" fill-rule="evenodd"/><path d="M10 82 L10 68 L15 68 L15 82Z M17 82 L17 54 L22 54 L22 82Z M24 82 L24 40 L29 40 L29 82Z" fill="#B794F6"/><path d="M26 82 H76 V88 H26 Z M20 89 H82 C84 89 85 90 85 92 V96 H17 V92 C17 90 18 89 20 89 Z" fill="#B794F6"/></svg></span><span class="name">Derivative<span>.ge</span></span></a><p style="margin-top:8px">© 2026 Derivative.ge · <a href="#glossary"><span lang="ka">ლექსიკონი</span><span lang="en">Glossary</span></a> · <a href="#articles"><span lang="ka">სტატიები</span><span lang="en">Articles</span></a> · <a href="#contact"><span lang="ka">კონტაქტი</span><span lang="en">Contact</span></a></p></div>
+    <p><span lang="ka">საიტზე განთავსებული მასალა საინფორმაციო ხასიათისაა და არ წარმოადგენს საინვესტიციო რჩევას. დერივატივებით ოპერაციები მაღალ რისკთან არის დაკავშირებული.</span><span lang="en">Material on this site is for information only and is not investment advice. Derivative transactions carry high risk.</span></p>
+  </div>
+</footer>
+
+<script>
+// Quiz bank: 3 levels x 10 questions, 4 options each. `a` = index of the correct option.
+// Each text is [ka, en].
+window.QUIZ = {
+  easy: [
+    { q: ["რას ზომავს ინფლაცია?", "What does inflation measure?"],
+      o: [["ხელფასების ზრდას", "Growth in wages"], ["ფასების საერთო დონის ზრდას", "A rise in the general price level"], ["ვალუტის კურსის ცვლილებას", "Changes in the exchange rate"], ["ეკონომიკის ზრდის ტემპს", "The pace of economic growth"]],
+      a: 1, e: ["ინფლაცია არის საქონლისა და მომსახურების ფასების საერთო დონის მდგრადი ზრდა.", "Inflation is a sustained rise in the general price level of goods and services."] },
+    { q: ["ვინ ადგენს მონეტარული პოლიტიკის განაკვეთს საქართველოში?", "Who sets the monetary policy rate in Georgia?"],
+      o: [["ფინანსთა სამინისტრო", "The Ministry of Finance"], ["კომერციული ბანკები", "Commercial banks"], ["საქართველოს ეროვნული ბანკი", "The National Bank of Georgia"], ["საქსტატი", "Geostat"]],
+      a: 2, e: ["მონეტარულ პოლიტიკას და პოლიტიკის განაკვეთს ეროვნული ბანკი განსაზღვრავს.", "The National Bank sets monetary policy and the policy rate."] },
+    { q: ["ცენტრალური ბანკი პოლიტიკის განაკვეთს ჩვეულებრივ ზრდის, რომ…", "A central bank usually raises its policy rate to…"],
+      o: [["შეამციროს ინფლაცია", "Bring inflation down"], ["გააიაფოს სესხები", "Make loans cheaper"], ["გაზარდოს უმუშევრობა", "Raise unemployment"], ["გააუფასუროს ეროვნული ვალუტა", "Weaken the national currency"]],
+      a: 0, e: ["მაღალი განაკვეთი აძვირებს სესხს, ამცირებს მოთხოვნას და ფასებზე ზეწოლას.", "A higher rate makes credit dearer, cooling demand and price pressure."] },
+    { q: ["ლარის გაუფასურება დოლართან ნიშნავს, რომ…", "The lari weakening against the dollar means…"],
+      o: [["1 დოლარის ყიდვას ნაკლები ლარი სჭირდება", "Buying $1 takes fewer lari"], ["1 დოლარის ყიდვას მეტი ლარი სჭირდება", "Buying $1 takes more lari"], ["დოლარი გაუფასურდა", "The dollar weakened"], ["კურსი არ შეცვლილა", "The rate did not change"]],
+      a: 1, e: ["USD/GEL კურსი იზრდება: იგივე დოლარი მეტი ლარი ღირს.", "USD/GEL rises: the same dollar costs more lari."] },
+    { q: ["ბანკის ყიდვის კურსია 2.68, გაყიდვის — 2.72. რას უდრის სპრედი?", "A bank buys at 2.68 and sells at 2.72. What is the spread?"],
+      o: [["0.02", "0.02"], ["0.04", "0.04"], ["2.70", "2.70"], ["0.40", "0.40"]],
+      a: 1, e: ["სპრედი = გაყიდვის კურსი − ყიდვის კურსი = 2.72 − 2.68 = 0.04.", "Spread = ask − bid = 2.72 − 2.68 = 0.04."] },
+    { q: ["კლიენტის დეპოზიტი ბანკის ბალანსზე არის…", "On a bank's balance sheet, a customer deposit is…"],
+      o: [["აქტივი", "An asset"], ["ვალდებულება", "A liability"], ["კაპიტალი", "Equity"], ["შემოსავალი", "Income"]],
+      a: 1, e: ["დეპოზიტი ბანკის ვალია კლიენტის მიმართ, ამიტომ ვალდებულებაა.", "A deposit is money the bank owes the customer, so it is a liability."] },
+    { q: ["რა არის ლიკვიდობა?", "What is liquidity?"],
+      o: [["კომპანიის მომგებიანობა", "A company's profitability"], ["აქტივის სწრაფად და დანაკარგის გარეშე ფულად გადაქცევის უნარი", "The ability to turn an asset into cash quickly without loss"], ["კაპიტალის ოდენობა", "The amount of capital"], ["სესხის საპროცენტო განაკვეთი", "A loan's interest rate"]],
+      a: 1, e: ["ლიკვიდობა ნიშნავს, რომ ვალდებულებების შესასრულებლად ფული დროულად გაქვს.", "Liquidity means having cash in time to meet obligations."] },
+    { q: ["რა არის ფორვარდული კონტრაქტი?", "What is a forward contract?"],
+      o: [["აქციის ყიდვა დღევანდელ ფასად", "Buying a share at today's price"], ["შეთანხმება მომავალში ყიდვა-გაყიდვაზე დღეს დადგენილ ფასად", "An agreement to trade later at a price fixed today"], ["ბანკის დეპოზიტი", "A bank deposit"], ["სახელმწიფო ობლიგაცია", "A government bond"]],
+      a: 1, e: ["ფორვარდი ფასს დღეს აფიქსირებს, ანგარიშსწორება კი მომავალში ხდება.", "A forward fixes the price today; settlement happens later."] },
+    { q: ["რომელია ყველაზე ლიკვიდური აქტივი?", "Which is the most liquid asset?"],
+      o: [["უძრავი ქონება", "Real estate"], ["გრძელვადიანი სესხი", "A long-term loan"], ["ნაღდი ფული", "Cash"], ["აღჭურვილობა", "Equipment"]],
+      a: 2, e: ["ნაღდი ფული უკვე ფულია — მისი გაყიდვა არ სჭირდება.", "Cash is already money; it needs no sale."] },
+    { q: ["რას ზომავს მთლიანი შიდა პროდუქტი (მშპ)?", "What does gross domestic product (GDP) measure?"],
+      o: [["სახელმწიფო ბიუჯეტს", "The state budget"], ["ქვეყანაში წარმოებული საბოლოო საქონლისა და მომსახურების ღირებულებას", "The value of final goods and services produced in a country"], ["ექსპორტის მოცულობას", "Export volume"], ["ბანკების მოგებას", "Bank profits"]],
+      a: 1, e: ["მშპ არის ქვეყნის ტერიტორიაზე პერიოდში შექმნილი საბოლოო პროდუქციის ღირებულება.", "GDP is the value of final output produced within a country over a period."] },
+  ],
+  medium: [
+    { q: ["საპროცენტო განაკვეთები იზრდება. რა ემართება ფიქსირებულკუპონიანი ობლიგაციის ფასს?", "Interest rates rise. What happens to a fixed-coupon bond's price?"],
+      o: [["იზრდება", "It rises"], ["მცირდება", "It falls"], ["არ იცვლება", "It does not change"], ["უდრის ნომინალს", "It equals par"]],
+      a: 1, e: ["ფასი და შემოსავლიანობა საპირისპიროდ მოძრაობს: ახალი ობლიგაციები მეტს იხდის, ძველი იაფდება.", "Price and yield move inversely: new bonds pay more, so existing ones cheapen."] },
+    { q: ["ბაზელ III-ის მიხედვით, ლიკვიდობის დაფარვის კოეფიციენტის (LCR) მინიმუმია…", "Under Basel III, the minimum Liquidity Coverage Ratio (LCR) is…"],
+      o: [["50%", "50%"], ["75%", "75%"], ["100%", "100%"], ["150%", "150%"]],
+      a: 2, e: ["HQLA უნდა ფარავდეს 30-დღიან წმინდა გადინებას სრულად — 100%. ეროვნული მოთხოვნები შეიძლება განსხვავდებოდეს.", "HQLA must fully cover 30-day net outflows: 100%. National rules may differ."] },
+    { q: ["ბანკს აქვს 120 მლნ USD აქტივი და 100 მლნ USD ვალდებულება. მისი პოზიციაა…", "A bank has USD 120m of assets and USD 100m of liabilities. Its position is…"],
+      o: [["მოკლე 20 მლნ", "Short 20m"], ["გრძელი 20 მლნ", "Long 20m"], ["დახურული", "Closed"], ["გრძელი 220 მლნ", "Long 220m"]],
+      a: 1, e: ["აქტივები − ვალდებულებები = +20 მლნ: დოლარის გამყარებით ბანკი იგებს.", "Assets − liabilities = +20m: the bank gains if the dollar strengthens."] },
+    { q: ["რა არის ქოლ ოფციონის მყიდველის მაქსიმალური ზარალი?", "What is the most a call option buyer can lose?"],
+      o: [["შეუზღუდავი", "Unlimited"], ["შესრულების ფასი", "The strike price"], ["გადახდილი პრემია", "The premium paid"], ["საბაზისო აქტივის ფასი", "The underlying price"]],
+      a: 2, e: ["მყიდველს შეუძლია ოფციონი არ გამოიყენოს — კარგავს მხოლოდ პრემიას.", "The buyer can let the option lapse, losing only the premium."] },
+    { q: ["ტრანსფერული ფასწარმოქმნის (FTP) მთავარი მიზანია…", "The main purpose of funds transfer pricing (FTP) is to…"],
+      o: [["კლიენტებისთვის განაკვეთის დაწესება", "Set customer rates"], ["პროდუქტების მომგებიანობის სწორად შეფასება და საპროცენტო რისკის ხაზინაში გადატანა", "Measure product profitability correctly and move rate risk to treasury"], ["გადასახადების შემცირება", "Reduce taxes"], ["ნაღდი ფულის მართვა", "Manage cash"]],
+      a: 1, e: ["FTP-ით ბიზნესი ხაზინისგან ფულს შიდა ფასით „ყიდულობს“, რისკს კი ხაზინა მართავს.", "With FTP, business units buy funds from treasury at an internal price and treasury manages the risk."] },
+    { q: ["ეკონომიკური შინაარსით რეპო გარიგება არის…", "Economically, a repo is…"],
+      o: [["აქციის ყიდვა", "Buying shares"], ["უზრუნველყოფილი მოკლევადიანი სესხი", "A secured short-term loan"], ["სავალუტო სვოპი", "An FX swap"], ["ოფციონი", "An option"]],
+      a: 1, e: ["ფასიანი ქაღალდი იყიდება უკან გამოსყიდვის პირობით — ფაქტობრივად გირაოთი უზრუნველყოფილი სესხია.", "A security is sold with an agreement to buy it back: in effect a collateralised loan."] },
+    { q: ["USD განაკვეთი 5%, GEL — 9%, სპოტი USD/GEL 2.70. 1-წლიანი ფორვარდი დაახლოებით…", "USD rate 5%, GEL rate 9%, spot USD/GEL 2.70. The 1-year forward is about…"],
+      o: [["2.60", "2.60"], ["2.70", "2.70"], ["2.80", "2.80"], ["2.92", "2.92"]],
+      a: 2, e: ["საპროცენტო პარიტეტი: 2.70 × 1.09 / 1.05 ≈ 2.80. მაღალგანაკვეთიანი ვალუტა ფორვარდში იაფია.", "Interest parity: 2.70 × 1.09 / 1.05 ≈ 2.80. The higher-yielding currency trades weaker forward."] },
+    { q: ["მიდლ-ოფისის ძირითადი ფუნქციაა…", "The middle office's main role is…"],
+      o: [["გარიგებების დადება", "Dealing"], ["ლიმიტების დამოუკიდებელი კონტროლი და რისკის გაზომვა", "Independent limit control and risk measurement"], ["ანგარიშსწორება", "Settlement"], ["კლიენტების მოზიდვა", "Winning clients"]],
+      a: 1, e: ["მიდლ-ოფისი ფრონტ-ოფისისგან დამოუკიდებლად აკონტროლებს ლიმიტებს, P&L-ს და რისკს.", "The middle office controls limits, P&L and risk independently of the front office."] },
+    { q: ["ბაუმოლის მოდელში ინკასაციის ხარჯი იზრდება. ოპტიმალური შევსების თანხა…", "In the Baumol model the cost per cash delivery rises. The optimal load…"],
+      o: [["მცირდება", "Falls"], ["იზრდება", "Rises"], ["არ იცვლება", "Stays the same"], ["ნულს უტოლდება", "Drops to zero"]],
+      a: 1, e: ["Q* = √(2DF/i): F-ის ზრდისას უფრო იშვიათად და დიდი თანხით ავსებ.", "Q* = √(2DF/i): as F rises you refill less often, with larger loads."] },
+    { q: ["ეროვნული ბანკი სავალდებულო რეზერვების ნორმას ზრდის. ბანკების თავისუფალი ლიკვიდობა…", "The central bank raises reserve requirements. Banks' free liquidity…"],
+      o: [["იზრდება", "Rises"], ["მცირდება", "Falls"], ["არ იცვლება", "Is unchanged"], ["მხოლოდ უცხოურ ვალუტაში იზრდება", "Rises only in foreign currency"]],
+      a: 1, e: ["მეტი სახსარი უნდა დარჩეს ცენტრალურ ბანკში, ამიტომ თავისუფლად გამოსაყენებელი ნაკლებია.", "More funds must sit at the central bank, leaving less free to use."] },
+  ],
+  hard: [
+    { q: ["ობლიგაციის მოდიფიცირებული დიურაციაა 4. შემოსავლიანობა 50 bp-ით იზრდება. ფასი დაახლოებით…", "A bond has modified duration 4. Yields rise 50 bp. The price changes by about…"],
+      o: [["−0.5%", "−0.5%"], ["−2%", "−2%"], ["−4%", "−4%"], ["+2%", "+2%"]],
+      a: 1, e: ["ΔP/P ≈ −D × Δy = −4 × 0.005 = −2%.", "ΔP/P ≈ −D × Δy = −4 × 0.005 = −2%."] },
+    { q: ["ევროპული ოფციონების ფუთ-ქოლ პარიტეტი (დივიდენდის გარეშე):", "Put–call parity for European options (no dividends):"],
+      o: [["C + P = S + K", "C + P = S + K"], ["C − P = S − K·e^(−rT)", "C − P = S − K·e^(−rT)"], ["C − P = K − S", "C − P = K − S"], ["C = P · e^(rT)", "C = P · e^(rT)"]],
+      a: 1, e: ["ქოლის ყიდვა და ფუთის გაყიდვა იგივეა, რაც ფორვარდი K ფასით: S − K-ის დისკონტირებული ღირებულება.", "Long call plus short put replicates a forward struck at K: S minus the discounted K."] },
+    { q: ["ფულში მყოფი (ATM) ევროპული ქოლის დელტა დაახლოებით არის…", "The delta of an at-the-money European call is roughly…"],
+      o: [["0", "0"], ["0.25", "0.25"], ["0.5", "0.5"], ["1", "1"]],
+      a: 2, e: ["ATM ქოლის დელტა N(d1) ≈ 0.5 (დადებითი დრიფტის გამო ოდნავ მეტი).", "An ATM call has delta N(d1) ≈ 0.5, slightly above due to drift."] },
+    { q: ["რომელი ქმედება ზრდის წმინდა სტაბილური დაფინანსების კოეფიციენტს (NSFR)?", "Which action raises the Net Stable Funding Ratio (NSFR)?"],
+      o: [["მოკლევადიანი ბანკთაშორისი სესხის აღება", "Taking short-term interbank borrowing"], ["გრძელვადიანი სესხების გაცემის ზრდა", "Growing long-term lending"], ["სტაბილური ვადიანი საცალო დეპოზიტების მოზიდვა", "Attracting stable retail term deposits"], ["ძირითადი საშუალებების შეძენა", "Buying fixed assets"]],
+      a: 2, e: ["NSFR = ASF / RSF. სტაბილური საცალო დეპოზიტები ASF-ს ზრდის; დანარჩენი ან ASF-ს არ ზრდის, ან RSF-ს ზრდის.", "NSFR = ASF / RSF. Stable retail deposits add ASF; the others add little ASF or raise RSF."] },
+    { q: ["პოზიცია 10 მლნ ₾, დღიური ვოლატილობა 0.6%. 1-დღიანი 99% პარამეტრული VaR (z = 2.33) დაახლოებით…", "A GEL 10m position, daily volatility 0.6%. 1-day 99% parametric VaR (z = 2.33) is about…"],
+      o: [["60 ათასი ₾", "GEL 60k"], ["100 ათასი ₾", "GEL 100k"], ["140 ათასი ₾", "GEL 140k"], ["233 ათასი ₾", "GEL 233k"]],
+      a: 2, e: ["VaR = 10 მლნ × 0.006 × 2.33 ≈ 140 ათასი.", "VaR = 10m × 0.006 × 2.33 ≈ 140k."] },
+    { q: ["ბანკს აქვს ფიქსირებულგანაკვეთიანი იპოთეკები, დაფინანსებული ცვლადი განაკვეთით. როგორ დააჰეჯოს?", "A bank holds fixed-rate mortgages funded at floating rates. How should it hedge?"],
+      o: [["სვოპი: იხდის ცვლადს, იღებს ფიქსირებულს", "Swap: pay floating, receive fixed"], ["სვოპი: იხდის ფიქსირებულს, იღებს ცვლადს", "Swap: pay fixed, receive floating"], ["ქოლ ოფციონის გაყიდვა აქციაზე", "Sell a call on equity"], ["სავალუტო ფორვარდი", "An FX forward"]],
+      a: 1, e: ["ფიქსირებულის გადახდით და ცვლადის მიღებით ბანკი ფიქსირებულ შემოსავალს ცვლადს უთანაბრებს დაფინანსების ხარჯთან.", "Paying fixed and receiving floating turns fixed income into floating, matching the funding cost."] },
+    { q: ["ბანკს აქტივები გრძელვადიანი აქვს, ვალდებულებები — მოკლევადიანი. განაკვეთები იზრდება. კაპიტალის ეკონომიკური ღირებულება (EVE)…", "A bank has long-duration assets and short-duration liabilities. Rates rise. Economic value of equity (EVE)…"],
+      o: [["იზრდება", "Rises"], ["მცირდება", "Falls"], ["არ იცვლება", "Is unchanged"], ["ჯერ იზრდება, მერე მცირდება", "Rises, then falls"]],
+      a: 1, e: ["აქტივების ღირებულება უფრო მეტად ეცემა, ვიდრე ვალდებულებებისა — EVE მცირდება.", "Asset values fall more than liability values, so EVE declines."] },
+    { q: ["სავალუტო სვოპი (FX swap) შედგება…", "An FX swap consists of…"],
+      o: [["ორი ოფციონისგან", "Two options"], ["სპოტ და ფორვარდ ნაწილისგან საპირისპირო მიმართულებით", "A spot leg and a forward leg in opposite directions"], ["მხოლოდ ფორვარდისგან", "A forward only"], ["საპროცენტო სვოპისგან ფიქსირებული განაკვეთით", "A fixed-rate interest rate swap"]],
+      a: 1, e: ["დღეს ვალუტას ყიდი სპოტზე, მომავალში კი უკან ყიდულობ ფორვარდ კურსით — ფაქტობრივად ვალუტით უზრუნველყოფილი სესხი.", "You buy currency spot and sell it back forward: in effect a currency-collateralised loan."] },
+    { q: ["ოფციონის გამა ყველაზე მაღალია…", "Option gamma is highest for…"],
+      o: [["ღრმად ფულში მყოფ, გრძელვადიან ოფციონზე", "Deep in-the-money, long-dated options"], ["ფულში (ATM), ვადის გასვლასთან ახლოს მყოფ ოფციონზე", "At-the-money options close to expiry"], ["ფულს გარეთ, გრძელვადიან ოფციონზე", "Out-of-the-money, long-dated options"], ["ყველა ოფციონზე ერთნაირია", "It is the same for all options"]],
+      a: 1, e: ["ATM-თან დელტა ყველაზე სწრაფად იცვლება, განსაკუთრებით ვადის ბოლოს.", "Near the money, delta changes fastest, especially near expiry."] },
+    { q: ["IFRS 9-ით ფულადი ნაკადების ჰეჯის ეფექტური ნაწილი აისახება…", "Under IFRS 9, the effective part of a cash flow hedge goes to…"],
+      o: [["მოგება-ზარალში მაშინვე", "Profit or loss immediately"], ["სხვა სრულ შემოსავალში (OCI)", "Other comprehensive income (OCI)"], ["გაუნაწილებელ მოგებაში პირდაპირ", "Retained earnings directly"], ["მხოლოდ ბალანსგარეშე", "Off-balance sheet only"]],
+      a: 1, e: ["ეფექტური ნაწილი გროვდება OCI-ში (ჰეჯის რეზერვი) და P&L-ში გადადის ჰეჯირებულ ნაკადთან ერთად.", "The effective part accumulates in OCI (hedge reserve) and is recycled to P&L with the hedged flow."] },
+  ],
+};
+
+</script>
+<script>
+(function(){
+  /* ---------- language ---------- */
+  var lang='ka';
+  try{var saved=localStorage.getItem('dg-lang'); if(saved==='en'||saved==='ka') lang=saved;}catch(e){}
+  function setLang(l){
+    lang=l; document.body.classList.remove('l-ka','l-en'); document.body.classList.add('l-'+l);
+    document.documentElement.lang=l;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');});
+    try{localStorage.setItem('dg-lang',l);}catch(e){}
+    document.getElementById('q').placeholder = l==='ka'?'მაგ. ოფციონი, delta, მარჟა…':'e.g. option, delta, margin…';
+    renderStrat(); renderGloss(); update();
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
+
+  /* ---------- glossary ---------- */
+  var G=[
+    ['ფორვარდული პუნქტები','Forward points','სხვაობა ფორვარდულ და სპოტ კურსს შორის, გამოხატული პუნქტებში (×10 000). გამოდის ორი ვალუტის განაკვეთების სხვაობიდან.','The gap between forward and spot rates in points (×10,000). It comes from the interest rate difference between the two currencies.'],
+    ['დაფარული საპროცენტო პარიტეტი','Covered interest parity','პრინციპი, რომლითაც ფორვარდული კურსი ისე დგინდება, რომ ორ ვალუტაში დეპოზიტებს შორის არბიტრაჟი არ არსებობდეს.','The principle that sets the forward rate so there is no arbitrage between deposits in the two currencies.'],
+    ['სვოპის განაკვეთი','Swap rate','ფიქსირებული განაკვეთი, რომლითაც საპროცენტო სვოპის ღირებულება დადების დღეს ნულია.','The fixed rate that makes an interest rate swap worth zero at inception.'],
+    ['დისკონტ-ფაქტორი','Discount factor','მომავალი 1 ლარის დღევანდელი ღირებულება: DF = 1/(1+z)^t.','The present value of 1 unit received in the future: DF = 1/(1+z)^t.'],
+    ['გრძელი და მოკლე პოზიცია','Long and short position','გრძელი: ვალუტაში აქტივები აღემატება ვალდებულებებს (მოგება ვალუტის გამყარებისას). მოკლე: პირიქით.','Long: currency assets exceed liabilities (gains if the currency strengthens). Short: the reverse.'],
+    ['VaR (რისკის ქვეშ მყოფი ღირებულება)','Value at Risk (VaR)','მაქსიმალური მოსალოდნელი ზარალი მოცემულ ვადაში და ალბათობით, მაგ. 1 დღე, 99%.','The maximum expected loss over a period at a given confidence, e.g. 1 day at 99%.'],
+    ['Stop-loss ლიმიტი','Stop-loss limit','ზარალის ზღვარი, რომლის მიღწევისას პოზიცია უნდა დაიხუროს ან შემცირდეს.','A loss threshold at which a position must be closed or reduced.'],
+    ['ყიდვის კურსი','Bid rate','კურსი, რომლითაც ბანკი კლიენტისგან ყიდულობს ვალუტას.','The rate at which the bank buys currency from the customer.'],
+    ['გაყიდვის კურსი','Ask (offer) rate','კურსი, რომლითაც ბანკი კლიენტს ყიდის ვალუტას.','The rate at which the bank sells currency to the customer.'],
+    ['საშუალო კურსი','Mid rate','ყიდვისა და გაყიდვის საბაზრო კურსების საშუალო.','The midpoint between market bid and ask rates.'],
+    ['სავალუტო სპრედი','FX spread','სხვაობა გაყიდვისა და ყიდვის კურსებს შორის. ბანკის შემოსავალი და კლიენტის ხარჯი.','The gap between ask and bid rates: the bank\'s income and the customer\'s cost.'],
+    ['ბაზისური პუნქტი','Basis point (bp)','პროცენტის მეასედი: 1 bp = 0.01%.','One hundredth of a percent: 1 bp = 0.01%.'],
+    ['ოფიციალური კურსი','Official exchange rate','ეროვნული ბანკის მიერ ყოველდღიურად გამოქვეყნებული ორიენტირი კურსი.','The reference rate published daily by the National Bank.'],
+    ['ინკასაცია','Cash-in-transit (CIT)','ნაღდი ფულის დაცული ტრანსპორტირება ბანკომატებსა, ფილიალებსა და ცენტრალურ სალაროს შორის.','Secure transport of cash between ATMs, branches and the central vault.'],
+    ['ბაუმოლის მოდელი','Baumol model','ნაღდი ფულის ოპტიმალური შევსების ფორმულა: Q* = √(2DF/i), სადაც D მოთხოვნაა, F — შევსების ხარჯი, i — ალტერნატიული განაკვეთი.','A formula for optimal cash replenishment: Q* = √(2DF/i), where D is demand, F the cost per delivery and i the opportunity rate.'],
+    ['ფულადი ბაზარი','Money market','მოკლევადიანი (ჩვეულებრივ ერთ წლამდე) სახსრების მოზიდვისა და განთავსების ბაზარი.','The market for borrowing and lending funds short-term, usually up to one year.'],
+    ['რეპო','Repo','ფასიანი ქაღალდის გაყიდვა მისი მოგვიანებით უკან გამოსყიდვის პირობით — ფაქტობრივად, უზრუნველყოფილი სესხი.','Selling a security with an agreement to buy it back later, in effect a secured loan.'],
+    ['ხაზინა','Treasury','ორგანიზაციის ფუნქცია, რომელიც მართავს ლიკვიდობას, დაფინანსებას და საბაზრო რისკებს.','The function that manages an organisation\'s liquidity, funding and market risks.'],
+    ['ლიკვიდობის დაფარვის კოეფიციენტი','Liquidity Coverage Ratio (LCR)','მაღალლიკვიდური აქტივების შეფარდება 30-დღიან სტრესულ წმინდა გადინებასთან.','High-quality liquid assets divided by net cash outflows over a 30-day stress period.'],
+    ['წმინდა სტაბილური დაფინანსების კოეფიციენტი','Net Stable Funding Ratio (NSFR)','ხელმისაწვდომი სტაბილური დაფინანსების შეფარდება საჭირო სტაბილურ დაფინანსებასთან ერთი წლის ჰორიზონტზე.','Available stable funding divided by required stable funding over a one-year horizon.'],
+    ['აქტივ-პასივების მართვა','Asset-liability management (ALM)','ბალანსის მართვა ისე, რომ ლიკვიდობის, საპროცენტო და სავალუტო რისკები ლიმიტებში დარჩეს.','Managing the balance sheet so that liquidity, interest rate and FX risks stay within limits.'],
+    ['ALCO','Asset-Liability Committee','აქტივ-პასივების კომიტეტი, რომელიც ბალანსის რისკებზე და ფასწარმოქმნაზე იღებს გადაწყვეტილებებს.','The committee that decides on balance sheet risk and pricing.'],
+    ['ტრანსფერული ფასწარმოქმნა','Funds transfer pricing (FTP)','სახსრების შიდა ფასი, რომლითაც ხაზინა „ყიდულობს“ დეპოზიტებს და „აფინანსებს“ სესხებს.','The internal price at which treasury buys deposits and funds loans.'],
+    ['საპროცენტო რისკი საბანკო წიგნში','IRRBB','რისკი, რომ განაკვეთების ცვლილება შეამცირებს საპროცენტო შემოსავალს ან კაპიტალის ეკონომიკურ ღირებულებას.','The risk that rate changes reduce net interest income or the economic value of equity.'],
+    ['ღია სავალუტო პოზიცია','Open currency position','სხვაობა ერთ ვალუტაში დენომინირებულ აქტივებსა და ვალდებულებებს შორის.','The difference between assets and liabilities in a given currency.'],
+    ['ლიკვიდობის გეპი','Liquidity gap','აქტივებისა და ვალდებულებების სხვაობა ვადიანობის თითოეულ ინტერვალში.','The difference between maturing assets and liabilities in each time bucket.'],
+    ['საბაზისო აქტივი','Underlying asset','აქტივი, რომლის ფასიდანაც დერივატივის ღირებულება გამომდინარეობს: ვალუტა, აქცია, განაკვეთი, საქონელი.','The asset whose price drives the derivative\'s value: a currency, stock, rate or commodity.'],
+    ['ფორვარდი','Forward','არასტანდარტული ხელშეკრულება მომავალში დღეს დადგენილ ფასად ყიდვა-გაყიდვაზე.','A custom contract to buy or sell later at a price fixed today.'],
+    ['ფიუჩერსი','Futures','ბირჟაზე ნავაჭრი სტანდარტიზებული ფორვარდი ყოველდღიური ანგარიშსწორებით.','An exchange-traded standardised forward with daily settlement.'],
+    ['ოფციონი','Option','უფლება, მაგრამ არა ვალდებულება, იყიდოთ ან გაყიდოთ აქტივი დადგენილ ფასად.','The right, but not the obligation, to buy or sell an asset at a set price.'],
+    ['ქოლ ოფციონი','Call option','ყიდვის უფლება. სარგებელს მოაქვს, როცა ფასი შესრულების ფასზე მაღლა იწევს.','The right to buy. It pays off when the price rises above the strike.'],
+    ['ფუთ ოფციონი','Put option','გაყიდვის უფლება. სარგებელს მოაქვს, როცა ფასი შესრულების ფასზე დაბლა ეცემა.','The right to sell. It pays off when the price falls below the strike.'],
+    ['შესრულების ფასი (სტრაიქი)','Strike price','ფასი, რომლითაც ოფციონის მფლობელს შეუძლია აქტივის ყიდვა ან გაყიდვა.','The price at which the option holder may buy or sell the asset.'],
+    ['პრემია','Premium','ოფციონის ფასი, რომელსაც მყიდველი გამყიდველს უხდის.','The price the option buyer pays the seller.'],
+    ['სვოპი','Swap','ორ მხარეს შორის ფულადი ნაკადების გაცვლის შეთანხმება.','An agreement between two parties to exchange cash flows.'],
+    ['ჰეჯირება','Hedging','პოზიციის გახსნა, რომელიც სხვა პოზიციის რისკს აბალანსებს.','Taking a position that offsets the risk of another.'],
+    ['მარჟა','Margin','გირაო, რომელსაც ბირჟა ან ბროკერი ღია პოზიციისთვის მოითხოვს.','Collateral an exchange or broker requires to keep a position open.'],
+    ['ფინანსური ბერკეტი','Leverage','მცირე თანხით დიდი პოზიციის კონტროლი. ზრდის როგორც მოგებას, ისე ზარალს.','Controlling a large position with little capital. It magnifies gains and losses.'],
+    ['ვოლატილობა','Volatility','რამდენად ძლიერად მერყეობს ფასი. რაც უფრო მაღალია, მით ძვირია ოფციონი.','How much a price swings. Higher volatility means a pricier option.'],
+    ['დელტა','Delta','რამდენით იცვლება დერივატივის ფასი, როცა საბაზისო აქტივი 1 ერთეულით იცვლება.','How much the derivative\'s price moves when the underlying moves by one unit.'],
+    ['უზარალობის წერტილი','Breakeven','საბაზისო აქტივის ფასი, რომელზეც პოზიცია არც მოგებაშია და არც ზარალში.','The underlying price at which the position neither gains nor loses.'],
+    ['კონტრაგენტის რისკი','Counterparty risk','რისკი, რომ მეორე მხარე ვალდებულებას ვერ შეასრულებს.','The risk that the other side fails to meet its obligation.'],
+    ['OTC ბაზარი','Over-the-counter (OTC)','ბირჟის გარეშე, მხარეებს შორის პირდაპირ დადებული გარიგებები.','Deals struck directly between parties, off exchange.'],
+    ['ევროპული და ამერიკული ოფციონი','European vs American option','ევროპული სრულდება მხოლოდ ვადის ბოლოს, ამერიკული — ნებისმიერ დღეს ვადამდე.','A European option exercises only at expiry; an American one any day before it.']
+  ];
+  var q=document.getElementById('q');
+  function renderGloss(){
+    var s=q.value.trim().toLowerCase(), box=document.getElementById('gloss'), n=0, html='';
+    G.forEach(function(g){
+      if(s && (g.join(' ').toLowerCase().indexOf(s)<0)) return; n++;
+      var term = lang==='ka'?g[0]:g[1], alt = lang==='ka'?g[1]:g[0], def = lang==='ka'?g[2]:g[3];
+      html+='<div><dt>'+term+'<small>'+alt+'</small></dt><dd>'+def+'</dd></div>';
+    });
+    box.innerHTML=html; document.getElementById('gloss-empty').hidden = n>0;
+  }
+  q.addEventListener('input',renderGloss);
+
+  /* ---------- Black–Scholes ---------- */
+  function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.3275911*x);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y;}
+  function N(x){return 0.5*(1+erf(x/Math.SQRT2));}
+  function bs(S,K,T,r,v){
+    var sq=v*Math.sqrt(T), d1=(Math.log(S/K)+(r+v*v/2)*T)/sq, d2=d1-sq, df=Math.exp(-r*T);
+    return {call:S*N(d1)-K*df*N(d2), put:K*df*N(-d2)-S*N(-d1), nd1:N(d1)};
+  }
+
+  /* ---------- strategies ---------- */
+  var ST=[
+    {id:'lc',ka:'ქოლის ყიდვა',en:'Long call'},
+    {id:'lp',ka:'ფუთის ყიდვა',en:'Long put'},
+    {id:'sc',ka:'ქოლის გაყიდვა',en:'Short call'},
+    {id:'sp',ka:'ფუთის გაყიდვა',en:'Short put'},
+    {id:'lf',ka:'ფორვარდი (ყიდვა)',en:'Long forward'},
+    {id:'sf',ka:'ფორვარდი (გაყიდვა)',en:'Short forward'}
+  ];
+  var cur='lc';
+  function renderStrat(){
+    var box=document.getElementById('strat'); box.innerHTML='';
+    ST.forEach(function(s){
+      var b=document.createElement('button'); b.type='button'; b.id='st-'+s.id; b.textContent=s[lang];
+      b.setAttribute('aria-pressed',s.id===cur?'true':'false');
+      b.addEventListener('click',function(){cur=s.id;renderStrat();update();});
+      box.appendChild(b);
+    });
+  }
+  function model(){
+    var S=+document.getElementById('in-s').value, K=+document.getElementById('in-k').value,
+        T=(+document.getElementById('in-t').value)/365, r=(+document.getElementById('in-r').value)/100, v=(+document.getElementById('in-v').value)/100;
+    if(!(S>0&&K>0&&T>0&&v>0)) return null;
+    var p=bs(S,K,T,r,v), m={S:S,K:K,prem:0};
+    var inf=Infinity;
+    switch(cur){
+      case 'lc': m.prem=p.call; m.f=function(x){return Math.max(x-K,0)-m.prem}; m.be=[K+m.prem]; m.max=inf; m.min=-m.prem; m.d=p.nd1; break;
+      case 'sc': m.prem=p.call; m.f=function(x){return m.prem-Math.max(x-K,0)}; m.be=[K+m.prem]; m.max=m.prem; m.min=-inf; m.d=-p.nd1; break;
+      case 'lp': m.prem=p.put; m.f=function(x){return Math.max(K-x,0)-m.prem}; m.be=[K-m.prem]; m.max=K-m.prem; m.min=-m.prem; m.d=p.nd1-1; break;
+      case 'sp': m.prem=p.put; m.f=function(x){return m.prem-Math.max(K-x,0)}; m.be=[K-m.prem]; m.max=m.prem; m.min=-(K-m.prem); m.d=1-p.nd1; break;
+      case 'lf': m.f=function(x){return x-K}; m.be=[K]; m.max=inf; m.min=-K; m.d=1; m.fwd=S*Math.exp(r*T); break;
+      case 'sf': m.f=function(x){return K-x}; m.be=[K]; m.max=K; m.min=-inf; m.d=-1; m.fwd=S*Math.exp(r*T); break;
+    }
+    return m;
+  }
+  function fmt(x){ if(x===Infinity) return lang==='ka'?'შეუზღუდავი':'Unlimited'; if(x===-Infinity) return lang==='ka'?'შეუზღუდავი':'Unlimited'; return Math.abs(x).toFixed(2); }
+  function nice(min,max,n){var step0=(max-min)/n,mag=Math.pow(10,Math.floor(Math.log10(step0))),rr=step0/mag,step=(rr<1.5?1:rr<3?2:rr<7?5:10)*mag,t=[];for(var v=Math.ceil(min/step)*step;v<=max+1e-9;v+=step)t.push(Math.round(v*1e6)/1e6);return t;}
+
+  var svg=document.getElementById('chart'), NS='http://www.w3.org/2000/svg', W=640,H=340,L=52,R=14,TP=14,B=34, state=null;
+  function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;(parent||svg).appendChild(e);return e;}
+  function update(){
+    var m=model(); svg.innerHTML='';
+    if(!m){ ['m-prem','m-be','m-max','m-min','m-delta'].forEach(function(id){document.getElementById(id).textContent='–';}); return; }
+    var x0=Math.min(m.S,m.K)*0.5, x1=Math.max(m.S,m.K)*1.5, n=120, pts=[];
+    for(var i=0;i<=n;i++){var x=x0+(x1-x0)*i/n; pts.push([x,m.f(x)]);}
+    var ys=pts.map(function(p){return p[1]}), y0=Math.min.apply(null,ys.concat([0])), y1=Math.max.apply(null,ys.concat([0])), pad=(y1-y0)*0.1||1; y0-=pad; y1+=pad;
+    var sx=function(x){return L+(x-x0)/(x1-x0)*(W-L-R)}, sy=function(y){return TP+(y1-y)/(y1-y0)*(H-TP-B)};
+    nice(y0,y1,5).forEach(function(t){el('line',{x1:L,x2:W-R,y1:sy(t),y2:sy(t),'class':'s-grid'});el('text',{x:L-8,y:sy(t)+4,'text-anchor':'end'},null,t);});
+    nice(x0,x1,6).forEach(function(t){el('text',{x:sx(t),y:H-B+18,'text-anchor':'middle'},null,t);});
+    var defs=el('defs',{}), ca=el('clipPath',{id:'ca'},defs), cb=el('clipPath',{id:'cb'},defs);
+    el('rect',{x:0,y:0,width:W,height:sy(0)},ca); el('rect',{x:0,y:sy(0),width:W,height:H},cb);
+    var d=pts.map(function(p,i){return (i?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1)}).join(' ');
+    var area=d+' L'+sx(x1)+' '+sy(0)+' L'+sx(x0)+' '+sy(0)+' Z';
+    el('path',{d:area,'class':'s-gain','clip-path':'url(#ca)'}); el('path',{d:area,'class':'s-loss','clip-path':'url(#cb)'});
+    el('line',{x1:L,x2:W-R,y1:sy(0),y2:sy(0),'class':'s-zero'});
+    el('line',{x1:sx(m.K),x2:sx(m.K),y1:TP,y2:H-B,'class':'s-mark'}); el('text',{x:sx(m.K)+4,y:TP+10},null,'K');
+    el('line',{x1:sx(m.S),x2:sx(m.S),y1:TP,y2:H-B,'class':'s-spot'}); el('text',{x:sx(m.S)+4,y:TP+24,'class':'t-accent'},null,'S₀');
+    el('path',{d:d,'class':'s-line'});
+    m.be.forEach(function(b){ if(b>x0&&b<x1) el('circle',{cx:sx(b),cy:sy(0),r:5,'class':'s-be'}); });
+    el('text',{x:W-R,y:H-4,'text-anchor':'end'},null,(lang==='ka'?'აქტივის ფასი ვადის ბოლოს':'Price at expiry')+' S_T');
+    var hv=el('line',{x1:0,x2:0,y1:TP,y2:H-B,'class':'s-hover',visibility:'hidden'}), tip=el('g',{'class':'s-tip',visibility:'hidden'}), tr=el('rect',{rx:4,height:22},tip), tt=el('text',{y:15},tip);
+    var hit=el('rect',{x:L,y:TP,width:W-L-R,height:H-TP-B,fill:'transparent'});
+    function move(ev){
+      var r=svg.getBoundingClientRect(), px=(ev.clientX-r.left)/r.width*W; if(px<L||px>W-R){leave();return;}
+      var x=x0+(px-L)/(W-L-R)*(x1-x0), y=m.f(x); hv.setAttribute('x1',px);hv.setAttribute('x2',px);hv.setAttribute('visibility','visible');
+      tt.textContent='S_T '+x.toFixed(2)+'  →  '+(y>=0?'+':'−')+Math.abs(y).toFixed(2);
+      var w=tt.getComputedTextLength()+16, tx=Math.min(Math.max(px-w/2,L),W-R-w); tip.setAttribute('transform','translate('+tx+','+(TP+2)+')'); tr.setAttribute('width',w); tt.setAttribute('x',8); tip.setAttribute('visibility','visible');
+    }
+    function leave(){hv.setAttribute('visibility','hidden');tip.setAttribute('visibility','hidden');}
+    hit.addEventListener('pointermove',move); hit.addEventListener('pointerdown',move); hit.addEventListener('pointerleave',leave);
+    document.getElementById('m-prem').textContent = m.fwd? '0.00 (F='+m.fwd.toFixed(2)+')' : m.prem.toFixed(2);
+    document.getElementById('m-be').textContent = m.be.map(function(b){return b.toFixed(2)}).join(' / ');
+    document.getElementById('m-max').textContent = (m.max===Infinity?'':'+')+fmt(m.max);
+    document.getElementById('m-min').textContent = (m.min===-Infinity?'':'−')+fmt(m.min);
+    document.getElementById('m-delta').textContent = (m.d>=0?'+':'−')+Math.abs(m.d).toFixed(3);
+  }
+  ['in-s','in-k','in-t','in-r','in-v'].forEach(function(id){document.getElementById(id).addEventListener('input',update);});
+
+  var mc=document.getElementById('mail-copy');
+  mc.addEventListener('click',function(){
+    var a=document.getElementById('mail-addr').textContent;
+    function done(){var o=mc.innerHTML;mc.textContent=lang==='ka'?'დაკოპირდა':'Copied';setTimeout(function(){mc.innerHTML=o;},1500);}
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail-addr'));var w=getSelection();w.removeAllRanges();w.addRange(r);}
+    try{navigator.clipboard.writeText(a).then(done,sel);}catch(e){sel();}
+  });
+
+  /* ---------- contact: fill in values; empty fields stay hidden ---------- */
+  var CONTACT={
+    email:'info@derivative.ge',
+    phone:'',            // e.g. '+995 5XX XX XX XX'
+    address_ka:'',       // e.g. 'თბილისი, ...'
+    address_en:'',
+    social:[             // e.g. ['Facebook','https://facebook.com/...']
+    ]
+  };
+  document.getElementById('c-email-v').textContent=CONTACT.email;
+  if(CONTACT.phone){document.getElementById('c-phone-v').textContent=CONTACT.phone;document.getElementById('c-phone').hidden=false;}
+  if(CONTACT.address_ka){document.getElementById('c-addr-ka').textContent=CONTACT.address_ka;document.getElementById('c-addr-en').textContent=CONTACT.address_en||CONTACT.address_ka;document.getElementById('c-addr').hidden=false;}
+  if(CONTACT.social.length){var sv=document.getElementById('c-social-v');CONTACT.social.forEach(function(x){var a=document.createElement('a');a.href=x[1];a.target='_blank';a.rel='noopener';a.textContent=x[0];sv.appendChild(a);});document.getElementById('c-social').hidden=false;}
+  document.querySelectorAll('.copy-sm').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.dataset.copy);
+      function done(){var o=b.innerHTML;b.textContent=lang==='ka'?'დაკოპირდა':'Copied';setTimeout(function(){b.innerHTML=o;},1500);}
+      function sel(){var r=document.createRange();r.selectNodeContents(t);var w=getSelection();w.removeAllRanges();w.addRange(r);}
+      try{navigator.clipboard.writeText(t.textContent).then(done,sel);}catch(e){sel();}
+    });
+  });
+
+  /* ---------- cash optimisation (Baumol) ---------- */
+  var PRE={atm:{'c-d':40000,'c-f':150,'c-i':10,'c-cap':400000,'c-b':1,'c-n':7,'c-k':200},br:{'c-d':60000,'c-f':120,'c-i':10,'c-cap':500000,'c-b':1.5,'c-n':3,'c-k':60}};
+  function setPre(k){Object.keys(PRE[k]).forEach(function(id){document.getElementById(id).value=PRE[k][id];});
+    document.getElementById('c-atm').setAttribute('aria-pressed',k==='atm');document.getElementById('c-br').setAttribute('aria-pressed',k==='br');cash();}
+  document.getElementById('c-atm').addEventListener('click',function(){setPre('atm');});
+  document.getElementById('c-br').addEventListener('click',function(){setPre('br');});
+  var csvg=document.getElementById('c-chart');
+  function cel(tag,a,txt){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;csvg.appendChild(e);return e;}
+  function money(x){return '₾'+Math.round(x).toLocaleString('en-US');}
+  function cash(){
+    var g=function(id){var v=+document.getElementById(id).value;return v>0?v:0;};
+    var d=g('c-d'),F=g('c-f'),i=g('c-i')/100,cap=g('c-cap'),b=g('c-b'),n=g('c-n'),k=g('c-k')||1;
+    csvg.innerHTML='';
+    if(!(d>0&&F>0&&i>0)){['c-q','c-t','c-c','c-cc','c-s'].forEach(function(id){document.getElementById(id).textContent='–';});return;}
+    var D=d*365, safety=d*b;
+    function cost(Q){return D/Q*F+(Q/2+safety)*i;}
+    var Qs=Math.sqrt(2*D*F/i), maxQ=cap>safety?cap-safety:Qs; var Q=Math.min(Qs,maxQ);
+    var Qc=Math.min(d*n,maxQ);
+    var c=cost(Q), cc=n>0?cost(Qc):NaN;
+    document.getElementById('c-q').textContent=money(Q);
+    document.getElementById('c-t').textContent=(Q/d).toFixed(1)+(lang==='ka'?' დღე':' days');
+    document.getElementById('c-c').textContent=money(c);
+    document.getElementById('c-cc').textContent=isNaN(cc)?'–':money(cc);
+    var sv=isNaN(cc)?NaN:(cc-c)*k; var se=document.getElementById('c-s'); se.textContent=isNaN(sv)?'–':money(Math.max(0,sv)); 
+    // chart: cost vs interval days
+    var W=640,H=320,L=64,R=14,TP=14,B=34, tmax=Math.max(14,Math.ceil(Math.max(Q/d,n)*1.6)), tmin=0.5, N=80, pts=[];
+    for(var j=0;j<=N;j++){var t=tmin+(tmax-tmin)*j/N, q=d*t; pts.push([t,D/q*F,(q/2+safety)*i]);}
+    var ymax=Math.max(cost(d*tmin)>c*3?c*3:cost(d*tmin), cost(d*tmax))*1.05; ymax=Math.max(ymax,c*1.6);
+    var sx=function(t){return L+(t-tmin)/(tmax-tmin)*(W-L-R)}, sy=function(y){return TP+(1-y/ymax)*(H-TP-B)};
+    var cd=cel('defs',{}),cp=document.createElementNS(NS,'clipPath');cp.setAttribute('id','cclip');var cr=document.createElementNS(NS,'rect');cr.setAttribute('x',L);cr.setAttribute('y',TP);cr.setAttribute('width',W-L-R);cr.setAttribute('height',H-TP-B);cp.appendChild(cr);cd.appendChild(cp);
+    nice(0,ymax,4).forEach(function(t){cel('line',{x1:L,x2:W-R,y1:sy(t),y2:sy(t),'class':'s-grid'});cel('text',{x:L-8,y:sy(t)+4,'text-anchor':'end'},t>=1000?(t/1000)+'k':t);});
+    nice(tmin,tmax,7).forEach(function(t){if(t>0)cel('text',{x:sx(t),y:H-B+18,'text-anchor':'middle'},t);});
+    function path(ix,cls){cel('path',{d:pts.map(function(p,j){var y=ix===0?p[1]+p[2]:p[ix];return (j?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(y).toFixed(1)}).join(' '),'class':cls,'clip-path':'url(#cclip)'});}
+    path(1,'c-curve-f'); path(2,'c-curve-h'); path(0,'c-curve-t');
+    var to=Q/d; cel('line',{x1:sx(to),x2:sx(to),y1:TP,y2:H-B,'class':'s-mark'}); cel('circle',{cx:sx(to),cy:sy(c),r:5,'class':'s-be'}); cel('text',{x:sx(to)+6,y:TP+10,'class':'t-accent'},lang==='ka'?'ოპტიმუმი':'optimum');
+    if(n>0&&n<=tmax){cel('line',{x1:sx(n),x2:sx(n),y1:TP,y2:H-B,'class':'s-spot'}); cel('text',{x:sx(n)+6,y:TP+24},lang==='ka'?'ამჟამად':'current');}
+    cel('text',{x:W-R,y:H-4,'text-anchor':'end'},lang==='ka'?'შევსების ინტერვალი, დღე':'Replenishment interval, days');
+  }
+  ['c-d','c-f','c-i','c-cap','c-b','c-n','c-k'].forEach(function(id){document.getElementById(id).addEventListener('input',cash);});
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',cash);});
+  cash();
+
+  /* ---------- forward pricing ---------- */
+  var FW_DIR='buy', FW_DEF={buy:2.7700,sell:2.7200};
+  function fwSetDir(d){
+    var b=document.getElementById('fw-b'), cur=+b.value;
+    if(!cur||cur===FW_DEF[FW_DIR]) b.value=FW_DEF[d].toFixed(4);
+    FW_DIR=d;
+    document.getElementById('fw-dir-buy').setAttribute('aria-pressed',d==='buy');
+    document.getElementById('fw-dir-sell').setAttribute('aria-pressed',d==='sell');
+    fwdCalc();
+  }
+  function fwdCalc(){
+    var g=function(id){return +document.getElementById(id).value||0;};
+    var S=g('fw-s'),rd=g('fw-rd')/100,rf=g('fw-rf')/100,d=g('fw-d'),n=g('fw-n'),bq=g('fw-b');
+    var st=document.getElementById('fw-steps'), ka=lang==='ka', buy=FW_DIR==='buy';
+    if(!(S>0&&d>0)){st.innerHTML='';return;}
+    var gd=1+rd*d/365, gf=1+rf*d/360, F=S*gd/gf, pts=(F-S)*1e4, pp=(F/S-1)*365/d*100;
+    var row=function(a,b){return '<li><span>'+a+'</span><span>'+b+'</span></li>';};
+    var gelLbl=buy?(ka?'5. გადასახდელი ლარი ფორვარდით':'5. GEL you pay at the forward'):(ka?'5. მისაღები ლარი ფორვარდით':'5. GEL you receive at the forward');
+    st.innerHTML=row(ka?'1. ლარის ზრდის კოეფიციენტი (1 + r × d/365)':'1. GEL growth factor (1 + r × d/365)',gd.toFixed(6))
+      +row(ka?'2. დოლარის ზრდის კოეფიციენტი (1 + r × d/360)':'2. USD growth factor (1 + r × d/360)',gf.toFixed(6))
+      +row('3. F = S × (1) / (2)',S.toFixed(4)+' × '+(gd/gf).toFixed(6)+' = '+F.toFixed(4))
+      +row(ka?'4. ფორვარდული პუნქტები (F − S) × 10 000':'4. Forward points (F − S) × 10,000',Math.round(pts))
+      +row(gelLbl,'₾'+Math.round(n*F).toLocaleString('en-US'))
+      +(bq>0?row(buy?(ka?'6. ბანკის კურსით გადაიხდით':'6. At the bank quote you pay'):(ka?'6. ბანკის კურსით მიიღებთ':'6. At the bank quote you receive'),'₾'+Math.round(n*bq).toLocaleString('en-US')):'');
+    document.getElementById('fw-f').textContent=F.toFixed(4);
+    document.getElementById('fw-pts').textContent=Math.round(pts);
+    document.getElementById('fw-pp').textContent=pp.toFixed(2)+'%';
+    document.getElementById('fw-over-l').innerHTML=buy?'<span lang="ka">ზედმეტი გადახდა, ₾</span><span lang="en">Overpayment, GEL</span>':'<span lang="ka">ნაკლებად მიღებული, ₾</span><span lang="en">Shortfall, GEL</span>';
+    var bm=document.getElementById('fw-bm'), o=document.getElementById('fw-over');
+    if(bq>0){
+      var m=buy?(bq-F):(F-bq);  // margin in the bank's favour, for either direction
+      bm.textContent=(m>=0?'+':'−')+Math.abs(m).toFixed(4)+' ('+Math.round(m/F*1e4)+' bp)';
+      o.textContent=(m>=0?'':'−')+'₾'+Math.round(Math.abs(m*n)).toLocaleString('en-US'); o.className=m>0?'neg':'pos';
+    } else { bm.textContent='–'; o.textContent='–'; o.className='neg'; }
+  }
+  ['fw-s','fw-rd','fw-rf','fw-d','fw-n','fw-b'].forEach(function(id){document.getElementById(id).addEventListener('input',fwdCalc);});
+  document.getElementById('fw-dir-buy').addEventListener('click',function(){fwSetDir('buy');});
+  document.getElementById('fw-dir-sell').addEventListener('click',function(){fwSetDir('sell');});
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',fwdCalc);});
+  fwdCalc();
+
+  /* ---------- interest rate swap pricing ---------- */
+  function swCalc(){
+    var g=function(id){return +document.getElementById(id).value||0;};
+    var T=Math.max(1,Math.min(5,Math.round(g('sw-t')))), N=g('sw-n'), K=g('sw-k')/100, ann=0, dfT=1;
+    for(var y=1;y<=5;y++){var z=g('sw-z'+y)/100, df=1/Math.pow(1+z,y);
+      document.getElementById('sw-df'+y).textContent=df.toFixed(4); document.getElementById('sw-df'+y).style.opacity=y<=T?1:.35;
+      if(y<=T){ann+=df; dfT=df;}}
+    var sr=(1-dfT)/ann, mtm=(sr-K)*ann*N;
+    document.getElementById('sw-s').textContent=(sr*100).toFixed(3)+'%';
+    document.getElementById('sw-a').textContent=ann.toFixed(4);
+    var f=function(x){return (x>=0?'+':'−')+'₾'+Math.round(Math.abs(x)).toLocaleString('en-US');};
+    var mp=document.getElementById('sw-mp'), mr=document.getElementById('sw-mr');
+    mp.textContent=f(mtm); mp.className=mtm>=0?'pos':'neg'; mr.textContent=f(-mtm); mr.className=-mtm>=0?'pos':'neg';
+  }
+  document.querySelectorAll('#swap-pricing input').forEach(function(i){i.addEventListener('input',swCalc);});
+  swCalc();
+
+  /* ---------- FX position ---------- */
+  function posCalc(){
+    var g=function(id){return +document.getElementById(id).value||0;};
+    var cap=g('p-cap'), tl=g('p-tl'), sh=g('p-sh')/100, L=0, S=0, imp=0;
+    for(var r=0;r<3;r++){
+      var n=g('p-a'+r)-g('p-l'+r)+g('p-o'+r), lim=g('p-lim'+r), pc=cap>0?n/cap*100:0;
+      if(n>0)L+=n; else S+=-n; imp+=n*sh;
+      document.getElementById('p-n'+r).textContent=(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(1);
+      document.getElementById('p-pc'+r).textContent=pc.toFixed(1)+'%';
+      var ok=Math.abs(pc)<=lim, st=document.getElementById('p-st'+r);
+      st.innerHTML='<span class="pill '+(ok?'ok':'no')+'" style="margin:0">'+(ok?(lang==='ka'?'ლიმიტში':'Within'):(lang==='ka'?'დარღვევა':'Breach'))+'</span>';
+      var w=Math.min(50,Math.abs(pc)/(lim||1)*25), b=document.getElementById('p-bar'+r);
+      b.style.width=w+'%'; b.style.left=n>=0?'50%':(50-w)+'%'; b.style.background=ok?'var(--gain)':'var(--loss)';
+    }
+    var tot=Math.max(L,S), tp=cap>0?tot/cap*100:0, use=tl>0?tp/tl*100:0;
+    document.getElementById('p-tot').textContent=tot.toFixed(1)+(tot===0?'':(L>=S?' long':' short'));
+    document.getElementById('p-totp').textContent=tp.toFixed(1)+'%';
+    var u=document.getElementById('p-use'); u.textContent=use.toFixed(0)+'%'; u.className=use>100?'neg':(use>80?'':'pos');
+    var k=document.getElementById('p-shk'); k.textContent=(imp>=0?'+':'−')+Math.abs(imp).toFixed(2); k.className=imp>=0?'pos':'neg';
+    document.getElementById('p-lm').textContent=(cap*tl/100).toFixed(1);
+  }
+  document.querySelectorAll('#fx-position input').forEach(function(i){i.addEventListener('input',posCalc);});
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',posCalc);});
+  posCalc();
+
+  /* ---------- FX spread ---------- */
+  var FIDS=['f-mid','f-buy','f-sell','f-amt','f-vol'], fsvg=document.getElementById('f-lad');
+  function fel(tag,a,txt){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;fsvg.appendChild(e);return e;}
+  function g2(x){return '₾'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function fx(){
+    var g=function(id){var v=+document.getElementById(id).value;return v>0?v:0;};
+    var mid=g('f-mid'),bid=g('f-buy'),ask=g('f-sell'),amt=g('f-amt'),vol=g('f-vol')*1e6;
+    fsvg.innerHTML='';
+    if(!(mid>0&&bid>0&&ask>0)||bid>ask){['f-sp','f-spp','f-bps','f-cc','f-inc'].forEach(function(id){document.getElementById(id).textContent='–';});
+      fel('text',{x:300,y:80,'text-anchor':'middle'},lang==='ka'?'ყიდვის კურსი გაყიდვის კურსზე დაბალი უნდა იყოს':'Buy rate must be below sell rate');return;}
+    var sp=ask-bid, spp=sp/mid*100;
+    document.getElementById('f-sp').textContent=sp.toFixed(4);
+    document.getElementById('f-spp').textContent=spp.toFixed(2)+'%';
+    document.getElementById('f-bps').textContent=Math.round(spp*100);
+    var cc=amt*(ask-mid); document.getElementById('f-cc').textContent=g2(cc);
+    var inc=vol*sp/2; document.getElementById('f-inc').textContent='₾'+Math.round(inc).toLocaleString('en-US');
+    var us='$'+amt.toLocaleString('en-US');
+    document.getElementById('f-camt').textContent=us; document.getElementById('f-cpay').textContent=g2(amt*ask); document.getElementById('f-cmid').textContent=g2(amt*mid);
+    document.getElementById('f-samt').textContent=us; document.getElementById('f-srec').textContent=g2(amt*bid); document.getElementById('f-smid').textContent=g2(amt*mid);
+    // ladder
+    var lo=Math.min(bid,mid)-sp*0.6, hi=Math.max(ask,mid)+sp*0.6, X=function(v){return 30+(v-lo)/(hi-lo)*540};
+    fel('line',{x1:30,x2:570,y1:80,y2:80,'class':'s-zero'});
+    fel('rect',{x:X(bid),y:68,width:X(ask)-X(bid),height:24,'class':'s-gain','style':'fill:var(--accent-soft)'});
+    [[bid,lang==='ka'?'ყიდვა':'Bid','s-lossbar'],[mid,'Mid',''],[ask,lang==='ka'?'გაყიდვა':'Ask','s-gainbar']].forEach(function(r,ix){
+      var x=X(r[0]); fel('line',{x1:x,x2:x,y1:56,y2:104,style:'stroke:'+(ix===1?'var(--ink)':'var(--accent)')+';stroke-width:2'});
+      fel('text',{x:x,y:46,'text-anchor':'middle',style:'fill:var(--ink);font-size:13px'},r[0].toFixed(4));
+      fel('text',{x:x,y:122,'text-anchor':'middle'},r[1]);
+    });
+    fel('text',{x:(X(bid)+X(ask))/2,y:142,'text-anchor':'middle','class':'t-accent'},(lang==='ka'?'სპრედი ':'spread ')+sp.toFixed(4));
+  }
+  FIDS.forEach(function(id){document.getElementById(id).addEventListener('input',fx);});
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',fx);});
+  fx();
+
+  /* ---------- LCR ---------- */
+  var LIDS=['l-l1','l-l2a','l-l2b','o-rs','o-rl','o-op','o-nc','o-fi','o-ot','i-in'];
+  function lcr(){
+    var v={};LIDS.forEach(function(id){var x=+document.getElementById(id).value;v[id]=x>0?x:0;});
+    var l1=v['l-l1'], l2a=v['l-l2a']*0.85, l2b=v['l-l2b']*0.5;
+    l2b=Math.min(l2b,(15/85)*(l1+l2a)); var l2=Math.min(l2a+l2b,(2/3)*l1);
+    var hq=l1+l2;
+    var out=v['o-rs']*.05+v['o-rl']*.10+v['o-op']*.25+v['o-nc']*.40+v['o-fi']+v['o-ot'];
+    var inn=Math.min(v['i-in'],0.75*out), net=out-inn;
+    var r=net>0?hq/net*100:Infinity;
+    document.getElementById('r-hq').textContent=hq.toFixed(1);
+    document.getElementById('r-out').textContent=out.toFixed(1);
+    document.getElementById('r-in').textContent=inn.toFixed(1);
+    document.getElementById('r-net').textContent=net.toFixed(1);
+    document.getElementById('lcr-v').textContent=isFinite(r)?r.toFixed(0)+'%':'∞';
+    var ok=r>=100, f=document.getElementById('lcr-f'), pl=document.getElementById('lcr-p');
+    f.style.width=Math.min(100,(isFinite(r)?r:250)/250*100)+'%'; f.classList.toggle('bad',!ok);
+    pl.className='pill '+(ok?'ok':'no'); pl.textContent=ok?(lang==='ka'?'მოთხოვნა დაკმაყოფილებულია':'Meets 100%'):(lang==='ka'?'100%-ზე ნაკლები':'Below 100%');
+  }
+  LIDS.forEach(function(id){document.getElementById(id).addEventListener('input',lcr);});
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',lcr);});
+  lcr();
+
+  /* ---------- quiz ---------- */
+  var QL='easy', QS=[], QANS={};
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function qzPrepare(){var bank=(window.QUIZ||{})[QL]||[];QS=bank.map(function(q){return {q:q.q,e:q.e,opts:shuffle(q.o.map(function(o,i){return {t:o,ok:i===q.a};}))};});QANS={};}
+  function qL(x){return lang==='ka'?x[0]:x[1];}
+  function qzRender(){
+    var ul=document.getElementById('qz-list'); if(!QS.length){return;}
+    ul.innerHTML=QS.map(function(q,qi){
+      var done=QANS[qi]!=null;
+      var opts=q.opts.map(function(o,oi){
+        var cls=done?(o.ok?'ok':(QANS[qi]===oi?'bad':'')):'';
+        return '<button type="button" id="qz-'+qi+'-'+oi+'" data-q="'+qi+'" data-o="'+oi+'" class="'+cls+'"'+(done?' disabled':'')+'><i>'+'ABCD'[oi]+'</i><span>'+esc(qL(o.t))+'</span></button>';
+      }).join('');
+      var ex=done?'<p class="qz-ex"><b class="'+(q.opts[QANS[qi]].ok?'ok':'bad')+'">'+(q.opts[QANS[qi]].ok?(lang==='ka'?'სწორია. ':'Correct. '):(lang==='ka'?'არასწორია. ':'Not quite. '))+'</b>'+esc(qL(q.e))+'</p>':'';
+      return '<li><h3><span>'+esc(qL(q.q))+'</span></h3><div class="qz-opts">'+opts+'</div>'+ex+'</li>';
+    }).join('');
+    var n=Object.keys(QANS).length, sc=Object.keys(QANS).filter(function(k){return QS[k].opts[QANS[k]].ok;}).length;
+    document.getElementById('qz-score').textContent=sc; document.getElementById('qz-answered').textContent=n; document.getElementById('qz-total').textContent=QS.length;
+    var dn=document.getElementById('qz-done'); dn.hidden=n<QS.length;
+    if(n===QS.length){document.getElementById('qz-result').textContent=(lang==='ka'?'შედეგი: ':'Result: ')+sc+' / '+QS.length+(sc>=9?(lang==='ka'?' — შესანიშნავი!':' — excellent!'):sc>=6?(lang==='ka'?' — კარგი შედეგი.':' — good result.'):(lang==='ka'?' — გაიმეორეთ შესაბამისი ნაწილები.':' — review the related sections.'));}
+  }
+  document.getElementById('qz-list').addEventListener('click',function(ev){
+    var b=ev.target.closest('button[data-q]'); if(!b||b.disabled) return;
+    var qi=+b.dataset.q; if(QANS[qi]!=null) return; QANS[qi]=+b.dataset.o; qzRender();
+    var nb=document.getElementById('qz-'+qi+'-0'); if(nb) nb.closest('li').querySelector('.qz-ex').setAttribute('tabindex','-1');
+  });
+  ['easy','medium','hard'].forEach(function(l){document.getElementById('qz-'+l).addEventListener('click',function(){QL=l;['easy','medium','hard'].forEach(function(x){document.getElementById('qz-'+x).setAttribute('aria-pressed',x===l);});qzPrepare();qzRender();});});
+  document.getElementById('qz-retry').addEventListener('click',function(){qzPrepare();qzRender();document.getElementById('quiz').scrollIntoView({behavior:'smooth'});});
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',qzRender);});
+  function qzBoot(){qzPrepare();qzRender();}
+  if(window.QUIZ) qzBoot(); else { var qs=document.createElement('script'); qs.src='js/quiz-data.js'; qs.defer=true; qs.onload=qzBoot; document.head.appendChild(qs); }
+
+  /* ---------- live data: news + NBG rates (from the Worker API) ---------- */
+  var NEWS=[], RATES=null;
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function renderNews(){
+    var ul=document.getElementById('news-list'); if(!ul) return;
+    ul.innerHTML=NEWS.map(function(n){
+      var t=lang==='ka'?(n.title_ka||n.title_en):(n.title_en||n.title_ka), sm=lang==='ka'?(n.summary_ka||n.summary_en):(n.summary_en||n.summary_ka);
+      var d=n.published_at?new Date(n.published_at).toLocaleDateString(lang==='ka'?'ka-GE':'en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+      var src=n.source_url&&/^https?:\/\//.test(n.source_url)?'<a class="src" href="'+esc(n.source_url)+'" target="_blank" rel="noopener">'+(lang==='ka'?'წყარო →':'Source →')+'</a>':'';
+      return '<li><div class="meta"><span class="cat">'+esc(n.category||'')+'</span><span>'+esc(d)+'</span></div><h3>'+esc(t)+'</h3><p>'+esc(sm)+'</p>'+src+'</li>';
+    }).join('');
+    document.getElementById('news-empty').hidden=NEWS.length>0;
+  }
+  function renderRates(){
+    if(!RATES||!RATES.items||!RATES.items.length) return;
+    document.getElementById('ticker-items').innerHTML=RATES.items.map(function(r){
+      var cls=r.diff>0?'up':r.diff<0?'down':''; var sign=r.diff>0?'▲':r.diff<0?'▼':'';
+      return '<span style="margin-right:16px">'+esc(r.code)+' <b>'+Number(r.rate).toFixed(4)+'</b> <span class="'+cls+'">'+sign+(r.diff?Math.abs(r.diff).toFixed(4):'')+'</span></span>';
+    }).join('');
+    document.getElementById('ticker-date').textContent=RATES.date||'';
+    document.getElementById('ticker').hidden=false;
+  }
+  fetch('/api/news?limit=6').then(function(r){return r.ok?r.json():{items:[]};}).then(function(j){NEWS=j.items||[];renderNews();}).catch(function(){});
+  fetch('/api/rates').then(function(r){return r.ok?r.json():null;}).then(function(j){RATES=j;renderRates();}).catch(function(){});
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',renderNews);});
+
+
+  /* ---------- scroll reveal ---------- */
+  (function(){
+    var els=document.querySelectorAll('section.row, .hero, .band');
+    els.forEach(function(e){e.classList.add('reveal');});
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+    els.forEach(function(e){io.observe(e);});
+  })();
+
+
+  /* ---------- numbers canvas background ---------- */
+  (function(){
+    var c=document.getElementById('numbg'); if(!c) return;
+    var ctx=c.getContext('2d');
+    var glyphs=['∂','Δ','Σ','∫','≈','≠','∞','λ','μ','σ','π','√','×','÷','%','₾','$','0','1','2','3','4','5','6','7','8','9','+','-','='];
+    var pts=[];
+    var N=42;
+    function size(){ c.width=window.innerWidth* (window.devicePixelRatio||1); c.height=window.innerHeight*(window.devicePixelRatio||1); c.style.width=window.innerWidth+'px'; c.style.height=window.innerHeight+'px'; ctx.setTransform(window.devicePixelRatio||1,0,0,window.devicePixelRatio||1,0,0);}
+    function spawn(p){ p.x=Math.random()*window.innerWidth; p.y=Math.random()*window.innerHeight; p.vx=(Math.random()-.5)*.25; p.vy=(Math.random()-.5)*.25; p.a=Math.random()*Math.PI*2; p.va=(Math.random()-.5)*.008; p.size=12+Math.random()*26; p.glyph=glyphs[Math.floor(Math.random()*glyphs.length)]; p.life=Math.random(); p.maxlife=6+Math.random()*8; p.hue=Math.random()>.5?38:150; }
+    for(var i=0;i<N;i++){var p={};spawn(p); p.life=Math.random()*p.maxlife; pts.push(p);}
+    var running=true;
+    document.addEventListener('visibilitychange',function(){running=!document.hidden; if(running) loop();});
+    function loop(){
+      if(!running) return;
+      ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+      for(var i=0;i<pts.length;i++){
+        var p=pts[i];
+        p.x+=p.vx; p.y+=p.vy; p.a+=p.va; p.life+=.016;
+        if(p.life>p.maxlife || p.x<-60 || p.x>window.innerWidth+60 || p.y<-60 || p.y>window.innerHeight+60){ spawn(p); p.life=0; }
+        var t=p.life/p.maxlife;
+        var alpha=Math.sin(t*Math.PI)*0.18;
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.a);
+        ctx.font=p.size+'px "IBM Plex Mono", monospace';
+        ctx.fillStyle='hsla('+p.hue+',45%,70%,'+alpha+')';
+        ctx.fillText(p.glyph,0,0);
+        ctx.restore();
+      }
+      requestAnimationFrame(loop);
+    }
+    size(); window.addEventListener('resize',size);
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) loop();
+  })();
+
+  setLang(lang);
+})();
+</script>
+
+
+</body></html>
