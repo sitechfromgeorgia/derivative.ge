@@ -1,0 +1,266 @@
+[
+  [
+    "ფორვარდული პუნქტები",
+    "Forward points",
+    "სხვაობა ფორვარდულ და სპოტ კურსს შორის, გამოხატული პუნქტებში (×10 000). გამოდის ორი ვალუტის განაკვეთების სხვაობიდან.",
+    "The gap between forward and spot rates in points (×10,000). It comes from the interest rate difference between the two currencies."
+  ],
+  [
+    "დაფარული საპროცენტო პარიტეტი",
+    "Covered interest parity",
+    "პრინციპი, რომლითაც ფორვარდული კურსი ისე დგინდება, რომ ორ ვალუტაში დეპოზიტებს შორის არბიტრაჟი არ არსებობდეს.",
+    "The principle that sets the forward rate so there is no arbitrage between deposits in the two currencies."
+  ],
+  [
+    "სვოპის განაკვეთი",
+    "Swap rate",
+    "ფიქსირებული განაკვეთი, რომლითაც საპროცენტო სვოპის ღირებულება დადების დღეს ნულია.",
+    "The fixed rate that makes an interest rate swap worth zero at inception."
+  ],
+  [
+    "დისკონტ-ფაქტორი",
+    "Discount factor",
+    "მომავალი 1 ლარის დღევანდელი ღირებულება: DF = 1/(1+z)^t.",
+    "The present value of 1 unit received in the future: DF = 1/(1+z)^t."
+  ],
+  [
+    "გრძელი და მოკლე პოზიცია",
+    "Long and short position",
+    "გრძელი: ვალუტაში აქტივები აღემატება ვალდებულებებს (მოგება ვალუტის გამყარებისას). მოკლე: პირიქით.",
+    "Long: currency assets exceed liabilities (gains if the currency strengthens). Short: the reverse."
+  ],
+  [
+    "VaR (რისკის ქვეშ მყოფი ღირებულება)",
+    "Value at Risk (VaR)",
+    "მაქსიმალური მოსალოდნელი ზარალი მოცემულ ვადაში და ალბათობით, მაგ. 1 დღე, 99%.",
+    "The maximum expected loss over a period at a given confidence, e.g. 1 day at 99%."
+  ],
+  [
+    "Stop-loss ლიმიტი",
+    "Stop-loss limit",
+    "ზარალის ზღვარი, რომლის მიღწევისას პოზიცია უნდა დაიხუროს ან შემცირდეს.",
+    "A loss threshold at which a position must be closed or reduced."
+  ],
+  [
+    "ყიდვის კურსი",
+    "Bid rate",
+    "კურსი, რომლითაც ბანკი კლიენტისგან ყიდულობს ვალუტას.",
+    "The rate at which the bank buys currency from the customer."
+  ],
+  [
+    "გაყიდვის კურსი",
+    "Ask (offer) rate",
+    "კურსი, რომლითაც ბანკი კლიენტს ყიდის ვალუტას.",
+    "The rate at which the bank sells currency to the customer."
+  ],
+  [
+    "საშუალო კურსი",
+    "Mid rate",
+    "ყიდვისა და გაყიდვის საბაზრო კურსების საშუალო.",
+    "The midpoint between market bid and ask rates."
+  ],
+  [
+    "სავალუტო სპრედი",
+    "FX spread",
+    "სხვაობა გაყიდვისა და ყიდვის კურსებს შორის. ბანკის შემოსავალი და კლიენტის ხარჯი.",
+    "The gap between ask and bid rates: the bank's income and the customer's cost."
+  ],
+  [
+    "ბაზისური პუნქტი",
+    "Basis point (bp)",
+    "პროცენტის მეასედი: 1 bp = 0.01%.",
+    "One hundredth of a percent: 1 bp = 0.01%."
+  ],
+  [
+    "ოფიციალური კურსი",
+    "Official exchange rate",
+    "ეროვნული ბანკის მიერ ყოველდღიურად გამოქვეყნებული ორიენტირი კურსი.",
+    "The reference rate published daily by the National Bank."
+  ],
+  [
+    "ინკასაცია",
+    "Cash-in-transit (CIT)",
+    "ნაღდი ფულის დაცული ტრანსპორტირება ბანკომატებსა, ფილიალებსა და ცენტრალურ სალაროს შორის.",
+    "Secure transport of cash between ATMs, branches and the central vault."
+  ],
+  [
+    "ბაუმოლის მოდელი",
+    "Baumol model",
+    "ნაღდი ფულის ოპტიმალური შევსების ფორმულა: Q* = √(2DF/i), სადაც D მოთხოვნაა, F — შევსების ხარჯი, i — ალტერნატიული განაკვეთი.",
+    "A formula for optimal cash replenishment: Q* = √(2DF/i), where D is demand, F the cost per delivery and i the opportunity rate."
+  ],
+  [
+    "ფულადი ბაზარი",
+    "Money market",
+    "მოკლევადიანი (ჩვეულებრივ ერთ წლამდე) სახსრების მოზიდვისა და განთავსების ბაზარი.",
+    "The market for borrowing and lending funds short-term, usually up to one year."
+  ],
+  [
+    "რეპო",
+    "Repo",
+    "ფასიანი ქაღალდის გაყიდვა მისი მოგვიანებით უკან გამოსყიდვის პირობით — ფაქტობრივად, უზრუნველყოფილი სესხი.",
+    "Selling a security with an agreement to buy it back later, in effect a secured loan."
+  ],
+  [
+    "ხაზინა",
+    "Treasury",
+    "ორგანიზაციის ფუნქცია, რომელიც მართავს ლიკვიდობას, დაფინანსებას და საბაზრო რისკებს.",
+    "The function that manages an organisation's liquidity, funding and market risks."
+  ],
+  [
+    "ლიკვიდობის დაფარვის კოეფიციენტი",
+    "Liquidity Coverage Ratio (LCR)",
+    "მაღალლიკვიდური აქტივების შეფარდება 30-დღიან სტრესულ წმინდა გადინებასთან.",
+    "High-quality liquid assets divided by net cash outflows over a 30-day stress period."
+  ],
+  [
+    "წმინდა სტაბილური დაფინანსების კოეფიციენტი",
+    "Net Stable Funding Ratio (NSFR)",
+    "ხელმისაწვდომი სტაბილური დაფინანსების შეფარდება საჭირო სტაბილურ დაფინანსებასთან ერთი წლის ჰორიზონტზე.",
+    "Available stable funding divided by required stable funding over a one-year horizon."
+  ],
+  [
+    "აქტივ-პასივების მართვა",
+    "Asset-liability management (ALM)",
+    "ბალანსის მართვა ისე, რომ ლიკვიდობის, საპროცენტო და სავალუტო რისკები ლიმიტებში დარჩეს.",
+    "Managing the balance sheet so that liquidity, interest rate and FX risks stay within limits."
+  ],
+  [
+    "ALCO",
+    "Asset-Liability Committee",
+    "აქტივ-პასივების კომიტეტი, რომელიც ბალანსის რისკებზე და ფასწარმოქმნაზე იღებს გადაწყვეტილებებს.",
+    "The committee that decides on balance sheet risk and pricing."
+  ],
+  [
+    "ტრანსფერული ფასწარმოქმნა",
+    "Funds transfer pricing (FTP)",
+    "სახსრების შიდა ფასი, რომლითაც ხაზინა „ყიდულობს“ დეპოზიტებს და „აფინანსებს“ სესხებს.",
+    "The internal price at which treasury buys deposits and funds loans."
+  ],
+  [
+    "საპროცენტო რისკი საბანკო წიგნში",
+    "IRRBB",
+    "რისკი, რომ განაკვეთების ცვლილება შეამცირებს საპროცენტო შემოსავალს ან კაპიტალის ეკონომიკურ ღირებულებას.",
+    "The risk that rate changes reduce net interest income or the economic value of equity."
+  ],
+  [
+    "ღია სავალუტო პოზიცია",
+    "Open currency position",
+    "სხვაობა ერთ ვალუტაში დენომინირებულ აქტივებსა და ვალდებულებებს შორის.",
+    "The difference between assets and liabilities in a given currency."
+  ],
+  [
+    "ლიკვიდობის გეპი",
+    "Liquidity gap",
+    "აქტივებისა და ვალდებულებების სხვაობა ვადიანობის თითოეულ ინტერვალში.",
+    "The difference between maturing assets and liabilities in each time bucket."
+  ],
+  [
+    "საბაზისო აქტივი",
+    "Underlying asset",
+    "აქტივი, რომლის ფასიდანაც დერივატივის ღირებულება გამომდინარეობს: ვალუტა, აქცია, განაკვეთი, საქონელი.",
+    "The asset whose price drives the derivative's value: a currency, stock, rate or commodity."
+  ],
+  [
+    "ფორვარდი",
+    "Forward",
+    "არასტანდარტული ხელშეკრულება მომავალში დღეს დადგენილ ფასად ყიდვა-გაყიდვაზე.",
+    "A custom contract to buy or sell later at a price fixed today."
+  ],
+  [
+    "ფიუჩერსი",
+    "Futures",
+    "ბირჟაზე ნავაჭრი სტანდარტიზებული ფორვარდი ყოველდღიური ანგარიშსწორებით.",
+    "An exchange-traded standardised forward with daily settlement."
+  ],
+  [
+    "ოფციონი",
+    "Option",
+    "უფლება, მაგრამ არა ვალდებულება, იყიდოთ ან გაყიდოთ აქტივი დადგენილ ფასად.",
+    "The right, but not the obligation, to buy or sell an asset at a set price."
+  ],
+  [
+    "ქოლ ოფციონი",
+    "Call option",
+    "ყიდვის უფლება. სარგებელს მოაქვს, როცა ფასი შესრულების ფასზე მაღლა იწევს.",
+    "The right to buy. It pays off when the price rises above the strike."
+  ],
+  [
+    "ფუთ ოფციონი",
+    "Put option",
+    "გაყიდვის უფლება. სარგებელს მოაქვს, როცა ფასი შესრულების ფასზე დაბლა ეცემა.",
+    "The right to sell. It pays off when the price falls below the strike."
+  ],
+  [
+    "შესრულების ფასი (სტრაიქი)",
+    "Strike price",
+    "ფასი, რომლითაც ოფციონის მფლობელს შეუძლია აქტივის ყიდვა ან გაყიდვა.",
+    "The price at which the option holder may buy or sell the asset."
+  ],
+  [
+    "პრემია",
+    "Premium",
+    "ოფციონის ფასი, რომელსაც მყიდველი გამყიდველს უხდის.",
+    "The price the option buyer pays the seller."
+  ],
+  [
+    "სვოპი",
+    "Swap",
+    "ორ მხარეს შორის ფულადი ნაკადების გაცვლის შეთანხმება.",
+    "An agreement between two parties to exchange cash flows."
+  ],
+  [
+    "ჰეჯირება",
+    "Hedging",
+    "პოზიციის გახსნა, რომელიც სხვა პოზიციის რისკს აბალანსებს.",
+    "Taking a position that offsets the risk of another."
+  ],
+  [
+    "მარჟა",
+    "Margin",
+    "გირაო, რომელსაც ბირჟა ან ბროკერი ღია პოზიციისთვის მოითხოვს.",
+    "Collateral an exchange or broker requires to keep a position open."
+  ],
+  [
+    "ფინანსური ბერკეტი",
+    "Leverage",
+    "მცირე თანხით დიდი პოზიციის კონტროლი. ზრდის როგორც მოგებას, ისე ზარალს.",
+    "Controlling a large position with little capital. It magnifies gains and losses."
+  ],
+  [
+    "ვოლატილობა",
+    "Volatility",
+    "რამდენად ძლიერად მერყეობს ფასი. რაც უფრო მაღალია, მით ძვირია ოფციონი.",
+    "How much a price swings. Higher volatility means a pricier option."
+  ],
+  [
+    "დელტა",
+    "Delta",
+    "რამდენით იცვლება დერივატივის ფასი, როცა საბაზისო აქტივი 1 ერთეულით იცვლება.",
+    "How much the derivative's price moves when the underlying moves by one unit."
+  ],
+  [
+    "უზარალობის წერტილი",
+    "Breakeven",
+    "საბაზისო აქტივის ფასი, რომელზეც პოზიცია არც მოგებაშია და არც ზარალში.",
+    "The underlying price at which the position neither gains nor loses."
+  ],
+  [
+    "კონტრაგენტის რისკი",
+    "Counterparty risk",
+    "რისკი, რომ მეორე მხარე ვალდებულებას ვერ შეასრულებს.",
+    "The risk that the other side fails to meet its obligation."
+  ],
+  [
+    "OTC ბაზარი",
+    "Over-the-counter (OTC)",
+    "ბირჟის გარეშე, მხარეებს შორის პირდაპირ დადებული გარიგებები.",
+    "Deals struck directly between parties, off exchange."
+  ],
+  [
+    "ევროპული და ამერიკული ოფციონი",
+    "European vs American option",
+    "ევროპული სრულდება მხოლოდ ვადის ბოლოს, ამერიკული — ნებისმიერ დღეს ვადამდე.",
+    "A European option exercises only at expiry; an American one any day before it."
+  ]
+]

@@ -1,0 +1,878 @@
+{
+  "easy": [
+    {
+      "q": [
+        "რას ზომავს ინფლაცია?",
+        "What does inflation measure?"
+      ],
+      "o": [
+        [
+          "ხელფასების ზრდას",
+          "Growth in wages"
+        ],
+        [
+          "ფასების საერთო დონის ზრდას",
+          "A rise in the general price level"
+        ],
+        [
+          "ვალუტის კურსის ცვლილებას",
+          "Changes in the exchange rate"
+        ],
+        [
+          "ეკონომიკის ზრდის ტემპს",
+          "The pace of economic growth"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "ინფლაცია არის საქონლისა და მომსახურების ფასების საერთო დონის მდგრადი ზრდა.",
+        "Inflation is a sustained rise in the general price level of goods and services."
+      ]
+    },
+    {
+      "q": [
+        "ვინ ადგენს მონეტარული პოლიტიკის განაკვეთს საქართველოში?",
+        "Who sets the monetary policy rate in Georgia?"
+      ],
+      "o": [
+        [
+          "ფინანსთა სამინისტრო",
+          "The Ministry of Finance"
+        ],
+        [
+          "კომერციული ბანკები",
+          "Commercial banks"
+        ],
+        [
+          "საქართველოს ეროვნული ბანკი",
+          "The National Bank of Georgia"
+        ],
+        [
+          "საქსტატი",
+          "Geostat"
+        ]
+      ],
+      "a": 2,
+      "e": [
+        "მონეტარულ პოლიტიკას და პოლიტიკის განაკვეთს ეროვნული ბანკი განსაზღვრავს.",
+        "The National Bank sets monetary policy and the policy rate."
+      ]
+    },
+    {
+      "q": [
+        "ცენტრალური ბანკი პოლიტიკის განაკვეთს ჩვეულებრივ ზრდის, რომ…",
+        "A central bank usually raises its policy rate to…"
+      ],
+      "o": [
+        [
+          "შეამციროს ინფლაცია",
+          "Bring inflation down"
+        ],
+        [
+          "გააიაფოს სესხები",
+          "Make loans cheaper"
+        ],
+        [
+          "გაზარდოს უმუშევრობა",
+          "Raise unemployment"
+        ],
+        [
+          "გააუფასუროს ეროვნული ვალუტა",
+          "Weaken the national currency"
+        ]
+      ],
+      "a": 0,
+      "e": [
+        "მაღალი განაკვეთი აძვირებს სესხს, ამცირებს მოთხოვნას და ფასებზე ზეწოლას.",
+        "A higher rate makes credit dearer, cooling demand and price pressure."
+      ]
+    },
+    {
+      "q": [
+        "ლარის გაუფასურება დოლართან ნიშნავს, რომ…",
+        "The lari weakening against the dollar means…"
+      ],
+      "o": [
+        [
+          "1 დოლარის ყიდვას ნაკლები ლარი სჭირდება",
+          "Buying $1 takes fewer lari"
+        ],
+        [
+          "1 დოლარის ყიდვას მეტი ლარი სჭირდება",
+          "Buying $1 takes more lari"
+        ],
+        [
+          "დოლარი გაუფასურდა",
+          "The dollar weakened"
+        ],
+        [
+          "კურსი არ შეცვლილა",
+          "The rate did not change"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "USD/GEL კურსი იზრდება: იგივე დოლარი მეტი ლარი ღირს.",
+        "USD/GEL rises: the same dollar costs more lari."
+      ]
+    },
+    {
+      "q": [
+        "ბანკის ყიდვის კურსია 2.68, გაყიდვის — 2.72. რას უდრის სპრედი?",
+        "A bank buys at 2.68 and sells at 2.72. What is the spread?"
+      ],
+      "o": [
+        [
+          "0.02",
+          "0.02"
+        ],
+        [
+          "0.04",
+          "0.04"
+        ],
+        [
+          "2.70",
+          "2.70"
+        ],
+        [
+          "0.40",
+          "0.40"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "სპრედი = გაყიდვის კურსი − ყიდვის კურსი = 2.72 − 2.68 = 0.04.",
+        "Spread = ask − bid = 2.72 − 2.68 = 0.04."
+      ]
+    },
+    {
+      "q": [
+        "კლიენტის დეპოზიტი ბანკის ბალანსზე არის…",
+        "On a bank's balance sheet, a customer deposit is…"
+      ],
+      "o": [
+        [
+          "აქტივი",
+          "An asset"
+        ],
+        [
+          "ვალდებულება",
+          "A liability"
+        ],
+        [
+          "კაპიტალი",
+          "Equity"
+        ],
+        [
+          "შემოსავალი",
+          "Income"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "დეპოზიტი ბანკის ვალია კლიენტის მიმართ, ამიტომ ვალდებულებაა.",
+        "A deposit is money the bank owes the customer, so it is a liability."
+      ]
+    },
+    {
+      "q": [
+        "რა არის ლიკვიდობა?",
+        "What is liquidity?"
+      ],
+      "o": [
+        [
+          "კომპანიის მომგებიანობა",
+          "A company's profitability"
+        ],
+        [
+          "აქტივის სწრაფად და დანაკარგის გარეშე ფულად გადაქცევის უნარი",
+          "The ability to turn an asset into cash quickly without loss"
+        ],
+        [
+          "კაპიტალის ოდენობა",
+          "The amount of capital"
+        ],
+        [
+          "სესხის საპროცენტო განაკვეთი",
+          "A loan's interest rate"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "ლიკვიდობა ნიშნავს, რომ ვალდებულებების შესასრულებლად ფული დროულად გაქვს.",
+        "Liquidity means having cash in time to meet obligations."
+      ]
+    },
+    {
+      "q": [
+        "რა არის ფორვარდული კონტრაქტი?",
+        "What is a forward contract?"
+      ],
+      "o": [
+        [
+          "აქციის ყიდვა დღევანდელ ფასად",
+          "Buying a share at today's price"
+        ],
+        [
+          "შეთანხმება მომავალში ყიდვა-გაყიდვაზე დღეს დადგენილ ფასად",
+          "An agreement to trade later at a price fixed today"
+        ],
+        [
+          "ბანკის დეპოზიტი",
+          "A bank deposit"
+        ],
+        [
+          "სახელმწიფო ობლიგაცია",
+          "A government bond"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "ფორვარდი ფასს დღეს აფიქსირებს, ანგარიშსწორება კი მომავალში ხდება.",
+        "A forward fixes the price today; settlement happens later."
+      ]
+    },
+    {
+      "q": [
+        "რომელია ყველაზე ლიკვიდური აქტივი?",
+        "Which is the most liquid asset?"
+      ],
+      "o": [
+        [
+          "უძრავი ქონება",
+          "Real estate"
+        ],
+        [
+          "გრძელვადიანი სესხი",
+          "A long-term loan"
+        ],
+        [
+          "ნაღდი ფული",
+          "Cash"
+        ],
+        [
+          "აღჭურვილობა",
+          "Equipment"
+        ]
+      ],
+      "a": 2,
+      "e": [
+        "ნაღდი ფული უკვე ფულია — მისი გაყიდვა არ სჭირდება.",
+        "Cash is already money; it needs no sale."
+      ]
+    },
+    {
+      "q": [
+        "რას ზომავს მთლიანი შიდა პროდუქტი (მშპ)?",
+        "What does gross domestic product (GDP) measure?"
+      ],
+      "o": [
+        [
+          "სახელმწიფო ბიუჯეტს",
+          "The state budget"
+        ],
+        [
+          "ქვეყანაში წარმოებული საბოლოო საქონლისა და მომსახურების ღირებულებას",
+          "The value of final goods and services produced in a country"
+        ],
+        [
+          "ექსპორტის მოცულობას",
+          "Export volume"
+        ],
+        [
+          "ბანკების მოგებას",
+          "Bank profits"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "მშპ არის ქვეყნის ტერიტორიაზე პერიოდში შექმნილი საბოლოო პროდუქციის ღირებულება.",
+        "GDP is the value of final output produced within a country over a period."
+      ]
+    }
+  ],
+  "medium": [
+    {
+      "q": [
+        "საპროცენტო განაკვეთები იზრდება. რა ემართება ფიქსირებულკუპონიანი ობლიგაციის ფასს?",
+        "Interest rates rise. What happens to a fixed-coupon bond's price?"
+      ],
+      "o": [
+        [
+          "იზრდება",
+          "It rises"
+        ],
+        [
+          "მცირდება",
+          "It falls"
+        ],
+        [
+          "არ იცვლება",
+          "It does not change"
+        ],
+        [
+          "უდრის ნომინალს",
+          "It equals par"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "ფასი და შემოსავლიანობა საპირისპიროდ მოძრაობს: ახალი ობლიგაციები მეტს იხდის, ძველი იაფდება.",
+        "Price and yield move inversely: new bonds pay more, so existing ones cheapen."
+      ]
+    },
+    {
+      "q": [
+        "ბაზელ III-ის მიხედვით, ლიკვიდობის დაფარვის კოეფიციენტის (LCR) მინიმუმია…",
+        "Under Basel III, the minimum Liquidity Coverage Ratio (LCR) is…"
+      ],
+      "o": [
+        [
+          "50%",
+          "50%"
+        ],
+        [
+          "75%",
+          "75%"
+        ],
+        [
+          "100%",
+          "100%"
+        ],
+        [
+          "150%",
+          "150%"
+        ]
+      ],
+      "a": 2,
+      "e": [
+        "HQLA უნდა ფარავდეს 30-დღიან წმინდა გადინებას სრულად — 100%. ეროვნული მოთხოვნები შეიძლება განსხვავდებოდეს.",
+        "HQLA must fully cover 30-day net outflows: 100%. National rules may differ."
+      ]
+    },
+    {
+      "q": [
+        "ბანკს აქვს 120 მლნ USD აქტივი და 100 მლნ USD ვალდებულება. მისი პოზიციაა…",
+        "A bank has USD 120m of assets and USD 100m of liabilities. Its position is…"
+      ],
+      "o": [
+        [
+          "მოკლე 20 მლნ",
+          "Short 20m"
+        ],
+        [
+          "გრძელი 20 მლნ",
+          "Long 20m"
+        ],
+        [
+          "დახურული",
+          "Closed"
+        ],
+        [
+          "გრძელი 220 მლნ",
+          "Long 220m"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "აქტივები − ვალდებულებები = +20 მლნ: დოლარის გამყარებით ბანკი იგებს.",
+        "Assets − liabilities = +20m: the bank gains if the dollar strengthens."
+      ]
+    },
+    {
+      "q": [
+        "რა არის ქოლ ოფციონის მყიდველის მაქსიმალური ზარალი?",
+        "What is the most a call option buyer can lose?"
+      ],
+      "o": [
+        [
+          "შეუზღუდავი",
+          "Unlimited"
+        ],
+        [
+          "შესრულების ფასი",
+          "The strike price"
+        ],
+        [
+          "გადახდილი პრემია",
+          "The premium paid"
+        ],
+        [
+          "საბაზისო აქტივის ფასი",
+          "The underlying price"
+        ]
+      ],
+      "a": 2,
+      "e": [
+        "მყიდველს შეუძლია ოფციონი არ გამოიყენოს — კარგავს მხოლოდ პრემიას.",
+        "The buyer can let the option lapse, losing only the premium."
+      ]
+    },
+    {
+      "q": [
+        "ტრანსფერული ფასწარმოქმნის (FTP) მთავარი მიზანია…",
+        "The main purpose of funds transfer pricing (FTP) is to…"
+      ],
+      "o": [
+        [
+          "კლიენტებისთვის განაკვეთის დაწესება",
+          "Set customer rates"
+        ],
+        [
+          "პროდუქტების მომგებიანობის სწორად შეფასება და საპროცენტო რისკის ხაზინაში გადატანა",
+          "Measure product profitability correctly and move rate risk to treasury"
+        ],
+        [
+          "გადასახადების შემცირება",
+          "Reduce taxes"
+        ],
+        [
+          "ნაღდი ფულის მართვა",
+          "Manage cash"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "FTP-ით ბიზნესი ხაზინისგან ფულს შიდა ფასით „ყიდულობს“, რისკს კი ხაზინა მართავს.",
+        "With FTP, business units buy funds from treasury at an internal price and treasury manages the risk."
+      ]
+    },
+    {
+      "q": [
+        "ეკონომიკური შინაარსით რეპო გარიგება არის…",
+        "Economically, a repo is…"
+      ],
+      "o": [
+        [
+          "აქციის ყიდვა",
+          "Buying shares"
+        ],
+        [
+          "უზრუნველყოფილი მოკლევადიანი სესხი",
+          "A secured short-term loan"
+        ],
+        [
+          "სავალუტო სვოპი",
+          "An FX swap"
+        ],
+        [
+          "ოფციონი",
+          "An option"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "ფასიანი ქაღალდი იყიდება უკან გამოსყიდვის პირობით — ფაქტობრივად გირაოთი უზრუნველყოფილი სესხია.",
+        "A security is sold with an agreement to buy it back: in effect a collateralised loan."
+      ]
+    },
+    {
+      "q": [
+        "USD განაკვეთი 5%, GEL — 9%, სპოტი USD/GEL 2.70. 1-წლიანი ფორვარდი დაახლოებით…",
+        "USD rate 5%, GEL rate 9%, spot USD/GEL 2.70. The 1-year forward is about…"
+      ],
+      "o": [
+        [
+          "2.60",
+          "2.60"
+        ],
+        [
+          "2.70",
+          "2.70"
+        ],
+        [
+          "2.80",
+          "2.80"
+        ],
+        [
+          "2.92",
+          "2.92"
+        ]
+      ],
+      "a": 2,
+      "e": [
+        "საპროცენტო პარიტეტი: 2.70 × 1.09 / 1.05 ≈ 2.80. მაღალგანაკვეთიანი ვალუტა ფორვარდში იაფია.",
+        "Interest parity: 2.70 × 1.09 / 1.05 ≈ 2.80. The higher-yielding currency trades weaker forward."
+      ]
+    },
+    {
+      "q": [
+        "მიდლ-ოფისის ძირითადი ფუნქციაა…",
+        "The middle office's main role is…"
+      ],
+      "o": [
+        [
+          "გარიგებების დადება",
+          "Dealing"
+        ],
+        [
+          "ლიმიტების დამოუკიდებელი კონტროლი და რისკის გაზომვა",
+          "Independent limit control and risk measurement"
+        ],
+        [
+          "ანგარიშსწორება",
+          "Settlement"
+        ],
+        [
+          "კლიენტების მოზიდვა",
+          "Winning clients"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "მიდლ-ოფისი ფრონტ-ოფისისგან დამოუკიდებლად აკონტროლებს ლიმიტებს, P&L-ს და რისკს.",
+        "The middle office controls limits, P&L and risk independently of the front office."
+      ]
+    },
+    {
+      "q": [
+        "ბაუმოლის მოდელში ინკასაციის ხარჯი იზრდება. ოპტიმალური შევსების თანხა…",
+        "In the Baumol model the cost per cash delivery rises. The optimal load…"
+      ],
+      "o": [
+        [
+          "მცირდება",
+          "Falls"
+        ],
+        [
+          "იზრდება",
+          "Rises"
+        ],
+        [
+          "არ იცვლება",
+          "Stays the same"
+        ],
+        [
+          "ნულს უტოლდება",
+          "Drops to zero"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "Q* = √(2DF/i): F-ის ზრდისას უფრო იშვიათად და დიდი თანხით ავსებ.",
+        "Q* = √(2DF/i): as F rises you refill less often, with larger loads."
+      ]
+    },
+    {
+      "q": [
+        "ეროვნული ბანკი სავალდებულო რეზერვების ნორმას ზრდის. ბანკების თავისუფალი ლიკვიდობა…",
+        "The central bank raises reserve requirements. Banks' free liquidity…"
+      ],
+      "o": [
+        [
+          "იზრდება",
+          "Rises"
+        ],
+        [
+          "მცირდება",
+          "Falls"
+        ],
+        [
+          "არ იცვლება",
+          "Is unchanged"
+        ],
+        [
+          "მხოლოდ უცხოურ ვალუტაში იზრდება",
+          "Rises only in foreign currency"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "მეტი სახსარი უნდა დარჩეს ცენტრალურ ბანკში, ამიტომ თავისუფლად გამოსაყენებელი ნაკლებია.",
+        "More funds must sit at the central bank, leaving less free to use."
+      ]
+    }
+  ],
+  "hard": [
+    {
+      "q": [
+        "ობლიგაციის მოდიფიცირებული დიურაციაა 4. შემოსავლიანობა 50 bp-ით იზრდება. ფასი დაახლოებით…",
+        "A bond has modified duration 4. Yields rise 50 bp. The price changes by about…"
+      ],
+      "o": [
+        [
+          "−0.5%",
+          "−0.5%"
+        ],
+        [
+          "−2%",
+          "−2%"
+        ],
+        [
+          "−4%",
+          "−4%"
+        ],
+        [
+          "+2%",
+          "+2%"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "ΔP/P ≈ −D × Δy = −4 × 0.005 = −2%.",
+        "ΔP/P ≈ −D × Δy = −4 × 0.005 = −2%."
+      ]
+    },
+    {
+      "q": [
+        "ევროპული ოფციონების ფუთ-ქოლ პარიტეტი (დივიდენდის გარეშე):",
+        "Put–call parity for European options (no dividends):"
+      ],
+      "o": [
+        [
+          "C + P = S + K",
+          "C + P = S + K"
+        ],
+        [
+          "C − P = S − K·e^(−rT)",
+          "C − P = S − K·e^(−rT)"
+        ],
+        [
+          "C − P = K − S",
+          "C − P = K − S"
+        ],
+        [
+          "C = P · e^(rT)",
+          "C = P · e^(rT)"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "ქოლის ყიდვა და ფუთის გაყიდვა იგივეა, რაც ფორვარდი K ფასით: S − K-ის დისკონტირებული ღირებულება.",
+        "Long call plus short put replicates a forward struck at K: S minus the discounted K."
+      ]
+    },
+    {
+      "q": [
+        "ფულში მყოფი (ATM) ევროპული ქოლის დელტა დაახლოებით არის…",
+        "The delta of an at-the-money European call is roughly…"
+      ],
+      "o": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0.25",
+          "0.25"
+        ],
+        [
+          "0.5",
+          "0.5"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "a": 2,
+      "e": [
+        "ATM ქოლის დელტა N(d1) ≈ 0.5 (დადებითი დრიფტის გამო ოდნავ მეტი).",
+        "An ATM call has delta N(d1) ≈ 0.5, slightly above due to drift."
+      ]
+    },
+    {
+      "q": [
+        "რომელი ქმედება ზრდის წმინდა სტაბილური დაფინანსების კოეფიციენტს (NSFR)?",
+        "Which action raises the Net Stable Funding Ratio (NSFR)?"
+      ],
+      "o": [
+        [
+          "მოკლევადიანი ბანკთაშორისი სესხის აღება",
+          "Taking short-term interbank borrowing"
+        ],
+        [
+          "გრძელვადიანი სესხების გაცემის ზრდა",
+          "Growing long-term lending"
+        ],
+        [
+          "სტაბილური ვადიანი საცალო დეპოზიტების მოზიდვა",
+          "Attracting stable retail term deposits"
+        ],
+        [
+          "ძირითადი საშუალებების შეძენა",
+          "Buying fixed assets"
+        ]
+      ],
+      "a": 2,
+      "e": [
+        "NSFR = ASF / RSF. სტაბილური საცალო დეპოზიტები ASF-ს ზრდის; დანარჩენი ან ASF-ს არ ზრდის, ან RSF-ს ზრდის.",
+        "NSFR = ASF / RSF. Stable retail deposits add ASF; the others add little ASF or raise RSF."
+      ]
+    },
+    {
+      "q": [
+        "პოზიცია 10 მლნ ₾, დღიური ვოლატილობა 0.6%. 1-დღიანი 99% პარამეტრული VaR (z = 2.33) დაახლოებით…",
+        "A GEL 10m position, daily volatility 0.6%. 1-day 99% parametric VaR (z = 2.33) is about…"
+      ],
+      "o": [
+        [
+          "60 ათასი ₾",
+          "GEL 60k"
+        ],
+        [
+          "100 ათასი ₾",
+          "GEL 100k"
+        ],
+        [
+          "140 ათასი ₾",
+          "GEL 140k"
+        ],
+        [
+          "233 ათასი ₾",
+          "GEL 233k"
+        ]
+      ],
+      "a": 2,
+      "e": [
+        "VaR = 10 მლნ × 0.006 × 2.33 ≈ 140 ათასი.",
+        "VaR = 10m × 0.006 × 2.33 ≈ 140k."
+      ]
+    },
+    {
+      "q": [
+        "ბანკს აქვს ფიქსირებულგანაკვეთიანი იპოთეკები, დაფინანსებული ცვლადი განაკვეთით. როგორ დააჰეჯოს?",
+        "A bank holds fixed-rate mortgages funded at floating rates. How should it hedge?"
+      ],
+      "o": [
+        [
+          "სვოპი: იხდის ცვლადს, იღებს ფიქსირებულს",
+          "Swap: pay floating, receive fixed"
+        ],
+        [
+          "სვოპი: იხდის ფიქსირებულს, იღებს ცვლადს",
+          "Swap: pay fixed, receive floating"
+        ],
+        [
+          "ქოლ ოფციონის გაყიდვა აქციაზე",
+          "Sell a call on equity"
+        ],
+        [
+          "სავალუტო ფორვარდი",
+          "An FX forward"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "ფიქსირებულის გადახდით და ცვლადის მიღებით ბანკი ფიქსირებულ შემოსავალს ცვლადს უთანაბრებს დაფინანსების ხარჯთან.",
+        "Paying fixed and receiving floating turns fixed income into floating, matching the funding cost."
+      ]
+    },
+    {
+      "q": [
+        "ბანკს აქტივები გრძელვადიანი აქვს, ვალდებულებები — მოკლევადიანი. განაკვეთები იზრდება. კაპიტალის ეკონომიკური ღირებულება (EVE)…",
+        "A bank has long-duration assets and short-duration liabilities. Rates rise. Economic value of equity (EVE)…"
+      ],
+      "o": [
+        [
+          "იზრდება",
+          "Rises"
+        ],
+        [
+          "მცირდება",
+          "Falls"
+        ],
+        [
+          "არ იცვლება",
+          "Is unchanged"
+        ],
+        [
+          "ჯერ იზრდება, მერე მცირდება",
+          "Rises, then falls"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "აქტივების ღირებულება უფრო მეტად ეცემა, ვიდრე ვალდებულებებისა — EVE მცირდება.",
+        "Asset values fall more than liability values, so EVE declines."
+      ]
+    },
+    {
+      "q": [
+        "სავალუტო სვოპი (FX swap) შედგება…",
+        "An FX swap consists of…"
+      ],
+      "o": [
+        [
+          "ორი ოფციონისგან",
+          "Two options"
+        ],
+        [
+          "სპოტ და ფორვარდ ნაწილისგან საპირისპირო მიმართულებით",
+          "A spot leg and a forward leg in opposite directions"
+        ],
+        [
+          "მხოლოდ ფორვარდისგან",
+          "A forward only"
+        ],
+        [
+          "საპროცენტო სვოპისგან ფიქსირებული განაკვეთით",
+          "A fixed-rate interest rate swap"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "დღეს ვალუტას ყიდი სპოტზე, მომავალში კი უკან ყიდულობ ფორვარდ კურსით — ფაქტობრივად ვალუტით უზრუნველყოფილი სესხი.",
+        "You buy currency spot and sell it back forward: in effect a currency-collateralised loan."
+      ]
+    },
+    {
+      "q": [
+        "ოფციონის გამა ყველაზე მაღალია…",
+        "Option gamma is highest for…"
+      ],
+      "o": [
+        [
+          "ღრმად ფულში მყოფ, გრძელვადიან ოფციონზე",
+          "Deep in-the-money, long-dated options"
+        ],
+        [
+          "ფულში (ATM), ვადის გასვლასთან ახლოს მყოფ ოფციონზე",
+          "At-the-money options close to expiry"
+        ],
+        [
+          "ფულს გარეთ, გრძელვადიან ოფციონზე",
+          "Out-of-the-money, long-dated options"
+        ],
+        [
+          "ყველა ოფციონზე ერთნაირია",
+          "It is the same for all options"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "ATM-თან დელტა ყველაზე სწრაფად იცვლება, განსაკუთრებით ვადის ბოლოს.",
+        "Near the money, delta changes fastest, especially near expiry."
+      ]
+    },
+    {
+      "q": [
+        "IFRS 9-ით ფულადი ნაკადების ჰეჯის ეფექტური ნაწილი აისახება…",
+        "Under IFRS 9, the effective part of a cash flow hedge goes to…"
+      ],
+      "o": [
+        [
+          "მოგება-ზარალში მაშინვე",
+          "Profit or loss immediately"
+        ],
+        [
+          "სხვა სრულ შემოსავალში (OCI)",
+          "Other comprehensive income (OCI)"
+        ],
+        [
+          "გაუნაწილებელ მოგებაში პირდაპირ",
+          "Retained earnings directly"
+        ],
+        [
+          "მხოლოდ ბალანსგარეშე",
+          "Off-balance sheet only"
+        ]
+      ],
+      "a": 1,
+      "e": [
+        "ეფექტური ნაწილი გროვდება OCI-ში (ჰეჯის რეზერვი) და P&L-ში გადადის ჰეჯირებულ ნაკადთან ერთად.",
+        "The effective part accumulates in OCI (hedge reserve) and is recycled to P&L with the hedged flow."
+      ]
+    }
+  ]
+}

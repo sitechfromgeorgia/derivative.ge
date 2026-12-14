@@ -13,6 +13,7 @@ export default function Home() {
           </a>
           <nav className={styles.nav} aria-label="Main">
             <a href="#services">სერვისები</a>
+            <a href="/tools">კალკულატორები</a>
             <a href="#how">როგორ მუშაობს</a>
             <a href="#news">სიახლეები</a>
             <a href="#training">ტრენინგები</a>
@@ -36,7 +37,7 @@ export default function Home() {
             </p>
             <div className={styles.actions}>
               <a className={styles.primary} href="#register">დაიწყე უფასოდ</a>
-              <a className={styles.secondary} href="#how">როგორ მუშაობს</a>
+              <a className={styles.secondary} href="/tools">კალკულატორები</a>
             </div>
           </div>
 
