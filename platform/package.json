@@ -1,0 +1,16 @@
+{
+  "name": "derivative-platform",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "dev": "pnpm --filter @derivative/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:generate": "pnpm --filter @derivative/db generate",
+    "db:migrate": "pnpm --filter @derivative/db migrate"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

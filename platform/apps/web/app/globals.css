@@ -1,0 +1,94 @@
+:root {
+  --paper: #0c0e14;
+  --surface: #13161f;
+  --surface-2: #1b1f2a;
+  --surface-3: #232833;
+  --ink: #f4f0e6;
+  --ink-2: #c9c4b6;
+  --ink-3: #9a9484;
+  --ink-4: #8b8678;
+  --accent: #d4a574;
+  --accent-hover: #e3b98c;
+  --accent-press: #c2935f;
+  --accent-ink: #0c0e14;
+  --gain: #7fb89a;
+  --loss: #c97b7b;
+  --warn: #d9a05b;
+  --info: #93a7bd;
+  --line: #262a36;
+  --line-2: #3a3f4e;
+  --line-strong: #6b7180;
+  --grid: #1c2230;
+
+  --f-display: var(--font-display), var(--font-display-ka), Georgia, serif;
+  --f-body: var(--font-body), var(--font-body-ka), system-ui, sans-serif;
+  --f-mono: var(--font-mono), ui-monospace, monospace;
+
+  --r-1: 2px;
+  --r-2: 4px;
+  --r-3: 8px;
+  --dur-micro: 120ms;
+  --dur-ui: 180ms;
+  --dur-pop: 240ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 700px at 85% -5%, rgba(212, 165, 116, 0.08), transparent 55%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); }
+
+::selection { background: rgba(212, 165, 116, 0.2); color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums lining-nums; }
+
+.eyebrow {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+h1, h2, h3 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.5rem, 1.35rem + 5.2vw, 4.75rem); line-height: 1.06; margin: 0; }
+h2 { font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem); line-height: 1.2; }
+h3 { font-size: 1.25rem; line-height: 1.3; }
+
+p { margin: 0 0 1rem; }
+p:last-child { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
